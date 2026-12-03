@@ -2,6 +2,8 @@
 
 Cambios del 16 de noviembre de 2026, publicados por el propietario y comprobados en producción. El reenvío a Google lo realiza el propietario. La aprobación depende de Google; actualizar los textos no equivale a haber obtenido la verificación.
 
+**Estado al 3 de diciembre de 2026:** el propietario confirma aprobación, marca verificada y estado En producción. Las instrucciones de revisión siguientes quedan como historial. La comprobación del login detectó un cliente OAuth eliminado en el despliegue; ver [la corrección de credenciales de producción](google-auth.md#comprobación-de-producción--3-de-diciembre-de-2026).
+
 ## Comprobación de producción tras publicar — 16 de noviembre de 2026
 
 El propietario confirmó la publicación y un nuevo resultado adverso al pulsar «Verificar». Se revisó la web publicada, sin sesión y sin modificar configuración remota:

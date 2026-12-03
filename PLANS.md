@@ -1,5 +1,13 @@
 # Plans
 
+## Production OAuth readiness — 2026-12-03
+
+- [x] Record user-reported Google verification and production approval.
+- [x] Check live public routes, provider availability, anonymous session and private redirect.
+- [x] Start real Google sign-in; confirmed blocking Error 401: deleted_client.
+- [ ] User updates Vercel Production credentials to the active client in the verified project and redeploys.
+- [ ] Retest real Google registration, workspace creation, returning login/logout and explicit account linking.
+
 ## Google brand verification — 2026-11-16
 
 - [x] Verify Google requirements, real data usage and public contact information.
@@ -9,7 +17,7 @@
 - [x] User published; live public routes, policy and access checks pass.
 - [x] Reconcile the projects and confirm corrected crm-magnus Branding values in Google Cloud.
 - [x] Identify the additional-review option and prepare supporting evidence and explanation.
-- [ ] User completes basic scope declarations and submits the additional brand review; Google approval remains external.
+- [x] User reports approval, verified branding and production status on 2026-12-03.
 
 ## Authentication artwork — 2026-11-16
 

@@ -2,7 +2,15 @@
 
 ## Current objective
 
-Help resolve Google brand-verification findings after publication. Live website and corrected crm-magnus Branding values are confirmed; the console offers an additional review route for findings that do not match the published site. User handles the submission.
+Resolve the production Google sign-in blocker found after the user reported OAuth approval: the deployed app still uses a deleted OAuth client. User manages production variables and deployment.
+
+## Production OAuth readiness — 2026-12-03
+
+- User reports Google approval, verified branding and In Production status. This supersedes the pending-review status below; the current browser could not independently open Cloud Console without signing in.
+- Live anonymous checks pass for homepage, login, registration and privacy. /api/auth/providers lists Google, /api/auth/session returns an empty anonymous session, and /home redirects to login.
+- Real browser click on Continue with Google at the production login returns Google's “The OAuth client was deleted” / “Error 401: deleted_client”. This is a launch blocker for Google login even though branding was approved. No account was selected or created, no consent granted and no CRM data changed.
+- Required next action: point Vercel Production GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to an active web client in the verified project; ensure the HTTPS /api/auth/callback/google URI, then redeploy. Local .env edits alone do not update the deployment. No credentials were read or modified; no remote config or deployment performed.
+- After the credential correction, validate new-account onboarding, returning login/logout and explicit same-email account linking with dedicated test accounts. The current audit could not reach those stages because Google rejects the client before login. No source code change or new full build was required to identify this configuration failure.
 
 ## Google brand verification — 2026-11-16
 

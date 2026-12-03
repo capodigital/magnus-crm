@@ -2,6 +2,20 @@
 
 Para corregir y reenviar la verificación de marca, consultar [la guía de verificación](google-brand-verification.md).
 
+## Comprobación de producción — 3 de diciembre de 2026
+
+El propietario confirma la aprobación de Google y el estado En producción. La web publicada sirve login/registro y anuncia Google como proveedor, pero pulsar **Continuar con Google** devuelve **Error 401: deleted_client — The OAuth client was deleted**. La verificación de marca está resuelta según el propietario; el cliente usado por el despliegue sigue siendo inválido.
+
+Para corregirlo:
+
+1. En Google Auth Platform → Clientes, dentro del proyecto verificado `crm-magnus`, utilizar un cliente OAuth activo de tipo Aplicación web. Si no existe, crear el cliente de producción en ese proyecto.
+2. Confirmar el origen `https://crm.magnusecosystems.com` y el callback `https://crm.magnusecosystems.com/api/auth/callback/google`.
+3. Actualizar **GOOGLE_CLIENT_ID** y **GOOGLE_CLIENT_SECRET** en las variables **Production** del proyecto de Vercel con los valores del mismo cliente activo. Conservar NEXTAUTH_SECRET. No basta con editar el .env local.
+4. Generar un nuevo despliegue de producción: los cambios de variables no modifican despliegues existentes ([documentación de Vercel](https://vercel.com/docs/environment-variables/managing-environment-variables)).
+5. Probar registro con una cuenta nueva, creación del espacio, cierre y posterior inicio de sesión, y vinculación de una cuenta existente con contraseña. Utilizar cuentas dedicadas a pruebas y evitar eliminar usuarios reales.
+
+No se completó el consentimiento de Google ni se crearon cuentas durante esta comprobación. No se modificaron variables ni se desplegó desde esta sesión. Las credenciales nunca deben incluirse en esta documentación.
+
 ## Configuración de producción
 
 En `.env` para desarrollo y en Vercel → Settings → Environment Variables → Production para producción:
