@@ -41,4 +41,11 @@ Se aplica el menor de los límites configurados por empresa y plataforma. El cam
 
 Ejecuta `npm run test:billing` con DATABASE_URL apuntando a una base de pruebas local preparada. Esta prueba usa Stripe simulado y firmas del SDK. Ejecuta también `npm run test:admin`, `npm run test:whatsapp-embedded-signup`, `npm run test:whatsapp-token-vault`, `npx tsc --noEmit` y la compilación de Next.js.
 
+### Ciclo de prueba conectado a Stripe
+
+1. En `.env.stripe.local`, excluido de Git, guarda `STRIPE_SECRET_KEY` del entorno de prueba de Magnus y `STRIPE_SANDBOX_DATABASE_URL` de una base PostgreSQL local aislada con las migraciones aplicadas. Usa `localhost` o `127.0.0.1`. Revisa que el terminal no tenga variables del mismo nombre que las sustituyan.
+2. Ejecuta `npm run test:stripe:sandbox` en desarrollo. El comando rechaza claves reales y conserva en Stripe los tres precios mensuales y la configuración del portal para reutilizarlos. Crea una empresa temporal, verifica las sesiones de Checkout de los tres planes y las cierra sin pagar. También comprueba que el propietario puede abrir el portal.
+3. En otro cliente de prueba se contrata Starter por API con [métodos de prueba](https://docs.stripe.com/testing). El comando envía dos veces una notificación firmada localmente al controlador de Magnus y verifica una sola alta. Un [reloj de Stripe](https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage) permite verificar la renovación, un impago, su recuperación y la baja al final del período. Al terminar, el comando intenta eliminar los datos temporales y avisa si falla la limpieza.
+4. Completa la prueba de extremo a extremo desde **Facturación** en un entorno de pruebas con el destino del paso 5 configurado. Termina el pago en el formulario de Stripe, vuelve a Magnus y comprueba en Stripe que el evento llegó al destino con respuesta HTTP 200. Verifica el plan y la fecha de renovación en el CRM. Este recorrido comprueba la redirección del navegador y la entrega externa del webhook, que quedan fuera del guion automático.
+
 Referencias de Stripe para [Checkout](https://docs.stripe.com/api/checkout/sessions/create), [el portal](https://docs.stripe.com/customer-management/integrate-customer-portal) y [los eventos de suscripción](https://docs.stripe.com/billing/subscriptions/webhooks).

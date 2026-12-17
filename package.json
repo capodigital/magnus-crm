@@ -23,6 +23,7 @@
     "clean": "rm -rf .next",
     "clear": "rm -rf node_modules .next",
     "stripe:setup": "node --env-file-if-exists=.env --import tsx scripts/setup-stripe.ts",
+    "test:stripe:sandbox": "node --env-file-if-exists=.env.stripe.local --conditions=react-server --import tsx scripts/test-stripe-sandbox.ts",
     "test:billing": "node --conditions=react-server --import tsx scripts/test-billing.ts",
     "db:backfill:whatsapp-usage": "node --env-file-if-exists=.env --conditions=react-server --import tsx scripts/backfill-whatsapp-usage.ts",
     "test:admin": "node --conditions=react-server --import tsx scripts/test-platform-admin.ts",

@@ -203,14 +203,48 @@ async function test() {
     assert.equal((await account()).subscriptionStatus, 'ACTIVE')
     assertPaid(await account())
     await assert.rejects(openBilling(tenantId, userId, 'STARTER', stripe), /existe/)
+
+    const receive = async (type: Stripe.Event.Type, suffix: string) => {
+      await handleStripeEvent({ ...notification, type, id: eventId + suffix } as Stripe.Event, stripe)
+    }
+
+    const firstEnd = sub.items.data[0].current_period_end
+
+    sub.items.data[0].current_period_end += 30 * 86400
+    await receive('invoice.paid', '-renewed')
+    const renewed = await account()
+
+    assertPaid(renewed)
+    assert.equal(renewed.stripeRenewsAt?.getTime(), (firstEnd + 30 * 86400) * 1000)
     sub.status = 'past_due'
-    await syncBilling(tenantId, stripe)
+    await receive('invoice.payment_failed', '-failed')
     const overdue = await account()
 
     assert.throws(() => assertPaid(overdue), /suscripción/)
+    assert.equal(overdue.subscriptionStatus, 'PAUSED')
+    sub.status = 'active'
+    await receive('invoice.paid', '-recovered')
+    assertPaid(await account())
+    await receive('invoice.payment_failed', '-failed')
+    await receive('invoice.payment_failed', '-late')
+    assertPaid(await account())
+    sub.cancel_at_period_end = true
+    await receive('customer.subscription.updated', '-scheduled')
+    const scheduled = await account()
+
+    assert.equal(scheduled.stripeCancelAtEnd, true)
+    assertPaid(scheduled)
     sub.status = 'canceled'
+    sub.cancel_at_period_end = false
+    await receive('customer.subscription.deleted', '-deleted')
+    const canceled = await account()
+
+    assert.equal(canceled.subscriptionStatus, 'CANCELLED')
+    assert.throws(() => assertPaid(canceled), /suscripción/)
     await syncBilling(tenantId, stripe)
     assert.equal((await account()).subscriptionStatus, 'CANCELLED')
+    assert.equal(await prisma.stripeEvent.count({ where: { id: { startsWith: eventId } } }), 7)
+    console.log('Renewal, failure, recovery, late delivery, duplicate event and scheduled cancellation passed.')
     const payload = JSON.stringify({ ...notification, type: 'ignored' })
 
     const post = (signature: string) =>
@@ -229,7 +263,7 @@ async function test() {
     )
     console.log('Billing, isolation, signed Stripe events, Meta usage and limits passed. No live requests.')
   } finally {
-    await prisma.stripeEvent.deleteMany({ where: { id: eventId } })
+    await prisma.stripeEvent.deleteMany({ where: { id: { startsWith: eventId } } })
     await prisma.tenant.deleteMany({ where: { id: { in: [tenantId, other] } } })
     await prisma.user.deleteMany({ where: { id: userId } })
   }
