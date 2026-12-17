@@ -16,13 +16,17 @@ export function subscriptionState(sub: Stripe.Subscription) {
   const code = matchPrice(item.price)
   const renewal = new Date(item.current_period_end * 1000)
 
+  // Delayed payment methods can activate a subscription while the invoice is still open.
+  const invoice = sub.latest_invoice
+  const paid = typeof invoice === 'object' && invoice?.status === 'paid'
+
   const status = terminal(sub.status)
     ? 'CANCELLED'
     : sub.pause_collection
       ? 'PAUSED'
       : sub.status === 'trialing'
         ? 'TRIAL'
-        : sub.status === 'active'
+        : sub.status === 'active' && paid
           ? 'ACTIVE'
           : 'PAUSED'
 
@@ -52,7 +56,12 @@ async function reconcile(tenantId: string, stripe: Stripe, event?: Stripe.Event)
       await tx.stripeEvent.create({ data: { id: event.id, type: event.type } })
     }
 
-    const { data, has_more } = await stripe.subscriptions.list({ customer, status: 'all', limit: 100 })
+    const { data, has_more } = await stripe.subscriptions.list({
+      customer,
+      status: 'all',
+      limit: 100,
+      expand: ['data.latest_invoice']
+    })
 
     const owned = data.filter(
       sub =>
@@ -85,7 +94,12 @@ export async function syncBilling(tenantId: string, stripe: Stripe = getStripe()
 
 export async function handleStripeEvent(event: Stripe.Event, stripe: Stripe = getStripe()) {
   if (event.livemode !== stripeConfig()?.live) throw new CrmError('Entorno de pago incorrecto.', 400)
-  if (!/^(customer\.subscription\.|invoice\.|checkout\.session\.completed$)/.test(event.type)) return
+  if (
+    !/^(customer\.subscription\.|invoice\.|checkout\.session\.(completed|async_payment_succeeded|async_payment_failed)$)/.test(
+      event.type
+    )
+  )
+    return
   const obj = event.data.object as { customer?: string | { id: string } }
   const customer = typeof obj.customer === 'string' ? obj.customer : obj.customer?.id
 

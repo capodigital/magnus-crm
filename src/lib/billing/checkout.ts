@@ -5,7 +5,7 @@ import type Stripe from 'stripe'
 import { CrmError } from '@/lib/crm/contracts'
 import prisma from '@/lib/prisma'
 import { checkCapacity, lockedAccount } from './limits'
-import { plans, type PlanCode } from './plans'
+import type { PlanCode } from './plans'
 import { checkoutReady, portalReady, getStripe, matchPrice, priceId, stripeConfig } from './stripe'
 
 export const product = 'magnus-crm'
@@ -94,6 +94,7 @@ export async function openBilling(
 
     if (pending) return { url: pending }
 
+    // Managed Payments controls the payment methods and submit text. Magnus shows the terms before redirecting.
     const session = await stripe.checkout.sessions.create(
       {
         mode: 'subscription',
@@ -101,23 +102,12 @@ export async function openBilling(
         locale: 'es',
         client_reference_id: tenantId,
         line_items: [{ price, quantity: 1 }],
-        allowed_payment_method_types: ['card'],
         metadata: { ...metadata, price },
         subscription_data: { metadata },
         success_url: url + '?checkout=success',
-        cancel_url: url + '?checkout=cancel',
-        custom_text: {
-          submit: {
-            message:
-              'Magnus ' +
-              plans[code].name +
-              ' · ' +
-              plans[code].usd +
-              ' USD al mes con renovación automática. Meta factura por separado el consumo de WhatsApp a tu empresa.'
-          }
-        }
+        cancel_url: url + '?checkout=cancel'
       },
-      { idempotencyKey: ['magnus', tenantId, price, tenant.stripeAttempt].join(':') }
+      { idempotencyKey: ['magnus', 'checkout-v2', tenantId, price, tenant.stripeAttempt].join(':') }
     )
 
     if (!session.url) throw new CrmError('No pudimos abrir el pago.', 502)

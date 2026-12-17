@@ -71,6 +71,19 @@ async function test() {
   let createdTenant = false
   const account = () => prisma.tenant.findUniqueOrThrow({ where: { id } })
 
+  async function removeCheckoutCustomer() {
+    if (checkoutCustomer) return stripe.customers.del(checkoutCustomer)
+
+    // If Checkout fails, its database transaction rolls back after Stripe created the test customer.
+    if (!createdTenant) return
+    const { data } = await stripe.customers.list({ email: id + '@example.invalid' })
+
+    for (const customer of data) {
+      if (!customer.livemode && customer.metadata.tenantId === id && customer.metadata.product === product)
+        await stripe.customers.del(customer.id)
+    }
+  }
+
   const sync = async () => {
     await syncBilling(id, stripe)
 
@@ -217,7 +230,7 @@ async function test() {
     const cleanup = await Promise.allSettled([
       prisma.stripeEvent.deleteMany({ where: { id: eventId } }),
       ...(clock ? [stripe.testHelpers.testClocks.del(clock)] : []),
-      ...(checkoutCustomer ? [stripe.customers.del(checkoutCustomer)] : []),
+      removeCheckoutCustomer(),
       ...(createdTenant ? [prisma.tenant.delete({ where: { id } })] : []),
       ...(createdUser ? [prisma.user.delete({ where: { id } })] : [])
     ])

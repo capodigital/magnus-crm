@@ -16,7 +16,8 @@ export async function ensureStripeCatalog(stripe: Stripe) {
       found.data[0] ??
       (await stripe.prices.create(
         {
-          product_data: { name: 'Magnus CRM · ' + plan.name, metadata },
+          // Stripe Managed Payments requires a tax code. Magnus is browser-based SaaS for businesses.
+          product_data: { name: 'Magnus CRM · ' + plan.name, metadata, tax_code: 'txcd_10103001' },
           metadata,
           lookup_key: lookup,
           currency: 'usd',

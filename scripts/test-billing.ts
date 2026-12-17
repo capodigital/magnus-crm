@@ -152,6 +152,7 @@ async function test() {
       metadata: { product, tenantId },
       livemode: false,
       status: 'active',
+      latest_invoice: { status: 'open' },
       items: { data: [{ quantity: 1, price, current_period_end: Math.floor(Date.now() / 1000) + 86400 }] }
     } as unknown as Stripe.Subscription
 
@@ -187,6 +188,9 @@ async function test() {
     await openBilling(tenantId, userId, 'STARTER', stripe)
     assert.equal(sessions.length, 1)
     assert.deepEqual(sessions[0].line_items, [{ price: 'price_a', quantity: 1 }])
+    assert.equal(sessions[0].custom_text, undefined)
+    assert.equal(sessions[0].allowed_payment_method_types, undefined)
+    assert.deepEqual(sessions[0].subscription_data?.metadata, { product, tenantId })
     subscriptions.push(sub)
 
     const notification = {
@@ -200,13 +204,22 @@ async function test() {
     await handleStripeEvent(notification, stripe)
     const account = () => prisma.tenant.findUniqueOrThrow({ where: { id: tenantId } })
 
-    assert.equal((await account()).subscriptionStatus, 'ACTIVE')
-    assertPaid(await account())
+    assert.equal((await account()).subscriptionStatus, 'PAUSED')
+    const pending = await account()
+
+    assert.throws(() => assertPaid(pending), /suscripción/)
     await assert.rejects(openBilling(tenantId, userId, 'STARTER', stripe), /existe/)
 
     const receive = async (type: Stripe.Event.Type, suffix: string) => {
       await handleStripeEvent({ ...notification, type, id: eventId + suffix } as Stripe.Event, stripe)
     }
+
+    const invoice = sub.latest_invoice as Stripe.Invoice
+
+    invoice.status = 'paid'
+    await receive('checkout.session.async_payment_succeeded', '-paid')
+    assert.equal((await account()).subscriptionStatus, 'ACTIVE')
+    assertPaid(await account())
 
     const firstEnd = sub.items.data[0].current_period_end
 
@@ -243,7 +256,7 @@ async function test() {
     assert.throws(() => assertPaid(canceled), /suscripción/)
     await syncBilling(tenantId, stripe)
     assert.equal((await account()).subscriptionStatus, 'CANCELLED')
-    assert.equal(await prisma.stripeEvent.count({ where: { id: { startsWith: eventId } } }), 7)
+    assert.equal(await prisma.stripeEvent.count({ where: { id: { startsWith: eventId } } }), 8)
     console.log('Renewal, failure, recovery, late delivery, duplicate event and scheduled cancellation passed.')
     const payload = JSON.stringify({ ...notification, type: 'ignored' })
 
