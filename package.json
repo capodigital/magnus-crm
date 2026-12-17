@@ -14,7 +14,7 @@
     "db:push": "prisma db push",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:backfill:whatsapp-reply-windows": "tsx scripts/backfill-whatsapp-reply-windows.ts",
-    "test:whatsapp-embedded-signup": "tsx scripts/test-whatsapp-embedded-signup.ts",
+    "test:whatsapp-embedded-signup": "node --conditions=react-server --import tsx scripts/test-whatsapp-embedded-signup.ts",
     "test:whatsapp-token-vault": "node --conditions=react-server --import tsx scripts/test-whatsapp-token-vault.ts",
     "check:production-embedded-signup": "node --import tsx scripts/check-production-embedded-signup.ts",
     "bootstrap:workspace": "tsx scripts/bootstrap-workspace.ts",

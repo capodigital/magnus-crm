@@ -30,6 +30,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## WhatsApp operations
 
+### Connecting a workspace
+
+The published app uses WhatsApp Embedded Signup v4 with `whatsapp_business_management` and `whatsapp_business_messaging`. The CRM checks the authorized account and its phone list directly with the customer's token. It does not require portfolio management or a provider System User assignment.
+
+1. Use the same Meta app for `META_APP_ID`, `NEXT_PUBLIC_META_APP_ID`, `META_APP_SECRET` and the WhatsApp configuration in `NEXT_PUBLIC_META_EMBEDDED_SIGNUP_CONFIG_ID`. Keep the existing server-side `META_ENCRYPTION_KEY` and `META_VERIFY_TOKEN`.
+2. In Facebook Login for Business, enable embedded browser OAuth and the JavaScript SDK. Allow the production origin in SDK domains and add both the HTTPS origin and the exact integration page to valid OAuth redirects. Subscribe the app webhook at `/api/webhooks/whatsapp` to `messages` and `account_update`.
+3. After deployment, sign in as a workspace owner or admin. Go to **Configuración → Integraciones → WhatsApp Business → Conectar número desde Meta**. Select the account that contains your phone. Complete registration if prompted. An existing WhatsApp Business app number can connect through coexistence.
+4. From a separate authorized test phone, send an inbound message, confirm it reaches the correct workspace, reply from the CRM and verify delivery. A configured callback alone does not confirm the workspace connection.
+
+Run `npm run test:whatsapp-embedded-signup` and `npm run test:whatsapp-token-vault` for offline regression checks. This change requires no schema migration.
+
+See Meta's [Embedded Signup setup](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/implementation) and [Tech Provider onboarding guide](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-customers-as-a-tech-provider).
+
+### Messaging and templates
+
 The CRM follows WhatsApp's customer-care window:
 
 - A customer message opens a 24-hour window for free-form replies.

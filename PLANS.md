@@ -74,7 +74,14 @@
 - [ ] Review a real authenticated Meta connection after the required external approval.
 
 
-## Meta reviewer account
+## WhatsApp onboarding with the approved permissions
+
+- [x] Confirm the app is published, the business is verified and the two WhatsApp permissions are approved.
+- [x] Enable embedded browser OAuth and validate the production WhatsApp integration redirect in Meta.
+- [x] Verify the WABA and phone using the exchanged token and require a successful webhook subscription.
+- [ ] Owner deploys the updated CRM and verifies inbound and outbound messages with a connected number.
+
+## Meta reviewer account (historical)
 
 - [x] Inspect the authentication and multi-tenant bootstrap flow.
 - [x] Select an isolated reviewer email, workspace, and owner role.
@@ -84,7 +91,7 @@
 - [ ] Restore the disabled WhatsApp Business Account before live messaging evidence.
 - [ ] Reconnect a review-safe WhatsApp asset if Meta requires interactive testing.
 
-## Meta `business_management` resubmission
+## Meta `business_management` resubmission (superseded)
 
 - [x] Goal 1: Confirm that the permission belongs to the planned multi-tenant Embedded Signup flow.
 - [x] Goal 2: Add tenant-scoped WhatsApp connection fields and a server-side encrypted token vault.
@@ -110,7 +117,7 @@
 - [ ] Goal: Record an English end-to-end screencast showing Meta login, consent, business/WABA selection, connection, and the resulting CRM state.
 - [ ] Goal: Resubmit only after the video matches the actual production flow and the server-to-server token model is explicitly documented.
 
-## Pending production activation
+## Original production activation checklist (historical)
 
 - [ ] Goal: Rotate the credential embedded in the local Git remote before pushing changes.
 - [x] Goal: Commit/deploy the current Embedded Signup implementation to the Vercel project; production smoke check passes.

@@ -3,56 +3,26 @@ import 'server-only'
 import { WhatsappConnectionSource, WhatsappPhoneRegistrationStatus } from '../../../prisma/generated/prisma/client'
 
 import { type EmbeddedSignupSessionInfo } from '@/lib/whatsapp/embedded-signup-message'
-import { formatEmbeddedSignupWabaVerificationError } from '@/lib/whatsapp/embedded-signup-errors'
 import { exchangeMetaEmbeddedSignupCode, requestMetaApi, WhatsappMetaApiError } from '@/lib/whatsapp/meta-client'
 import { getNextMetaPageCursor } from '@/lib/whatsapp/meta-pagination'
-import { registerTenantWhatsappPhoneNumber } from '@/lib/whatsapp/phone-number-registration'
-import { getProviderSystemUserConfiguration } from '@/lib/whatsapp/provider-system-user'
+import { registerTenantWhatsappPhoneNumber, WhatsappPhoneConflictError } from '@/lib/whatsapp/phone-number-registration'
 
-type MetaWabaResponse = {
-  id?: string
-  name?: string
-  error?: {
-    message?: string
-  }
-}
-
-type MetaPhoneNumberResponse = {
-  id?: string
+type MetaPhone = {
+  id: string
   display_phone_number?: string
   verified_name?: string
   quality_rating?: string
   code_verification_status?: string
-  error?: {
-    message?: string
-  }
+  status?: string
 }
 
-type MetaPhoneNumberListResponse = {
-  data?: MetaPhoneNumberResponse[]
+type MetaPhonePage = {
+  data?: MetaPhone[]
+  paging?: { next?: string; cursors?: { after?: string } }
 }
 
-type MetaBusinessWabaListResponse = {
-  data?: Array<{
-    id?: string
-    name?: string
-  }>
-  paging?: {
-    next?: string
-    cursors?: {
-      after?: string
-    }
-  }
-}
-
-type MetaSubscribeResponse = {
-  success?: boolean
-  error?: {
-    message?: string
-  }
-}
-
-const MAX_BUSINESS_WABA_PAGES = 100
+const MAX_PHONE_PAGES = 100
+const PHONE_FIELDS = 'id,display_phone_number,verified_name,quality_rating,code_verification_status,status'
 
 export class EmbeddedSignupError extends Error {
   statusCode: number
@@ -64,204 +34,97 @@ export class EmbeddedSignupError extends Error {
   }
 }
 
-function normalizeId(value: string | null | undefined, fieldName: string): string
-function normalizeId(value: string | null | undefined, fieldName: string, required: false): string | null
-function normalizeId(value: string | null | undefined, fieldName: string, required = true) {
-  const normalizedValue = value?.trim() ?? ''
+const normalizeId = (value: string, field: string) => {
+  const id = value.trim()
 
-  if (!normalizedValue && !required) return null
-
-  if (!/^\d{6,32}$/.test(normalizedValue)) {
-    throw new EmbeddedSignupError(`${fieldName} no tiene un formato valido.`)
+  if (!/^\d{6,32}$/.test(id)) {
+    throw new EmbeddedSignupError(`${field} no tiene un formato válido.`)
   }
 
-  return normalizedValue
+  return id
 }
 
-const normalizeCode = (value: string | null | undefined) => {
-  const code = value?.trim() ?? ''
+const findAuthorizedPhone = async (wabaId: string, requestedId: string | null, accessToken: string) => {
+  const seen = new Set<string>()
+  let cursor: string | null = null
+  let candidate: MetaPhone | undefined
 
-  if (!code || code.length > 4096) {
-    throw new EmbeddedSignupError('Meta no devolvio un codigo de onboarding valido.')
-  }
+  // The account's phone list proves membership even when the token can read several accounts.
+  for (let page = 0; page < MAX_PHONE_PAGES; page++) {
+    const query = new URLSearchParams({ fields: PHONE_FIELDS, limit: '100' })
 
-  return code
-}
+    if (cursor) query.set('after', cursor)
 
-const discoverPhoneNumberId = async (wabaId: string, accessToken: string) => {
-  let response: MetaPhoneNumberListResponse
-
-  try {
-    response = await requestMetaApi<MetaPhoneNumberListResponse>(
-      `${encodeURIComponent(wabaId)}/phone_numbers?fields=id,display_phone_number,verified_name,quality_rating,code_verification_status`,
+    const response: MetaPhonePage = await requestMetaApi<MetaPhonePage>(
+      `${wabaId}/phone_numbers?${query}`,
       { method: 'GET' },
       accessToken
     )
-  } catch (error) {
-    if (error instanceof WhatsappMetaApiError) {
-      throw new EmbeddedSignupError(error.message, error.statusCode)
+
+    if (!Array.isArray(response.data)) {
+      throw new EmbeddedSignupError('Meta no devolvió la lista de números de WhatsApp.', 502)
     }
 
-    throw error
-  }
-
-  const phoneNumbers = response.data ?? []
-
-  if (phoneNumbers.length !== 1 || !phoneNumbers[0]?.id) {
-    throw new EmbeddedSignupError(
-      'Meta no devolvió un único número de teléfono para este WABA. Selecciona un número desde el flujo de onboarding e inténtalo nuevamente.'
-    )
-  }
-
-  return phoneNumbers[0].id
-}
-
-const verifyConnectedResources = async (sessionInfo: EmbeddedSignupSessionInfo, accessToken: string) => {
-  let waba: MetaWabaResponse
-  let phoneNumber: MetaPhoneNumberResponse
-  const phoneNumberId = sessionInfo.phoneNumberId?.trim() || (await discoverPhoneNumberId(sessionInfo.wabaId, accessToken))
-
-  try {
-    ;[waba, phoneNumber] = await Promise.all([
-      requestMetaApi<MetaWabaResponse>(
-        `${encodeURIComponent(sessionInfo.wabaId)}?fields=id,name`,
-        { method: 'GET' },
-        accessToken
-      ),
-      requestMetaApi<MetaPhoneNumberResponse>(
-        `${encodeURIComponent(phoneNumberId)}?fields=id,display_phone_number,verified_name,quality_rating,code_verification_status`,
-        { method: 'GET' },
-        accessToken
-      )
-    ])
-  } catch (error) {
-    if (error instanceof WhatsappMetaApiError) {
-      throw new EmbeddedSignupError(error.message, error.statusCode)
-    }
-
-    throw error
-  }
-
-  if (waba.id && waba.id !== sessionInfo.wabaId) {
-    throw new EmbeddedSignupError('Meta devolvio un WhatsApp Business Account diferente al seleccionado.')
-  }
-
-  if (phoneNumber.id && phoneNumber.id !== phoneNumberId) {
-    throw new EmbeddedSignupError('Meta devolvio un numero de WhatsApp diferente al seleccionado.')
-  }
-
-  return {
-    phoneNumber,
-    phoneNumberId
-  }
-}
-
-const verifyWabaBelongsToBusiness = async (businessId: string, wabaId: string, accessToken: string) => {
-  const wabas: MetaBusinessWabaListResponse['data'] = []
-  let cursor: string | null = null
-  let hasMorePages = false
-
-  try {
-    for (let page = 0; page < MAX_BUSINESS_WABA_PAGES; page += 1) {
-      const query = new URLSearchParams({
-        fields: 'id,name',
-        limit: '100'
-      })
-
-      if (cursor) query.set('after', cursor)
-
-      const response = await requestMetaApi<MetaBusinessWabaListResponse>(
-        `${encodeURIComponent(businessId)}/client_whatsapp_business_accounts?${query.toString()}`,
-        { method: 'GET' },
-        accessToken
-      )
-
-      wabas.push(...(response.data ?? []))
-
-      const nextCursor = getNextMetaPageCursor(cursor, response)
-
-      if (!nextCursor) {
-        hasMorePages = false
-        break
+    for (const phone of response.data) {
+      if (typeof phone?.id !== 'string' || !/^\d{6,32}$/.test(phone.id)) {
+        throw new EmbeddedSignupError('Meta devolvió un identificador de teléfono inválido.', 502)
       }
 
-      cursor = nextCursor
-      hasMorePages = true
-    }
-  } catch (error) {
-    if (error instanceof WhatsappMetaApiError) {
-      throw new EmbeddedSignupError(formatEmbeddedSignupWabaVerificationError(error.message), error.statusCode)
+      if (requestedId) {
+        if (phone.id === requestedId) return phone
+      } else if (candidate && candidate.id !== phone.id) {
+        throw new EmbeddedSignupError('La cuenta tiene varios números. Selecciona uno en Meta e inténtalo de nuevo.')
+      } else {
+        candidate = phone
+      }
     }
 
-    throw error
+    if (!response.paging?.next) {
+      if (candidate) return candidate
+
+      throw new EmbeddedSignupError('No se encontró un número autorizado en la cuenta de WhatsApp seleccionada.', 403)
+    }
+
+    const next = getNextMetaPageCursor(cursor, response)
+
+    if (!next || seen.has(next)) break
+    seen.add(next)
+    cursor = next
   }
 
-  if (hasMorePages) {
+  throw new EmbeddedSignupError('No se pudo verificar la lista completa de números en Meta. Vuelve a intentarlo.', 502)
+}
+
+const getRegistrationStatus = async (phone: MetaPhone, isAppOnboarding: boolean, accessToken: string) => {
+  if (phone.status === 'CONNECTED') return WhatsappPhoneRegistrationStatus.REGISTERED
+  if (!isAppOnboarding) return WhatsappPhoneRegistrationStatus.PENDING
+
+  // A browser event alone cannot certify that a WhatsApp Business app number is already registered.
+  const details = await requestMetaApi<{ id?: string; is_on_biz_app?: boolean; platform_type?: string }>(
+    `${phone.id}?fields=id,is_on_biz_app,platform_type`,
+    { method: 'GET' },
+    accessToken
+  )
+
+  if (details.id !== phone.id || details.is_on_biz_app !== true || details.platform_type !== 'CLOUD_API') {
     throw new EmbeddedSignupError(
-      'Meta devolvió demasiadas páginas de WABAs para verificar el Business Portfolio. Inténtalo nuevamente.',
-      502
+      'Meta aún no confirma la conexión con la app de WhatsApp Business. Vuelve a intentarlo.',
+      409
     )
   }
 
-  if (!wabas.some(item => item.id === wabaId)) {
-    throw new EmbeddedSignupError(
-      'El WABA seleccionado no pertenece al Business Portfolio autorizado para este workspace.',
-      403
-    )
-  }
+  return WhatsappPhoneRegistrationStatus.REGISTERED
 }
 
 const subscribeAppToWaba = async (wabaId: string, accessToken: string) => {
-  try {
-    await requestMetaApi<MetaSubscribeResponse>(
-      `${encodeURIComponent(wabaId)}/subscribed_apps`,
-      { method: 'POST' },
-      accessToken
-    )
-  } catch (error) {
-    if (error instanceof WhatsappMetaApiError) {
-      throw new EmbeddedSignupError(
-        `No pudimos suscribir el CRM a los webhooks del WABA: ${error.message}`,
-        error.statusCode
-      )
-    }
+  const result = await requestMetaApi<{ success?: boolean }>(
+    `${wabaId}/subscribed_apps`,
+    { method: 'POST' },
+    accessToken
+  )
 
-    throw error
-  }
-}
-
-const attachProviderSystemUser = async (wabaId: string) => {
-  let configuration
-
-  try {
-    configuration = getProviderSystemUserConfiguration()
-  } catch (error) {
-    if (error instanceof Error) {
-      throw new EmbeddedSignupError(error.message, 503)
-    }
-
-    throw error
-  }
-
-  if (!configuration) return
-
-  const { systemUserId, systemUserToken } = configuration
-
-  try {
-    await requestMetaApi(
-      `${encodeURIComponent(wabaId)}/assigned_users?user=${encodeURIComponent(systemUserId)}&tasks=%5B%22MANAGE%22%5D`,
-      { method: 'POST' },
-      systemUserToken
-    )
-  } catch (error) {
-    if (error instanceof WhatsappMetaApiError) {
-      throw new EmbeddedSignupError(
-        `No pudimos asignar el System User del proveedor al WABA: ${error.message}`,
-        error.statusCode
-      )
-    }
-
-    throw error
+  if (result.success !== true) {
+    throw new EmbeddedSignupError('Meta no confirmó la suscripción de la cuenta a los webhooks de WhatsApp.', 502)
   }
 }
 
@@ -270,54 +133,53 @@ export const connectTenantWhatsappViaEmbeddedSignup = async (input: {
   code: string
   sessionInfo: EmbeddedSignupSessionInfo
 }) => {
-  const code = normalizeCode(input.code)
-  const wabaId = normalizeId(input.sessionInfo.wabaId, 'WABA ID')
+  const { tenantId, sessionInfo } = input
+  const code = input.code.trim()
+  const wabaId = normalizeId(sessionInfo.wabaId, 'WABA ID')
+  const phoneNumberId = sessionInfo.phoneNumberId ? normalizeId(sessionInfo.phoneNumberId, 'Phone Number ID') : null
 
-  const phoneNumberId = input.sessionInfo.phoneNumberId
-    ? normalizeId(input.sessionInfo.phoneNumberId, 'Phone Number ID')
-    : null
-
-  const businessId = normalizeId(input.sessionInfo.businessId, 'Business ID', false)
+  if (!code || code.length > 4096) {
+    throw new EmbeddedSignupError('Meta no devolvió un código de conexión válido.')
+  }
 
   try {
-    const tokenResponse = await exchangeMetaEmbeddedSignupCode(code)
+    const { access_token: accessToken, expires_in: expiresIn } = await exchangeMetaEmbeddedSignupCode(code)
+    const account = await requestMetaApi<{ id?: string }>(`${wabaId}?fields=id,name`, { method: 'GET' }, accessToken)
 
-    const connectedPhone = await verifyConnectedResources(
-      {
-        wabaId,
-        phoneNumberId,
-        businessId
-      },
-      tokenResponse.access_token as string
-    )
-
-    if (businessId) {
-      await verifyWabaBelongsToBusiness(businessId, wabaId, tokenResponse.access_token as string)
+    if (account.id !== wabaId) {
+      throw new EmbeddedSignupError('Meta no confirmó la cuenta de WhatsApp Business seleccionada.', 403)
     }
 
-    await subscribeAppToWaba(wabaId, tokenResponse.access_token as string)
-    await attachProviderSystemUser(wabaId)
+    const phone = await findAuthorizedPhone(wabaId, phoneNumberId, accessToken)
 
-    return registerTenantWhatsappPhoneNumber({
-      tenantId: input.tenantId,
+    const registrationStatus = await getRegistrationStatus(
+      phone,
+      sessionInfo.skipPhoneRegistration === true,
+      accessToken
+    )
+
+    await subscribeAppToWaba(wabaId, accessToken)
+
+    // The browser's business_id is not proof of portfolio ownership. Only persist verified assets.
+    return await registerTenantWhatsappPhoneNumber({
+      tenantId,
       wabaId,
-      phoneNumberId: connectedPhone.phoneNumberId,
-      businessId,
-      displayPhoneNumber: connectedPhone.phoneNumber.display_phone_number,
-      verifiedName: connectedPhone.phoneNumber.verified_name,
-      qualityRating: connectedPhone.phoneNumber.quality_rating,
-      codeVerificationStatus: connectedPhone.phoneNumber.code_verification_status,
-      accessToken: tokenResponse.access_token,
-      accessTokenExpiresAt: tokenResponse.expires_in ? new Date(Date.now() + tokenResponse.expires_in * 1000) : null,
-      registrationStatus: input.sessionInfo.skipPhoneRegistration
-        ? WhatsappPhoneRegistrationStatus.REGISTERED
-        : WhatsappPhoneRegistrationStatus.PENDING,
+      phoneNumberId: phone.id,
+      displayPhoneNumber: phone.display_phone_number,
+      verifiedName: phone.verified_name,
+      qualityRating: phone.quality_rating,
+      codeVerificationStatus: phone.code_verification_status,
+      accessToken,
+      accessTokenExpiresAt: expiresIn ? new Date(Date.now() + expiresIn * 1000) : null,
+      registrationStatus,
       connectionSource: WhatsappConnectionSource.EMBEDDED_SIGNUP
     })
   } catch (error) {
-    if (error instanceof EmbeddedSignupError || error instanceof WhatsappMetaApiError) {
-      throw error
+    if (error instanceof WhatsappPhoneConflictError) {
+      throw new EmbeddedSignupError('Este número de WhatsApp ya está vinculado a otro espacio de trabajo.', 409)
     }
+
+    if (error instanceof EmbeddedSignupError || error instanceof WhatsappMetaApiError) throw error
 
     throw new EmbeddedSignupError('No pudimos completar la conexión de WhatsApp con Meta.', 502)
   }

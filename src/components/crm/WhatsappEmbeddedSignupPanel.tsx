@@ -320,6 +320,8 @@ const WhatsappEmbeddedSignupPanel = ({
         override_default_response_type: true,
         extras: {
           version: 'v4',
+          sessionInfoVersion: '3',
+          featureType: 'whatsapp_business_app_onboarding',
           setup: {},
           ...(process.env.NEXT_PUBLIC_META_EMBEDDED_SIGNUP_SOLUTION_ID
             ? { solutionID: process.env.NEXT_PUBLIC_META_EMBEDDED_SIGNUP_SOLUTION_ID }
@@ -398,9 +400,8 @@ const WhatsappEmbeddedSignupPanel = ({
           </Stack>
 
           <Alert severity='info'>
-            Necesitas ser administrador del Business Portfolio. Meta abrirá su flujo seguro para seleccionar el WABA y
-            el número; el CRM no solicita ni muestra tu contraseña de Meta. La app también debe tener acceso avanzado
-            a `business_management` aprobado en App Review para verificar que el WABA pertenece a ese portfolio.
+            Inicia sesión en Meta con una cuenta que administre el portafolio de tu negocio. Selecciona la cuenta
+            de WhatsApp Business y el número que quieres conectar a este espacio de trabajo.
           </Alert>
 
           {!isConfigured ? (

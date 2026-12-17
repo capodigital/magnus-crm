@@ -1,4 +1,6 @@
-# Meta App Review: `business_management`
+# Archived Meta App Review draft for `business_management`
+
+**Superseded in December 2026.** This draft describes the previous implementation. The current connection uses the two approved WhatsApp permissions and verifies the phone against the authorized account. Follow the [current onboarding guide](../README.md#connecting-a-workspace). Do not resubmit this draft for the current flow.
 
 ## Purpose
 

@@ -1,10 +1,12 @@
 import 'server-only'
 
 import { WhatsappConnectionSource } from '../../../prisma/generated/prisma/client'
-import type { Prisma , WhatsappPhoneRegistrationStatus } from '../../../prisma/generated/prisma/client'
+import type { Prisma, WhatsappPhoneRegistrationStatus } from '../../../prisma/generated/prisma/client'
 
 import prisma from '@/lib/prisma'
 import { encryptMetaAccessToken } from '@/lib/whatsapp/token-vault'
+
+export class WhatsappPhoneConflictError extends Error {}
 
 export type RegisterWhatsappPhoneNumberInput = {
   tenantSlug: string
@@ -83,7 +85,7 @@ const upsertWhatsappPhoneNumberForTenant = async (
   })
 
   if (existingPhoneNumber && existingPhoneNumber.tenantId !== input.tenantId) {
-    throw new Error(
+    throw new WhatsappPhoneConflictError(
       `Phone Number ID "${input.phoneNumberId}" is already linked to another tenant and will not be reassigned automatically.`
     )
   }

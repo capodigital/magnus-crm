@@ -85,9 +85,24 @@ export const decryptMetaAccessToken = (storedToken: StoredMetaAccessToken) => {
 }
 
 export const resolveMetaAccessToken = (storedToken?: StoredMetaAccessToken | null) => {
-  if (storedToken?.accessTokenExpiresAt && storedToken.accessTokenExpiresAt <= new Date()) {
+  if (
+    !storedToken?.accessTokenCiphertext &&
+    !storedToken?.accessTokenIv &&
+    !storedToken?.accessTokenAuthTag &&
+    !storedToken?.accessTokenExpiresAt
+  ) {
     return getMetaAccessToken()
   }
 
-  return decryptMetaAccessToken(storedToken ?? {}) ?? getMetaAccessToken()
+  if (storedToken.accessTokenExpiresAt && storedToken.accessTokenExpiresAt <= new Date()) {
+    throw new WhatsappMetaApiError('La autorización de WhatsApp expiró. Vuelve a conectar la cuenta con Meta.', 409)
+  }
+
+  const token = decryptMetaAccessToken(storedToken)
+
+  if (!token) {
+    throw new WhatsappMetaApiError('La autorización de WhatsApp está incompleta. Vuelve a conectar la cuenta.', 409)
+  }
+
+  return token
 }

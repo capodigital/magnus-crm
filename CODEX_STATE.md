@@ -61,7 +61,13 @@ Resolve the production Google sign-in blocker found after the user reported OAut
 - Desktop/mobile UI QA passed with local fixtures, including creation, stage changes, timeline updates, task completion and segment preview. Temporary preview seed script removed.
 - Implementation, activation steps and explicit limits: docs/crm-growth.md.
 
-## WhatsApp integration baseline
+## WhatsApp update — December 2026
+
+This update supersedes the WhatsApp approval and activation blockers in the October notes below. The app is published, the business is verified, and the two WhatsApp permissions are approved. Meta saved embedded browser OAuth and the CRM's HTTPS origin and integration URL as valid OAuth redirects. Its validator accepted the integration page. The WhatsApp Manager number ending in 5741 was connected with high quality under Magnus Ecosystem.
+
+The new backend uses the customer's exchanged token to verify WABA access, check that the phone belongs to the account and subscribe the app. It does not require `business_management` or assignment of a provider System User. The owner will deploy. A successful connection inside the CRM and actual message delivery still require a post-deployment test. See the [current instructions](README.md#connecting-a-workspace).
+
+## WhatsApp integration baseline (historical)
 
 - Reviewer user created through the existing Prisma workspace bootstrap flow.
 - Reviewer workspace: `Magnus CRM - Meta Review` (`magnus-crm-meta-review`).
@@ -84,7 +90,7 @@ Resolve the production Google sign-in blocker found after the user reported OAut
 - Added a reproducible token-vault check covering AES-256-GCM ciphertext, IV/auth tag, and round-trip decryption.
 - Added `npm run db:push` as the repeatable Prisma-only schema command.
 
-## Constraints and risks
+## October 2026 constraints and risks (historical)
 
 - The WhatsApp Business Account previously shown by Meta is disabled and must be restored before live WhatsApp tests.
 - The reviewer workspace is isolated and does not contain customer data.

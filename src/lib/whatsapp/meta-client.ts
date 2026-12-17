@@ -104,12 +104,12 @@ export const requestMetaApi = async <T = MetaMessageResponse>(
       cache: 'no-store'
     })
   } catch {
-    throw new WhatsappMetaApiError('No pudimos conectar con WhatsApp para enviar el mensaje.', 502)
+    throw new WhatsappMetaApiError('No pudimos conectar con la API de WhatsApp. Vuelve a intentarlo.', 502)
   }
 
   const payload = (await response.json().catch(() => null)) as MetaMessageResponse | null
 
-  if (!response.ok || !payload) {
+  if (!response.ok || !payload || payload.error) {
     throw new WhatsappMetaApiError(
       payload ? getMetaErrorMessage(payload) : 'Meta devolvio una respuesta invalida.',
       502
@@ -164,12 +164,14 @@ export const exchangeMetaEmbeddedSignupCode = async (code: string) => {
 
   const payload = (await response.json().catch(() => null)) as MetaEmbeddedSignupTokenResponse | null
 
-  if (!response.ok || !payload?.access_token) {
+  const accessToken = typeof payload?.access_token === 'string' ? payload.access_token.trim() : ''
+
+  if (!response.ok || !payload || payload.error || !accessToken) {
     throw new WhatsappMetaApiError(
       payload ? getMetaErrorMessage(payload) : 'Meta devolvio una respuesta invalida durante el onboarding.',
       502
     )
   }
 
-  return payload
+  return { ...payload, access_token: accessToken }
 }
