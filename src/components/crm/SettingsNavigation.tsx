@@ -19,7 +19,15 @@ export default function SettingsNavigation() {
     <Box
       component='nav'
       aria-label='Configuración'
-      sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', pb: 3, borderBottom: '1px solid', borderColor: 'divider' }}
+      sx={{
+        display: 'flex',
+        gap: 1,
+        overflowX: 'auto',
+        scrollbarWidth: 'thin',
+        pb: 2,
+        borderBottom: '1px solid',
+        borderColor: 'divider'
+      }}
     >
       {items.map(item => {
         const active = item.href === '/settings' ? pathname === item.href : pathname.startsWith(item.href)
@@ -33,9 +41,25 @@ export default function SettingsNavigation() {
             variant='text'
             color={active ? 'primary' : 'secondary'}
             startIcon={<i className={item.icon} aria-hidden='true' />}
-            sx={{ bgcolor: active ? 'primary.lighterOpacity' : 'transparent' }}
+            sx={{
+              flexShrink: 0,
+              px: { xs: 2, sm: 3 },
+              fontSize: { xs: '0.85rem', sm: '0.9375rem' },
+              '& .MuiButton-startIcon': { display: { xs: 'none', sm: 'inline-flex' } },
+              bgcolor: active ? 'primary.lighterOpacity' : 'transparent'
+            }}
           >
-            {item.label}
+            {item.href === '/settings/data-deletion' ? (
+              <>
+                Cuenta
+                <Box component='span' sx={{ display: { xs: 'none', sm: 'inline' }, whiteSpace: 'pre' }}>
+                  {' '}
+                  y privacidad
+                </Box>
+              </>
+            ) : (
+              item.label
+            )}
           </Button>
         )
       })}

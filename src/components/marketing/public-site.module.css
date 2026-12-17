@@ -1,15 +1,22 @@
 .page {
   min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
-  background:
-    radial-gradient(circle at top left, rgb(15 118 110 / 0.18), transparent 32%),
-    radial-gradient(circle at top right, rgb(200 155 60 / 0.14), transparent 28%),
-    linear-gradient(180deg, #f4f0e7 0%, var(--magnus-brand-paper) 55%, #edf4f2 100%);
+  --magnus-brand-teal: #09665d;
+  background: #f7faf9;
   color: var(--magnus-brand-ink);
+  overflow-wrap: anywhere;
 }
 
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid #076859;
+  outline-offset: 4px;
+}
+.footerCard a:focus-visible,
+.invitation a:focus-visible {
+  outline-color: #a0f5e1;
+}
 .shell {
-  width: min(1180px, calc(100% - 32px));
+  width: min(1160px, calc(100% - 80px));
   margin: 0 auto;
 }
 
@@ -18,7 +25,7 @@
   top: 0;
   z-index: 20;
   backdrop-filter: blur(18px);
-  background: rgb(246 241 233 / 0.76);
+  background: rgb(255 255 255 / 0.96);
   border-bottom: 1px solid rgb(16 33 42 / 0.08);
 }
 
@@ -57,18 +64,19 @@
   font-size: 0.74rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(16 33 42 / 0.62);
+  color: #435960;
 }
 
 .brandTitle {
-  font-size: 1rem;
+  font-size: 1.17rem;
 }
 
 .navLinks {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 28px;
   font-size: 0.94rem;
+  font-weight: 600;
   color: rgb(16 33 42 / 0.78);
 }
 
@@ -98,8 +106,8 @@
   gap: 10px;
   min-height: 46px;
   padding: 0 18px;
-  border-radius: 999px;
-  font-weight: 600;
+  border-radius: 10px;
+  font-weight: 650;
   text-decoration: none;
   transition:
     transform 160ms ease,
@@ -110,14 +118,15 @@
 
 .buttonPrimary {
   color: #f8fffd;
-  background: linear-gradient(135deg, var(--magnus-brand-teal) 0%, var(--magnus-brand-sea) 100%);
-  box-shadow: 0 18px 36px rgb(22 78 99 / 0.22);
+  background: #08695e;
+  box-shadow: 0 4px 8px #0a433a14;
 }
 
 .buttonPrimary:hover,
 .buttonPrimary:focus-visible {
   transform: translateY(-1px);
-  box-shadow: 0 22px 42px rgb(22 78 99 / 0.28);
+  background: #07564e;
+  box-shadow: 0 5px 14px #0a433a25;
 }
 
 .buttonSecondary {
@@ -144,64 +153,48 @@
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 84px);
   align-items: center;
-  padding: 64px 0 48px;
+  padding: clamp(58px, 6vw, 94px) 0;
 }
-
 .heroCopy {
-  display: flex;
-  flex-direction: column;
+  min-width: 0;
+  display: grid;
   gap: 22px;
 }
-
 .eyebrowPill {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
   gap: 10px;
-  width: fit-content;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.7);
-  border: 1px solid rgb(16 33 42 / 0.08);
-  color: var(--magnus-brand-sea);
-  font-size: 0.84rem;
+  align-items: center;
+  color: #0b615a;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
+  font-size: 0.82rem;
 }
-
+.eyebrowPill::before {
+  content: '';
+  width: 30px;
+  height: 3px;
+  background: #bc8a30;
+}
 .heroTitle {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.8rem, 5vw, 4.3rem);
-  line-height: 1.03;
-  letter-spacing: -0.04em;
-  color: var(--magnus-brand-ink);
+  font-size: clamp(3rem, 5.4vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.055;
+  letter-spacing: -0.057em;
+  color: #102d36;
 }
-
 .heroHighlight {
   display: block;
-  color: var(--magnus-brand-teal);
+  color: #08695e;
 }
-
-.productVisual {
-  min-width: 0;
-  text-align: center;
-  color: var(--magnus-brand-sea);
+.privacyNote {
+  font-size: 0.875rem;
+  color: #475d65;
 }
-
-.productVisual img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.productVisual p {
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
+.privacyNote a,
 .sectionText a,
 .ctaText a,
 .legalSection a {
@@ -234,156 +227,37 @@
   gap: 14px;
 }
 
-.heroMeta {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.metaCard {
-  padding: 18px;
-  border-radius: 22px;
-  background: rgb(255 255 255 / 0.72);
-  border: 1px solid rgb(16 33 42 / 0.1);
-  box-shadow: 0 16px 34px rgb(16 33 42 / 0.06);
-}
-
-.metaNumber {
-  display: block;
-  font-size: 1.55rem;
-  font-weight: 800;
-  color: var(--magnus-brand-sea);
-}
-
-.metaLabel {
-  display: block;
-  margin-top: 8px;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: rgb(16 33 42 / 0.68);
-}
-
-.heroPanel {
-  position: relative;
-  overflow: hidden;
-  padding: 28px;
-  border-radius: 34px;
-  background: linear-gradient(160deg, var(--magnus-brand-ink) 0%, #173847 62%, var(--magnus-brand-teal) 100%);
-  color: #f5fbfa;
-  box-shadow: 0 34px 70px rgb(16 33 42 / 0.24);
-}
-
-.heroPanel::after {
-  content: '';
-  position: absolute;
-  inset: auto -18% -26% auto;
-  width: 260px;
-  height: 260px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.08);
-}
-
-.panelHeader {
+.invitation {
+  margin: 10px auto 40px;
+  padding: 12px clamp(32px, 5vw, 76px);
+  color: #fff;
+  background: #103e45;
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  align-items: flex-start;
-}
-
-.panelLabel {
-  font-size: 0.8rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgb(245 251 250 / 0.72);
-}
-
-.panelTitle {
-  margin-top: 10px;
-  font-size: 1.5rem;
-  line-height: 1.2;
-  font-weight: 700;
-}
-
-.panelBadge {
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.12);
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.conversationStack {
-  display: grid;
-  gap: 14px;
-  margin-top: 24px;
-}
-
-.conversationCard {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 18px 16px;
+  align-items: center;
+  gap: 32px;
   border-radius: 24px;
-  background: rgb(255 255 255 / 0.1);
-  border: 1px solid rgb(255 255 255 / 0.12);
 }
-
-.conversationTitle {
-  font-size: 1rem;
-  font-weight: 700;
+.invitation img {
+  width: clamp(200px, 29%, 320px);
+  height: auto;
 }
-
-.conversationText {
-  margin-top: 6px;
-  font-size: 0.93rem;
-  line-height: 1.55;
-  color: rgb(245 251 250 / 0.82);
+.invitation p {
+  color: #e1f4f0;
+  margin: 14px 0 22px;
+  line-height: 1.6;
 }
-
-.conversationMeta {
-  min-width: 116px;
-  text-align: right;
+.invitation .buttonSecondary {
+  background: white;
 }
-
-.conversationValue {
-  font-size: 1.35rem;
-  font-weight: 800;
+.heroActions i,
+.invitation i {
+  font-size: 1.2rem;
 }
-
-.conversationStatus {
-  margin-top: 8px;
-  font-size: 0.8rem;
-  color: rgb(245 251 250 / 0.72);
+.section:nth-of-type(2) {
+  background: white;
+  border-block: 1px solid #d9e7e3;
 }
-
-.proofBar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 6px;
-}
-
-.proofItem {
-  padding: 18px 20px;
-  border-radius: 24px;
-  background: rgb(255 255 255 / 0.82);
-  border: 1px solid rgb(16 33 42 / 0.08);
-}
-
-.proofTitle {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgb(16 33 42 / 0.5);
-}
-
-.proofText {
-  margin-top: 10px;
-  font-size: 1rem;
-  line-height: 1.45;
-  font-weight: 600;
-}
-
 .section {
   padding: 64px 0;
 }
@@ -396,9 +270,10 @@
 }
 
 .sectionTitle {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.2rem, 5vw, 3.3rem);
-  line-height: 1;
+  font-weight: 750;
+  font-size: clamp(1.95rem, 3.2vw, 2.65rem);
+  line-height: 1.14;
+  text-wrap: balance;
   letter-spacing: -0.04em;
 }
 
@@ -416,21 +291,17 @@
 }
 
 .featureCard {
-  padding: 24px;
-  border-radius: 28px;
-  background: rgb(255 255 255 / 0.78);
-  border: 1px solid rgb(16 33 42 / 0.08);
-  box-shadow: 0 18px 38px rgb(16 33 42 / 0.06);
+  padding: 22px 24px 24px 0;
+  border-top: 1px solid #cfdedb;
 }
-
 .featureIndex {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 42px;
   height: 42px;
-  border-radius: 999px;
-  background: rgb(15 118 110 / 0.12);
+  border-radius: 12px;
+  background: #e5f3ef;
   color: var(--magnus-brand-teal);
   font-weight: 800;
 }
@@ -532,7 +403,7 @@
 }
 
 .footerCard .brandEyebrow {
-  color: rgb(246 251 250 / 0.42);
+  color: #a9c9c5;
 }
 
 .footerCard .brandTitle {
@@ -634,89 +505,167 @@
   gap: 8px;
 }
 
-@media (max-width: 1024px) {
-  .hero,
-  .conversionPanel,
-  .featureGrid,
-  .proofBar {
-    grid-template-columns: 1fr;
+@media (max-width: 980px) {
+  .navLinks {
+    gap: 16px;
   }
-
-  .heroPanel {
-    order: -1;
+  .featureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-@media (max-width: 760px) {
-  .headerInner {
-    display: grid;
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 12px;
-    padding: 12px 0;
-  }
-
-  .header {
-    position: static;
-  }
-
+@media (max-width: 900px) {
   .navLinks {
-    justify-content: center;
-    flex-wrap: wrap;
+    display: none;
   }
-
-  .heroActions,
+  .hero,
+  .conversionPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .heroCopy {
+    max-width: 590px;
+    justify-self: center;
+    text-align: center;
+    justify-items: center;
+  }
+  .heroTitle {
+    font-size: clamp(2.2rem, 8vw, 3.8rem);
+  }
+  .hero {
+    padding: 44px 0;
+    gap: 36px;
+  }
+  .invitation {
+    padding: 28px;
+  }
   .footerCard {
     flex-direction: column;
-    align-items: stretch;
   }
-
-  .hero {
-    padding: 32px 0 16px;
-    gap: 12px;
-  }
-
-  .heroTitle {
-    font-size: clamp(2.6rem, 10vw, 3.8rem);
-    line-height: 1.06;
-  }
-
-  .productVisual {
-    max-width: 340px;
-    justify-self: center;
-  }
-
-  .section {
-    padding: 32px 0;
-  }
-
-  .legalMain {
-    padding: 24px 0 40px;
-  }
-
-  .legalTitle {
-    line-height: 1.08;
-  }
-
-  .heroMeta {
-    grid-template-columns: 1fr;
-  }
-
-  .legalCard,
-  .heroPanel,
-  .featureCard,
-  .conversionPanel,
-  .ctaCard,
-  .footerCard {
-    padding: 22px;
-    border-radius: 24px;
-  }
-
   .shell {
-    width: min(100% - 24px, 1180px);
+    width: calc(100% - 48px);
   }
 }
-
+@media (max-width: 640px) {
+  .shell {
+    width: calc(100% - 36px);
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brandTitle {
+    font-size: 1rem;
+    letter-spacing: -0.03em;
+  }
+  .brandLogo {
+    width: 27px;
+  }
+  .header .brandEyebrow,
+  .header .buttonPrimary {
+    display: none;
+  }
+  .headerInner {
+    min-height: 64px;
+    gap: 8px;
+  }
+  .header .buttonGhost {
+    font-size: 0.9rem;
+    padding: 0 12px;
+    color: #075950;
+    background: #e5f3ef;
+    min-height: 40px;
+  }
+  .hero {
+    padding: 38px 0;
+  }
+  .heroCopy {
+    text-align: left;
+    justify-items: start;
+    gap: 16px;
+  }
+  .heroTitle {
+    font-size: clamp(2rem, 9.9vw, 3.5rem);
+  }
+  .heroText {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .heroActions {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+  .heroActions a {
+    padding: 0 10px;
+    font-size: 0.89rem;
+    flex: auto;
+  }
+  .heroActions .buttonSecondary {
+    border-color: #869d9a;
+  }
+  .eyebrowPill {
+    font-size: 0.71rem;
+    letter-spacing: 0.05em;
+  }
+  .eyebrowPill::before {
+    width: 18px;
+  }
+  .featureGrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .featureCard {
+    padding: 22px 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  .featureIndex {
+    grid-row: span 2;
+  }
+  .featureTitle {
+    margin: 0;
+    font-size: 1.07rem;
+  }
+  .featureText {
+    margin-top: 6px;
+    font-size: 0.94rem;
+  }
+  .section {
+    padding: 38px 0;
+  }
+  .conversionPanel,
+  .legalCard,
+  .footerCard,
+  .ctaCard {
+    min-width: 0;
+    padding: 18px;
+    border-radius: 16px;
+  }
+  .checkItem > div,
+  .footerCard > div {
+    min-width: 0;
+  }
+  .legalTitle {
+    line-height: 1.12;
+    font-size: 2rem;
+  }
+  .invitation {
+    padding: 28px 22px;
+  }
+  .invitation img {
+    display: none;
+  }
+  .invitation .buttonSecondary {
+    width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .heroActions i {
+    display: none;
+  }
+  .heroActions a {
+    font-size: 0.83rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .buttonPrimary,
   .buttonSecondary,

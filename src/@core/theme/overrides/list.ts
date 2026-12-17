@@ -48,7 +48,7 @@ const list: Theme['components'] = {
             backgroundColor: 'var(--mui-palette-primary-mainOpacity)'
           },
           '& .MuiTypography-root': {
-            color: 'var(--mui-palette-primary-main)'
+            color: 'var(--mui-palette-text-primary)'
           },
           '& + .MuiListItemSecondaryAction-root .MuiIconButton-root': {
             color: 'var(--mui-palette-primary-main)'

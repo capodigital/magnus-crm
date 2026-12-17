@@ -52,7 +52,13 @@ export default function ContactsWorkspace({
         description='Clientes, prospectos y su historial en un mismo lugar.'
         action={
           canWrite ? (
-            <Stack direction='row' spacing={2} useFlexGap flexWrap='wrap'>
+            <Stack
+              direction='row'
+              spacing={2}
+              useFlexGap
+              flexWrap='wrap'
+              sx={{ '& > button': { flexGrow: 1, px: 2.5 } }}
+            >
               <Button variant='outlined' onClick={() => setCreate('PROSPECT')}>
                 Nuevo contacto
               </Button>

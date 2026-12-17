@@ -11,9 +11,7 @@ import { signIn } from 'next-auth/react'
 // MUI Imports
 import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
-import Checkbox from '@mui/material/Checkbox'
 import Divider from '@mui/material/Divider'
-import FormControlLabel from '@mui/material/FormControlLabel'
 import IconButton from '@mui/material/IconButton'
 import InputAdornment from '@mui/material/InputAdornment'
 import Stack from '@mui/material/Stack'
@@ -77,9 +75,7 @@ const LoginV2 = ({ callbackUrl, hasGoogleProvider, initialError }: LoginProps) =
     <AuthPageLayout variant='login'>
       <div className='flex flex-col gap-1'>
         <Typography variant='h4' component='h1'>{`Bienvenido a ${themeConfig.templateName}`}</Typography>
-        <Typography color='text.secondary'>
-          Accede a tu espacio de trabajo para consultar clientes, oportunidades y conversaciones.
-        </Typography>
+        <Typography color='text.secondary'>Retoma tus conversaciones y revisa las ventas pendientes.</Typography>
       </div>
 
       <GoogleSignInButton
@@ -93,7 +89,7 @@ const LoginV2 = ({ callbackUrl, hasGoogleProvider, initialError }: LoginProps) =
         <CustomTextField
           autoFocus
           fullWidth
-          label='Email'
+          label='Correo electrónico'
           placeholder='tu@empresa.com'
           type='email'
           autoComplete='email'
@@ -129,13 +125,6 @@ const LoginV2 = ({ callbackUrl, hasGoogleProvider, initialError }: LoginProps) =
 
         {errorMessage ? <Alert severity='error'>{errorMessage}</Alert> : null}
 
-        <div className='flex justify-between items-center gap-x-3 gap-y-1 flex-wrap'>
-          <FormControlLabel control={<Checkbox />} label='Recordarme' />
-          <Typography component='span' variant='body2' color='text.secondary'>
-            Tu espacio de trabajo
-          </Typography>
-        </div>
-
         <Button fullWidth variant='contained' type='submit' disabled={isSubmitting || googlePending}>
           {isSubmitting ? 'Iniciando sesión…' : 'Iniciar sesión'}
         </Button>
@@ -149,7 +138,7 @@ const LoginV2 = ({ callbackUrl, hasGoogleProvider, initialError }: LoginProps) =
             href={`/register?callbackUrl=${encodeURIComponent(safeCallbackUrl)}`}
             color='primary.main'
           >
-            Crear acceso
+            Crear cuenta
           </Typography>
         </Typography>
         <Typography variant='body2' color='text.secondary'>

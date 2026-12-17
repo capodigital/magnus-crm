@@ -22,26 +22,29 @@ export default function RecordsPagination({ page, total, href }: { page: number;
       sx={{ p: 3, borderTop: '1px solid', borderColor: 'divider' }}
     >
       <Typography variant='body2' color='text.secondary'>
-        {total} registros · Página {page} de {lastPage}
+        {total === 1 ? '1 registro' : total + ' registros'}
+        {lastPage > 1 && ` · Página ${page} de ${lastPage}`}
       </Typography>
-      <Stack direction='row' spacing={1}>
-        <Button
-          href={`${href}${separator}page=${Math.max(1, page - 1)}`}
-          disabled={page <= 1}
-          size='small'
-          variant='outlined'
-        >
-          Anterior
-        </Button>
-        <Button
-          href={`${href}${separator}page=${page + 1}`}
-          disabled={page >= lastPage}
-          size='small'
-          variant='outlined'
-        >
-          Siguiente
-        </Button>
-      </Stack>
+      {(lastPage > 1 || page > 1) && (
+        <Stack direction='row' spacing={1}>
+          <Button
+            href={`${href}${separator}page=${Math.max(1, page - 1)}`}
+            disabled={page <= 1}
+            size='small'
+            variant='outlined'
+          >
+            Anterior
+          </Button>
+          <Button
+            href={`${href}${separator}page=${page + 1}`}
+            disabled={page >= lastPage}
+            size='small'
+            variant='outlined'
+          >
+            Siguiente
+          </Button>
+        </Stack>
+      )}
     </Stack>
   )
 }

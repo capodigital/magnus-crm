@@ -41,8 +41,36 @@ export default function LeadsTable({ leads }: { leads: WorkspaceLead[] }) {
     )
 
   return (
-    <TableContainer>
-      <Table aria-label='Oportunidades comerciales' sx={{ minWidth: 680 }}>
+    <TableContainer sx={{ containerType: 'inline-size' }}>
+      <Table
+        aria-label='Oportunidades comerciales'
+        sx={{
+          '& .MuiTableCell-root': { px: 3, overflowWrap: 'anywhere' },
+          '@container (max-width: 650px)': {
+            '&, & tbody': { display: 'block' },
+            '& thead': { display: 'none' },
+            '& tbody tr': {
+              display: 'grid',
+              gridTemplateColumns: 'minmax(0,1fr) auto',
+              gap: 1,
+              p: 4,
+              borderBottom: '1px solid',
+              borderColor: 'divider'
+            },
+            '& tbody tr:last-child': { borderBottom: 0 },
+            '& tbody td.MuiTableCell-root': {
+              display: 'block',
+              p: 0,
+              border: 0,
+              gridColumn: '1/-1',
+              fontSize: '0.84rem'
+            },
+            '& tbody td.MuiTableCell-root:first-child': { gridColumn: 1, mb: 1 },
+            '& tbody td.MuiTableCell-root:last-child': { gridColumn: 2, gridRow: 1 },
+            '& td[data-label]::before': { content: 'attr(data-label)', fontWeight: 600, marginInlineEnd: 1.5 }
+          }
+        }}
+      >
         <TableHead>
           <TableRow>
             {['Oportunidad / Contacto', 'Etapa', 'Responsable', 'Origen', 'Estado'].map(label => (
@@ -65,9 +93,9 @@ export default function LeadsTable({ leads }: { leads: WorkspaceLead[] }) {
                   </Link>
                 </Stack>
               </TableCell>
-              <TableCell>{lead.stage?.name ?? 'Sin etapa'}</TableCell>
-              <TableCell>{lead.ownerUser?.name ?? 'Sin asignar'}</TableCell>
-              <TableCell>{sourceLabels[lead.sourceChannel] ?? lead.sourceChannel}</TableCell>
+              <TableCell data-label='Etapa'>{lead.stage?.name ?? 'Sin etapa'}</TableCell>
+              <TableCell data-label='Responsable'>{lead.ownerUser?.name ?? 'Sin asignar'}</TableCell>
+              <TableCell data-label='Origen'>{sourceLabels[lead.sourceChannel] ?? lead.sourceChannel}</TableCell>
               <TableCell>
                 <Chip
                   size='small'

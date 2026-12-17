@@ -15,8 +15,13 @@ import { verticalLayoutClasses } from '@layouts/utils/layoutClasses'
 
 const NavbarContent = () => {
   return (
-    <div className={classnames(verticalLayoutClasses.navbarContent, 'flex items-center justify-between gap-4 is-full')}>
-      <div className='flex items-center gap-4 min-is-0 overflow-hidden'>
+    <div
+      className={classnames(
+        verticalLayoutClasses.navbarContent,
+        'flex items-center justify-between gap-1 sm:gap-4 is-full'
+      )}
+    >
+      <div className='flex items-center gap-1 sm:gap-4 min-is-0 overflow-hidden'>
         <NavToggle />
         <WorkspaceHeader />
       </div>

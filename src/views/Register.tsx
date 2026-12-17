@@ -107,9 +107,9 @@ const Register = ({ callbackUrl, hasGoogleProvider }: RegisterProps) => {
   return (
     <AuthPageLayout variant='register'>
       <div className='flex flex-col gap-1'>
-        <Typography variant='h4' component='h1'>{`Registra tu empresa en ${themeConfig.templateName}`}</Typography>
+        <Typography variant='h4' component='h1'>{`Empieza con ${themeConfig.templateName}`}</Typography>
         <Typography color='text.secondary'>
-          Crea el espacio de trabajo de tu empresa para organizar clientes, oportunidades y conversaciones.
+          Crea la cuenta de tu empresa y organiza el seguimiento de tus clientes.
         </Typography>
       </div>
 
@@ -125,7 +125,7 @@ const Register = ({ callbackUrl, hasGoogleProvider }: RegisterProps) => {
           autoFocus
           fullWidth
           label='Empresa'
-          placeholder='Magnus Ecosystems'
+          placeholder='Nombre de tu empresa'
           value={companyName}
           onChange={event => setCompanyName(event.target.value)}
         />
@@ -138,7 +138,7 @@ const Register = ({ callbackUrl, hasGoogleProvider }: RegisterProps) => {
         />
         <CustomTextField
           fullWidth
-          label='Email de trabajo'
+          label='Correo de trabajo'
           placeholder='tu@empresa.com'
           type='email'
           autoComplete='email'
@@ -191,7 +191,7 @@ const Register = ({ callbackUrl, hasGoogleProvider }: RegisterProps) => {
         {errorMessage ? <Alert severity='error'>{errorMessage}</Alert> : null}
 
         <Button fullWidth variant='contained' type='submit' disabled={isSubmitting || googlePending}>
-          {isSubmitting ? 'Creando empresa…' : 'Crear empresa y entrar'}
+          {isSubmitting ? 'Creando empresa…' : 'Crear cuenta y entrar'}
         </Button>
       </form>
 

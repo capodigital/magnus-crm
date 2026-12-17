@@ -8,5 +8,14 @@ export default async function HomePage() {
   const workspace = context.tenant ?? context.memberships[0]?.tenant
   const summary = workspace ? await getWorkspaceSummary(workspace.id) : null
 
-  return <HomeDashboard workspaceName={workspace?.name ?? null} summary={summary} />
+  const role = (context.membership ?? context.memberships[0])?.role
+
+  return (
+    <HomeDashboard
+      workspaceName={workspace?.name ?? null}
+      summary={summary}
+      canWrite={!!role && role !== 'VIEWER'}
+      canMarket={role === 'ADMIN' || role === 'OWNER'}
+    />
+  )
 }

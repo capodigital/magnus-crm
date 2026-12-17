@@ -137,6 +137,8 @@ const WhatsappEmbeddedSignupPanel = ({
 }: WhatsappEmbeddedSignupPanelProps) => {
   const router = useRouter()
   const [isConnecting, setIsConnecting] = useState(false)
+  const [changeNumber, setChangeNumber] = useState(false)
+  const showSignup = !initialPhoneNumber || changeNumber
   const [isReady, setIsReady] = useState(false)
   const [isRegistering, setIsRegistering] = useState(false)
   const [registrationPin, setRegistrationPin] = useState('')
@@ -192,10 +194,10 @@ const WhatsappEmbeddedSignupPanel = ({
       setSuccessMessage(
         'WhatsApp conectado' + (payload.result.displayPhoneNumber ? ': ' + payload.result.displayPhoneNumber : '') + '.'
       )
+      setChangeNumber(false)
       stateRef.current = null
       setIsReady(false)
       router.refresh()
-      prepareSignupRef.current()
     })().catch(() => {
       isSubmittingRef.current = false
       isConnectingRef.current = false
@@ -231,7 +233,7 @@ const WhatsappEmbeddedSignupPanel = ({
   }, [])
 
   useEffect(() => {
-    if (!isConfigured) return
+    if (!isConfigured || !showSignup) return
 
     let disposed = false
 
@@ -269,16 +271,19 @@ const WhatsappEmbeddedSignupPanel = ({
 
     void prepare()
 
-    const refreshTimer = window.setInterval(() => {
-      void prepare()
-    }, 5 * 60 * 1000)
+    const refreshTimer = window.setInterval(
+      () => {
+        void prepare()
+      },
+      5 * 60 * 1000
+    )
 
     return () => {
       disposed = true
       window.clearInterval(refreshTimer)
       prepareSignupRef.current = () => undefined
     }
-  }, [isConfigured])
+  }, [isConfigured, showSignup])
 
   const handleConnect = () => {
     const config = getPublicConfig()
@@ -383,53 +388,89 @@ const WhatsappEmbeddedSignupPanel = ({
           >
             <Stack spacing={1}>
               <Typography variant='h5' component='h2' sx={{ fontWeight: 800 }}>
-                Conectar WhatsApp con Meta
+                {initialPhoneNumber
+                  ? initialPhoneNumber.displayPhoneNumber || initialPhoneNumber.verifiedName || 'Número vinculado'
+                  : 'Conecta tu número de WhatsApp'}
               </Typography>
-              <Typography variant='body2' color='text.secondary'>
-                Autoriza el número de WhatsApp del workspace {workspaceName ? '"' + workspaceName + '"' : 'actual'}{' '}
-                desde Meta. Cada workspace conserva su propia conexión.
+              <Typography variant='body2' color='text.secondary' sx={{ overflowWrap: 'anywhere' }}>
+                {initialPhoneNumber
+                  ? [
+                      initialPhoneNumber.verifiedName || workspaceName,
+                      isEmbeddedConnection ? 'WhatsApp Business' : 'Conexión manual'
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')
+                  : 'Autoriza la cuenta de WhatsApp Business que usas en ' + (workspaceName || 'tu empresa') + '.'}
               </Typography>
             </Stack>
-            {initialPhoneNumber ? (
+            {initialPhoneNumber && (
               <Chip
-                color={isEmbeddedConnection ? 'success' : 'default'}
-                label={isEmbeddedConnection ? 'Conectado con Meta' : 'Conexión manual'}
-                variant='outlined'
+                color={needsPhoneRegistration ? 'warning' : 'success'}
+                label={
+                  needsPhoneRegistration
+                    ? 'Registro pendiente'
+                    : initialPhoneNumber.registrationStatus === 'REGISTERED'
+                      ? 'Número registrado'
+                      : 'Número vinculado'
+                }
+                variant='tonal'
               />
-            ) : null}
+            )}
           </Stack>
 
-          <Alert severity='info'>
-            Inicia sesión en Meta con una cuenta que administre el portafolio de tu negocio. Selecciona la cuenta
-            de WhatsApp Business y el número que quieres conectar a este espacio de trabajo.
-          </Alert>
-
-          {!isConfigured ? (
+          {initialPhoneNumber && !showSignup && isConfigured && (
+            <Button onClick={() => setChangeNumber(true)} variant='outlined' sx={{ alignSelf: 'flex-start' }}>
+              Volver a conectar con Meta
+            </Button>
+          )}
+          {showSignup && isConfigured && (
+            <>
+              <Typography variant='body2'>
+                Inicia sesión en Meta como administrador del negocio. Selecciona la cuenta y el número que quieres usar
+                en Magnus.
+              </Typography>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+                <Button
+                  variant='contained'
+                  startIcon={<i className='tabler-brand-whatsapp' aria-hidden />}
+                  onClick={handleConnect}
+                  disabled={isConnecting || !isReady}
+                >
+                  {isConnecting ? 'Conectando…' : isReady ? 'Conectar con Meta' : 'Preparando conexión…'}
+                </Button>
+                {!isReady && errorMessage && (
+                  <Button
+                    onClick={() => {
+                      setErrorMessage(null)
+                      prepareSignupRef.current()
+                    }}
+                  >
+                    Reintentar
+                  </Button>
+                )}
+                {initialPhoneNumber && (
+                  <Button
+                    disabled={isConnecting}
+                    onClick={() => {
+                      setChangeNumber(false)
+                      setErrorMessage(null)
+                      setIsReady(false)
+                    }}
+                  >
+                    Cancelar
+                  </Button>
+                )}
+              </Stack>
+            </>
+          )}
+          {!isConfigured && !initialPhoneNumber && (
             <Alert severity='warning'>
-              Falta configurar el App ID público y privado, el Config ID de Embedded Signup, el secreto de Meta o una
-              clave de cifrado Base64 válida de 32 bytes en Vercel.
+              La conexión con Meta aún no está disponible para tu empresa. Contacta con el equipo de soporte de Magnus
+              para activarla.
             </Alert>
-          ) : null}
-
+          )}
           {successMessage ? <Alert severity='success'>{successMessage}</Alert> : null}
           {errorMessage ? <Alert severity='error'>{errorMessage}</Alert> : null}
-
-          <Button variant='contained' onClick={handleConnect} disabled={isConnecting || !isConfigured || !isReady}>
-            {isConnecting ? 'Conectando con Meta...' : 'Conectar número desde Meta'}
-          </Button>
-
-          {!isReady && isConfigured && !isConnecting ? (
-            <Typography variant='caption' color='text.secondary'>
-              Preparando la conexión segura de Meta...
-            </Typography>
-          ) : null}
-
-          {initialPhoneNumber?.displayPhoneNumber || initialPhoneNumber?.verifiedName ? (
-            <Typography variant='caption' color='text.secondary'>
-              Conexión actual: {initialPhoneNumber.verifiedName ?? 'Sin nombre verificado'}
-              {initialPhoneNumber.displayPhoneNumber ? ' · ' + initialPhoneNumber.displayPhoneNumber : ''}
-            </Typography>
-          ) : null}
 
           {needsPhoneRegistration ? (
             <Stack spacing={2}>
@@ -440,7 +481,7 @@ const WhatsappEmbeddedSignupPanel = ({
               <CustomTextField
                 fullWidth
                 label='PIN de registro de WhatsApp'
-                placeholder='123456'
+                placeholder='6 dígitos'
                 value={registrationPin}
                 onChange={event => setRegistrationPin(event.target.value.replace(/\D/g, '').slice(0, 6))}
                 inputProps={{ inputMode: 'numeric', maxLength: 6 }}
@@ -449,7 +490,7 @@ const WhatsappEmbeddedSignupPanel = ({
               {registrationSuccessMessage ? <Alert severity='success'>{registrationSuccessMessage}</Alert> : null}
               {registrationErrorMessage ? <Alert severity='error'>{registrationErrorMessage}</Alert> : null}
               <Button
-                variant='outlined'
+                variant='contained'
                 onClick={handleRegisterPhone}
                 disabled={isRegistering || registrationPin.length !== 6}
               >

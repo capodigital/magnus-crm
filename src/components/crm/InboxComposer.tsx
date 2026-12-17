@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react'
 
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
 import Alert from '@mui/material/Alert'
@@ -233,7 +234,9 @@ const InboxComposer = ({ conversation, templates, now }: InboxComposerProps) => 
                   label={`Valor para {{${variableIndex}}}`}
                   value={variables[index] ?? ''}
                   onChange={event =>
-                    setVariables(current => current.map((value, currentIndex) => (currentIndex === index ? event.target.value : value)))
+                    setVariables(current =>
+                      current.map((value, currentIndex) => (currentIndex === index ? event.target.value : value))
+                    )
                   }
                   disabled={isSending}
                 />
@@ -252,11 +255,13 @@ const InboxComposer = ({ conversation, templates, now }: InboxComposerProps) => 
         </Stack>
       ) : (
         <Alert severity='warning'>
-          Todavía no tienes plantillas aprobadas. Crea una en{' '}
-          <Button href='/settings' size='small' sx={{ verticalAlign: 'baseline', p: 0, minWidth: 0 }}>
-            Configuración de WhatsApp
-          </Button>
-          .
+          Todavía no tienes plantillas aprobadas.{' '}
+          <Link
+            href='/settings/integrations/whatsapp'
+            style={{ color: 'inherit', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+          >
+            Gestionar plantillas de WhatsApp
+          </Link>
         </Alert>
       )}
     </Stack>

@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react'
 
 import Link from 'next/link'
+import { Public_Sans } from 'next/font/google'
 
 import MagnusLogoMark from '@core/svg/Logo'
 import { publicSite } from '@/configs/publicSite'
 
 import styles from './public-site.module.css'
+
+const publicSans = Public_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'] })
 
 type PublicSiteShellProps = {
   children: ReactNode
@@ -13,7 +16,7 @@ type PublicSiteShellProps = {
 
 const PublicSiteShell = ({ children }: PublicSiteShellProps) => {
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${publicSans.className}`}>
       <header className={styles.header}>
         <div className={`${styles.shell} ${styles.headerInner}`}>
           <Link href='/' className={styles.brand}>
@@ -28,11 +31,11 @@ const PublicSiteShell = ({ children }: PublicSiteShellProps) => {
             <Link href='/#funciones' className={styles.linkSoft}>
               Funciones
             </Link>
+            <Link href='/#google' className={styles.linkSoft}>
+              Tus datos
+            </Link>
             <Link href='/privacy-policy' className={styles.linkSoft}>
               Privacidad
-            </Link>
-            <Link href='/terms-of-service' className={styles.linkSoft}>
-              Términos
             </Link>
           </nav>
 
@@ -65,7 +68,7 @@ const PublicSiteShell = ({ children }: PublicSiteShellProps) => {
                 comercial.
               </p>
               <p className={styles.footerText}>
-                Soporte y privacidad: <a href={`mailto:${publicSite.contactEmail}`}>{publicSite.contactEmail}</a>
+                Soporte y privacidad · <a href={`mailto:${publicSite.contactEmail}`}>{publicSite.contactEmail}</a>
               </p>
             </div>
 

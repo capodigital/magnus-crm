@@ -65,15 +65,13 @@ const WhatsappPhoneNumberPanel = ({ workspaceName, initialPhoneNumber }: Whatsap
     setIsSubmitting(false)
 
     if (!response.ok || !payload?.result) {
-      setErrorMessage(payload?.error ?? 'No pudimos vincular el numero de WhatsApp.')
+      setErrorMessage(payload?.error ?? 'No pudimos vincular el número de WhatsApp.')
 
       return
     }
 
     setSuccessMessage(
-      payload.result.created
-        ? 'Numero de WhatsApp vinculado al workspace.'
-        : 'Numero de WhatsApp actualizado para este workspace.'
+      payload.result.created ? 'Número de WhatsApp vinculado a tu empresa.' : 'Número de WhatsApp actualizado.'
     )
   }
 
@@ -86,8 +84,8 @@ const WhatsappPhoneNumberPanel = ({ workspaceName, initialPhoneNumber }: Whatsap
               WhatsApp Cloud API
             </Typography>
             <Typography variant='body2' color='text.secondary'>
-              Vincula el numero productivo de Meta al workspace {workspaceName ? `"${workspaceName}"` : 'actual'}.
-              Este reemplaza el paso manual de poner el tenant en variables de entorno.
+              Introduce los identificadores de Meta para vincular el número de {workspaceName || 'tu empresa'}. El ID
+              del teléfono es distinto del número que ven tus clientes.
             </Typography>
           </Stack>
 
@@ -96,7 +94,7 @@ const WhatsappPhoneNumberPanel = ({ workspaceName, initialPhoneNumber }: Whatsap
               <CustomTextField
                 fullWidth
                 required
-                label='WhatsApp Business Account ID'
+                label='ID de la cuenta de WhatsApp Business'
                 placeholder='Ej. 1559076649331493'
                 value={wabaId}
                 onChange={event => setWabaId(event.target.value)}
@@ -104,14 +102,14 @@ const WhatsappPhoneNumberPanel = ({ workspaceName, initialPhoneNumber }: Whatsap
               <CustomTextField
                 fullWidth
                 required
-                label='Phone Number ID'
+                label='ID del teléfono'
                 placeholder='Ej. 1294669913720839'
                 value={phoneNumberId}
                 onChange={event => setPhoneNumberId(event.target.value)}
               />
               <CustomTextField
                 fullWidth
-                label='Numero visible'
+                label='Número visible'
                 placeholder='Ej. +1 555 123 4567'
                 value={displayPhoneNumber}
                 onChange={event => setDisplayPhoneNumber(event.target.value)}
@@ -128,7 +126,7 @@ const WhatsappPhoneNumberPanel = ({ workspaceName, initialPhoneNumber }: Whatsap
               {errorMessage ? <Alert severity='error'>{errorMessage}</Alert> : null}
 
               <Button type='submit' variant='contained' disabled={isSubmitting}>
-                {isSubmitting ? 'Vinculando...' : 'Vincular numero de WhatsApp'}
+                {isSubmitting ? 'Vinculando...' : 'Vincular número de WhatsApp'}
               </Button>
             </Stack>
           </form>

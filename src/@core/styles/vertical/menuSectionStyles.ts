@@ -18,7 +18,8 @@ const menuSectionStyles = (verticalNavOptions: VerticalNavState, theme: Theme): 
     root: {
       marginBlockStart: theme.spacing(0),
       [`& .${menuClasses.menuSectionContent}`]: {
-        color: 'var(--mui-palette-text-disabled)',
+        color: 'var(--mui-palette-text-secondary)',
+        fontWeight: 650,
         paddingInline: '12px !important',
         paddingBlock: `${theme.spacing(collapsedNotHovered ? 3.625 : 1.5)} !important`,
         marginBlockStart: theme.spacing(3.5),

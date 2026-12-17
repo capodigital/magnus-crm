@@ -2,32 +2,39 @@ import Link from 'next/link'
 
 import { publicSite } from '@/configs/publicSite'
 
+import SalesPreview from './SalesPreview'
 import styles from './public-site.module.css'
 
 const features = [
   {
-    title: 'Clientes y contactos',
-    text: 'Crea clientes y consulta su información, conversaciones, propuestas e historial de interacciones desde una misma ficha.'
-  },
-  {
-    title: 'Leads y oportunidades',
-    text: 'Registra leads manualmente, organiza las etapas de venta y sigue el avance de cada oportunidad en tu pipeline.'
-  },
-  {
+    icon: 'tabler-brand-whatsapp',
     title: 'Conversaciones de WhatsApp',
-    text: 'Conecta tu cuenta de WhatsApp Business para recibir y responder mensajes con el contexto de cada contacto.'
+    text: 'Responde desde la bandeja de tu equipo y consulta el historial del cliente antes de escribir.'
   },
   {
-    title: 'Agenda y seguimiento',
-    text: 'Registra llamadas, emails y reuniones. Organiza tareas y recordatorios en el historial de cada cliente.'
+    icon: 'tabler-address-book',
+    title: 'Una ficha por cliente',
+    text: 'Encuentra los datos de contacto, las propuestas y las últimas conversaciones en la misma ficha.'
   },
   {
-    title: 'Campañas y automatizaciones',
-    text: 'Segmenta tus contactos, prepara campañas de email y programa seguimientos para destinatarios con consentimiento.'
+    icon: 'tabler-target-arrow',
+    title: 'Oportunidades de venta',
+    text: 'Organiza tus ventas por etapas y comprueba quién se encarga de cada oportunidad.'
   },
   {
-    title: 'Asistencia para redactar',
-    text: 'Prepara borradores de propuestas y emails con IA a partir del contexto que aportas. Revísalos y edítalos antes de utilizarlos.'
+    icon: 'tabler-calendar-event',
+    title: 'Agenda de seguimiento',
+    text: 'Registra lo acordado en cada llamada y programa la próxima reunión o tarea.'
+  },
+  {
+    icon: 'tabler-mail',
+    title: 'Campañas por correo',
+    text: 'Agrupa a tus contactos por interés y programa correos para quienes aceptaron recibirlos.'
+  },
+  {
+    icon: 'tabler-writing',
+    title: 'Propuestas con IA',
+    text: 'Convierte tus notas en un primer borrador. Ajusta los detalles y revisa el texto antes de compartirlo.'
   }
 ] as const
 
@@ -52,38 +59,28 @@ const LandingPage = () => (
       <section className={styles.shell} aria-labelledby='product-title'>
         <div className={styles.hero}>
           <div className={styles.heroCopy}>
-            <span className={styles.eyebrowPill}>Por Magnus Ecosystems</span>
+            <span className={styles.eyebrowPill}>CRM para equipos comerciales</span>
             <h1 id='product-title' className={styles.heroTitle}>
-              Magnus CRM
-              <span className={styles.heroHighlight}>Cada relación, una oportunidad.</span>
+              De un mensaje
+              <span className={styles.heroHighlight}>a una venta.</span>
             </h1>
             <p className={styles.heroText}>
-              Un CRM para equipos comerciales que quieren gestionar clientes, leads y oportunidades, conversar por
-              WhatsApp y dar seguimiento con campañas de email, tareas y recordatorios desde un mismo lugar.
+              Con Magnus CRM, tu equipo responde por WhatsApp, prepara propuestas y sabe cuándo volver a contactar a
+              cada cliente.
             </p>
             <div className={styles.heroActions}>
               <Link href='/register' className={styles.buttonPrimary}>
-                Crear cuenta
+                Crear mi cuenta <i className='tabler-arrow-right' aria-hidden />
               </Link>
-              <Link href='/login' className={styles.buttonSecondary}>
-                Iniciar sesión
+              <Link href='#funciones' className={styles.buttonSecondary}>
+                Ver funciones
               </Link>
             </div>
-            <p className={styles.sectionText}>
-              Conoce cómo tratamos tu información en nuestra <Link href='/privacy-policy'>política de privacidad</Link>.
+            <p className={styles.privacyNote}>
+              Consulta nuestra <Link href='/privacy-policy'>política de privacidad</Link>.
             </p>
           </div>
-          <div className={styles.productVisual}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src='/images/illustrations/auth/magnus-login.webp'
-              width={1200}
-              height={1200}
-              alt=''
-              fetchPriority='high'
-            />
-            <p>Clientes, conversaciones y próximos pasos. Conectados.</p>
-          </div>
+          <SalesPreview />
         </div>
       </section>
 
@@ -91,18 +88,17 @@ const LandingPage = () => (
         <div className={styles.shell}>
           <div className={styles.sectionHeader}>
             <h2 id='features-title' className={styles.sectionTitle}>
-              Del primer contacto al próximo acuerdo.
+              El trabajo de tu equipo, en un solo lugar.
             </h2>
             <p className={styles.sectionText}>
-              Mantén el contexto de tus clientes y organiza el trabajo de tu equipo a lo largo de todo el proceso
-              comercial.
+              Desde la primera pregunta hasta la propuesta final, cada persona sabe qué se habló y qué queda por hacer.
             </p>
           </div>
           <div className={styles.featureGrid}>
-            {features.map((feature, index) => (
+            {features.map(feature => (
               <article key={feature.title} className={styles.featureCard}>
                 <span className={styles.featureIndex} aria-hidden='true'>
-                  {String(index + 1).padStart(2, '0')}
+                  <i className={feature.icon} />
                 </span>
                 <h3 className={styles.featureTitle}>{feature.title}</h3>
                 <p className={styles.featureText}>{feature.text}</p>
@@ -116,11 +112,9 @@ const LandingPage = () => (
         <div className={styles.shell}>
           <div className={styles.sectionHeader}>
             <h2 id='google-title' className={styles.sectionTitle}>
-              Tu acceso. Tus datos. Tu decisión.
+              ¿Qué datos compartes con Magnus?
             </h2>
-            <p className={styles.sectionText}>
-              Puedes crear una cuenta con email y contraseña o elegir Continuar con Google.
-            </p>
+            <p className={styles.sectionText}>Regístrate con tu correo y contraseña o utiliza tu cuenta de Google.</p>
           </div>
           <div className={styles.conversionPanel}>
             <div className={styles.conversionChecklist}>
@@ -176,6 +170,19 @@ const LandingPage = () => (
               </p>
             </aside>
           </div>
+        </div>
+      </section>
+      <section className={styles.shell} aria-label='Empieza con Magnus CRM'>
+        <div className={styles.invitation}>
+          <div>
+            <h2 className={styles.sectionTitle}>Organiza tu próxima venta.</h2>
+            <p>Crea el espacio de tu empresa y añade tu primer cliente.</p>
+            <Link href='/register' className={styles.buttonSecondary}>
+              Crear mi cuenta <i className='tabler-arrow-right' aria-hidden />
+            </Link>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src='/images/illustrations/auth/magnus-login.webp' alt='' width={1200} height={1200} loading='lazy' />
         </div>
       </section>
     </main>

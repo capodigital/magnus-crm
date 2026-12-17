@@ -86,7 +86,7 @@ const WhatsappTemplatesPanel = ({ workspaceName, initialTemplates }: WhatsappTem
       const payload = (await response.json().catch(() => null)) as TemplateResponse | null
 
       if (!response.ok || !payload?.result?.template) {
-        setErrorMessage(payload?.error ?? 'No pudimos enviar la plantilla a revision.')
+        setErrorMessage(payload?.error ?? 'No pudimos enviar la plantilla a revisión.')
 
         return
       }
@@ -95,7 +95,7 @@ const WhatsappTemplatesPanel = ({ workspaceName, initialTemplates }: WhatsappTem
       setName('')
       setBodyText('')
       setExampleValues([])
-      setSuccessMessage('Plantilla enviada a Meta. Podras usarla cuando aparezca como aprobada.')
+      setSuccessMessage('Plantilla enviada a Meta. Podrás usarla cuando aparezca como aprobada.')
     } catch {
       setErrorMessage('No pudimos conectar con el servidor para crear la plantilla.')
     } finally {
@@ -137,34 +137,25 @@ const WhatsappTemplatesPanel = ({ workspaceName, initialTemplates }: WhatsappTem
                 Plantillas de WhatsApp
               </Typography>
               <Typography variant='body2' color='text.secondary'>
-                Crea mensajes aprobados para contactar a clientes cuando la ventana de atencion de 24 horas haya terminado
+                Prepara mensajes reutilizables para tu equipo
                 {workspaceName ? ` en ${workspaceName}` : ''}.
               </Typography>
             </Stack>
-            <Button variant='outlined' onClick={handleSync} disabled={isSyncing} startIcon={<i className='tabler-refresh' />}>
-              {isSyncing ? 'Sincronizando...' : 'Sincronizar con Meta'}
+            <Button
+              variant='outlined'
+              sx={{ flexShrink: 0, alignSelf: { xs: 'stretch', sm: 'center' } }}
+              onClick={handleSync}
+              disabled={isSyncing}
+              startIcon={<i className='tabler-refresh' />}
+            >
+              {isSyncing ? 'Sincronizando…' : 'Sincronizar con Meta'}
             </Button>
           </Stack>
 
           <Alert severity='info'>
-            Meta revisa cada plantilla. El texto libre se usa dentro de las 24 horas; fuera de ese plazo solo se pueden enviar
-            plantillas aprobadas y activas.
+            Puedes responder con texto libre durante las 24 horas siguientes al último mensaje del cliente. Después, usa
+            una plantilla aprobada por Meta.
           </Alert>
-
-          <Stack spacing={0.75} sx={{ p: 2, border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
-            <Typography variant='subtitle2' sx={{ fontWeight: 800 }}>
-              Cómo funciona
-            </Typography>
-            <Typography variant='body2' color='text.secondary'>
-              1. El cliente escribe al negocio y se abre una ventana de atención de 24 horas.
-            </Typography>
-            <Typography variant='body2' color='text.secondary'>
-              2. Durante ese tiempo puedes responder normalmente desde la bandeja.
-            </Typography>
-            <Typography variant='body2' color='text.secondary'>
-              3. Cuando termina, eliges una plantilla aprobada y completas sus datos antes de enviarla.
-            </Typography>
-          </Stack>
 
           <Stack component='form' spacing={2.5} onSubmit={handleCreate}>
             <Typography variant='subtitle1' sx={{ fontWeight: 800 }}>
@@ -223,7 +214,8 @@ const WhatsappTemplatesPanel = ({ workspaceName, initialTemplates }: WhatsappTem
                   Ejemplos para revisión
                 </Typography>
                 <Typography variant='caption' color='text.secondary'>
-                  Meta usa estos valores solo para entender cómo se verá la plantilla. El agente pondrá los valores reales al enviar.
+                  Meta usa estos valores solo para entender cómo se verá la plantilla. El agente pondrá los valores
+                  reales al enviar.
                 </Typography>
                 <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5}>
                   {bodyVariableIndexes.map((variableIndex, index) => (
@@ -243,8 +235,13 @@ const WhatsappTemplatesPanel = ({ workspaceName, initialTemplates }: WhatsappTem
                 </Stack>
               </Stack>
             ) : null}
-            <Button type='submit' variant='contained' disabled={isSubmitting} sx={{ alignSelf: { xs: 'stretch', sm: 'flex-start' } }}>
-              {isSubmitting ? 'Enviando a Meta...' : 'Enviar a revisión de Meta'}
+            <Button
+              type='submit'
+              variant='contained'
+              disabled={isSubmitting}
+              sx={{ alignSelf: { xs: 'stretch', sm: 'flex-start' } }}
+            >
+              {isSubmitting ? 'Enviando a Meta…' : 'Enviar a revisión de Meta'}
             </Button>
             <Stack spacing={1}>
               <Typography variant='caption' color='text.secondary'>
@@ -293,11 +290,19 @@ const WhatsappTemplatesPanel = ({ workspaceName, initialTemplates }: WhatsappTem
                       <Typography variant='subtitle2' sx={{ fontWeight: 800 }}>
                         {template.name}
                       </Typography>
-                      <Chip label={whatsappTemplateStatusLabels[template.status]} color={statusColors[template.status]} size='small' />
+                      <Chip
+                        label={whatsappTemplateStatusLabels[template.status]}
+                        color={statusColors[template.status]}
+                        size='small'
+                      />
                       <Chip label={whatsappTemplateCategoryLabels[template.category]} size='small' variant='outlined' />
                       <Chip label={template.language} size='small' variant='outlined' />
                     </Stack>
-                    <Typography variant='body2' color='text.secondary' sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                    <Typography
+                      variant='body2'
+                      color='text.secondary'
+                      sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
+                    >
                       {template.bodyText}
                     </Typography>
                     {template.rejectionReason ? (
@@ -310,7 +315,8 @@ const WhatsappTemplatesPanel = ({ workspaceName, initialTemplates }: WhatsappTem
               ))
             ) : (
               <Typography variant='body2' color='text.secondary'>
-                Todavía no hay plantillas. Crea la primera para poder contactar clientes fuera de su ventana de atención.
+                Todavía no hay plantillas. Crea la primera para poder contactar clientes fuera de su ventana de
+                atención.
               </Typography>
             )}
           </Stack>

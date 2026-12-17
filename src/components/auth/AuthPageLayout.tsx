@@ -12,15 +12,15 @@ import Logo from '@/components/layout/shared/Logo'
 const artwork = {
   login: {
     image: '/images/illustrations/auth/magnus-login.webp',
-    eyebrow: 'TU NEGOCIO, EN CONEXIÓN',
-    title: 'Las buenas relaciones hacen crecer tu negocio.',
-    description: 'Conecta tus conversaciones, clientes y oportunidades en un mismo lugar.'
+    eyebrow: 'MAGNUS CRM',
+    title: 'Cada cliente tiene una historia.',
+    description: 'Revisa el último mensaje, la propuesta enviada y el próximo paso antes de responder.'
   },
   register: {
     image: '/images/illustrations/auth/magnus-register.webp',
-    eyebrow: 'UN NUEVO COMIENZO',
-    title: 'Un espacio para todo lo que viene.',
-    description: 'Construye relaciones, organiza tu equipo y dale seguimiento a cada oportunidad.'
+    eyebrow: 'VENTAS EN EQUIPO',
+    title: 'De la primera consulta al cierre.',
+    description: 'Comparte el historial de cada cliente y organiza con tu equipo quién da el siguiente paso.'
   }
 } as const
 

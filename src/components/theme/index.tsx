@@ -5,7 +5,7 @@ import { useMemo } from 'react'
 
 // MUI Imports
 import { deepmerge } from '@mui/utils'
-import { ThemeProvider, lighten, darken, createTheme } from '@mui/material/styles'
+import { ThemeProvider, lighten, darken, createTheme, getContrastRatio } from '@mui/material/styles'
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter'
 import CssBaseline from '@mui/material/CssBaseline'
 import type {} from '@mui/material/themeCssVarsAugmentation' //! Do not remove this import otherwise you will get type errors while making a production build
@@ -59,23 +59,29 @@ const CustomThemeProvider = (props: Props) => {
 
   // Merge the primary color scheme override with the core theme
   const theme = useMemo(() => {
+    const brand = settings.primaryColor || '#0F766E'
+    const lightPrimary = getContrastRatio(brand, '#FFFFFF') >= 5 ? brand : '#0B6B63'
+    const darkPrimary = getContrastRatio(brand, '#173847') >= 6 ? brand : '#71DDCA'
+
     const newTheme = {
       colorSchemes: {
         light: {
           palette: {
             primary: {
-              main: settings.primaryColor,
-              light: lighten(settings.primaryColor as string, 0.2),
-              dark: darken(settings.primaryColor as string, 0.1)
+              main: lightPrimary,
+              light: lighten(lightPrimary, 0.2),
+              dark: darken(lightPrimary, 0.14),
+              contrastText: '#FFFFFF'
             }
           }
         },
         dark: {
           palette: {
             primary: {
-              main: settings.primaryColor,
-              light: lighten(settings.primaryColor as string, 0.2),
-              dark: darken(settings.primaryColor as string, 0.1)
+              main: darkPrimary,
+              light: lighten(darkPrimary, 0.15),
+              dark: darken(darkPrimary, 0.1),
+              contrastText: '#10212A'
             }
           }
         }

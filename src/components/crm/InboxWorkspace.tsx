@@ -88,7 +88,7 @@ const formatTime = (value: string | null, includeDate = false) => {
 const getMessagePreview = (conversation: InboxConversation) => {
   const lastMessage = conversation.messages[conversation.messages.length - 1]
 
-  if (!lastMessage) return 'Todavia no hay mensajes'
+  if (!lastMessage) return 'Todavía no hay mensajes'
 
   return lastMessage.bodyText ?? (lastMessage.mediaMimeType ? 'Mensaje multimedia' : 'Mensaje sin texto')
 }
@@ -167,8 +167,11 @@ const InboxWorkspace = ({ workspaceName, conversations, templates, initialSelect
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', lg: 'minmax(300px, 0.8fr) minmax(0, 1.5fr)' },
-            minHeight: { xs: 'auto', lg: 650 }
+            gridTemplateColumns: {
+              xs: 'minmax(0,1fr)',
+              lg: conversations.length ? 'minmax(320px, 0.8fr) minmax(0, 1.5fr)' : 'minmax(0,1fr)'
+            },
+            minHeight: { xs: 'auto', lg: conversations.length ? 650 : 'auto' }
           }}
         >
           <Box sx={{ borderInlineEnd: { lg: '1px solid' }, borderColor: 'divider', minWidth: 0 }}>
@@ -176,40 +179,46 @@ const InboxWorkspace = ({ workspaceName, conversations, templates, initialSelect
               <Stack direction='row' alignItems='center' justifyContent='space-between' spacing={2}>
                 <Stack spacing={0.5}>
                   <Typography variant='h6' sx={{ fontWeight: 800 }}>
-                    Conversaciones
+                    Bandeja de entrada
                   </Typography>
                   <Typography variant='body2' color='text.secondary'>
-                    {conversations.length} {conversations.length === 1 ? 'hilo' : 'hilos'} recibidos
+                    {conversations.length === 1 ? '1 conversación' : conversations.length + ' conversaciones'}
                   </Typography>
                 </Stack>
                 <Chip label='WhatsApp' color='success' size='small' variant='outlined' />
               </Stack>
-              <TextField
-                fullWidth
-                size='small'
-                label='Buscar contacto'
-                value={search}
-                onChange={event => setSearch(event.target.value)}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position='start'>
-                      <i className='tabler-search' aria-hidden='true' />
-                    </InputAdornment>
-                  )
-                }}
-              />
-              <Stack direction='row' spacing={1} useFlexGap flexWrap='wrap'>
-                {(Object.keys(filterLabels) as StatusFilter[]).map(filter => (
-                  <Button
-                    key={filter}
+              {!!conversations.length && (
+                <>
+                  <TextField
+                    fullWidth
                     size='small'
-                    variant={statusFilter === filter ? 'contained' : 'text'}
-                    onClick={() => setStatusFilter(filter)}
-                  >
-                    {filterLabels[filter]}
-                  </Button>
-                ))}
-              </Stack>
+                    label='Buscar contacto'
+                    value={search}
+                    onChange={event => setSearch(event.target.value)}
+                    InputProps={{
+                      startAdornment: (
+                        <InputAdornment position='start'>
+                          <i className='tabler-search' aria-hidden='true' />
+                        </InputAdornment>
+                      )
+                    }}
+                  />
+                  <Stack direction='row' spacing={1} useFlexGap flexWrap='wrap'>
+                    {(Object.keys(filterLabels) as StatusFilter[]).map(filter => (
+                      <Button
+                        key={filter}
+                        sx={{ px: 1, minWidth: 0 }}
+                        aria-pressed={statusFilter === filter}
+                        size='small'
+                        variant={statusFilter === filter ? 'contained' : 'text'}
+                        onClick={() => setStatusFilter(filter)}
+                      >
+                        {filterLabels[filter]}
+                      </Button>
+                    ))}
+                  </Stack>
+                </>
+              )}
             </Stack>
             <Divider />
             {filteredConversations.length ? (
@@ -279,23 +288,23 @@ const InboxWorkspace = ({ workspaceName, conversations, templates, initialSelect
                   aria-hidden='true'
                 />
                 <Typography variant='subtitle1' sx={{ fontWeight: 700 }}>
-                  {conversations.length ? 'No encontramos conversaciones' : 'Todavia no hay conversaciones'}
+                  {conversations.length ? 'No encontramos conversaciones' : 'Todavía no hay conversaciones'}
                 </Typography>
                 <Typography variant='body2' color='text.secondary'>
                   {conversations.length
-                    ? 'Prueba otra busqueda o cambia el filtro de estado.'
-                    : 'Los mensajes de tus canales conectados aparecerán aquí. Puedes gestionarlos desde Configuración → Integraciones.'}
+                    ? 'Prueba otra búsqueda o cambia el filtro de estado.'
+                    : 'Cuando un cliente te escriba al número de WhatsApp vinculado, verás su mensaje aquí.'}
                 </Typography>
                 {!conversations.length ? (
-                  <Button href='/settings/integrations' size='small'>
-                    Ver integraciones
+                  <Button href='/settings/integrations/whatsapp' size='small'>
+                    Revisar WhatsApp
                   </Button>
                 ) : null}
               </Stack>
             )}
           </Box>
 
-          <Box sx={{ minWidth: 0, bgcolor: 'background.default' }}>
+          <Box sx={{ minWidth: 0, bgcolor: 'background.default', display: conversations.length ? 'block' : 'none' }}>
             {selectedConversation ? (
               <Stack sx={{ height: '100%' }}>
                 <Stack

@@ -15,7 +15,12 @@ export default function PlatformSwitch({ adminView = false }: { adminView?: bool
       variant='outlined'
       size='small'
       startIcon={<i className={adminView ? 'tabler-layout-dashboard' : 'tabler-shield-cog'} aria-hidden />}
-      sx={{ whiteSpace: 'nowrap', mr: adminView ? 0 : 2 }}
+      aria-label={adminView ? 'Vista de cliente' : 'Administración'}
+      sx={{
+        whiteSpace: 'nowrap',
+        mr: adminView ? 0 : { xs: 0, sm: 2 },
+        '& .MuiButton-startIcon': { display: { xs: 'none', sm: 'inline-flex' } }
+      }}
     >
       {adminView ? 'Vista de cliente' : 'Administración'}
     </Button>
