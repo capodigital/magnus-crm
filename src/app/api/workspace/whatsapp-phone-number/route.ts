@@ -21,9 +21,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 })
   }
 
-  const activeMembership = context.tenant
-    ? context.membership
-    : context.memberships.find(membership => allowedRoles.has(membership.role))
+  const activeMembership = context.membership ?? context.memberships[0]
 
   if (!activeMembership || !allowedRoles.has(activeMembership.role)) {
     return NextResponse.json({ error: 'Workspace owner or admin access is required.' }, { status: 403 })

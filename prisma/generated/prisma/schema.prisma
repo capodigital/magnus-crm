@@ -15,6 +15,7 @@ model User {
   updatedAt             DateTime       @updatedAt
   image                 String?
   role                  Role           @default(USUARIO)
+  disabledAt            DateTime?
   emailVerified         DateTime?
   name                  String?
   phone                 String?        @db.VarChar(20)
@@ -81,6 +82,24 @@ enum TenantStatus {
   ACTIVE
   SUSPENDED
   ARCHIVED
+}
+
+enum SubscriptionStatus {
+  TRIAL
+  ACTIVE
+  PAUSED
+  CANCELLED
+}
+
+model PlatformAdminEvent {
+  id        String   @id @default(cuid())
+  actorId   String
+  action    String
+  targetId  String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("platform_admin_events")
 }
 
 enum TenantRole {
@@ -186,6 +205,8 @@ model Tenant {
   timezone                 String?                   @default("UTC")
   locale                   String?                   @default("es-419")
   planCode                 String?
+  subscriptionStatus       SubscriptionStatus?
+  subscriptionEndsOn       DateTime?                 @db.Date
   createdAt                DateTime                  @default(now())
   updatedAt                DateTime                  @updatedAt
   domains                  TenantDomain[]
@@ -435,6 +456,7 @@ model WhatsappPhoneNumber {
   accessTokenAuthTag     String?
   accessTokenExpiresAt   DateTime?
   connectedAt            DateTime?
+  pausedAt               DateTime?
   createdAt              DateTime                        @default(now())
   updatedAt              DateTime                        @updatedAt
   tenant                 Tenant                          @relation(fields: [tenantId], references: [id], onDelete: Cascade)

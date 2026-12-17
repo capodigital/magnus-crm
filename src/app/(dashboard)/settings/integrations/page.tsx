@@ -11,6 +11,7 @@ export default async function IntegrationsPage() {
   return (
     <IntegrationsCatalog
       hasConnection={Boolean(connection)}
+      paused={Boolean(connection?.pausedAt)}
       needsRegistration={
         connection?.connectionSource === 'EMBEDDED_SIGNUP' && connection.registrationStatus !== 'REGISTERED'
       }

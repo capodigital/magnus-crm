@@ -128,6 +128,7 @@ exports.Prisma.UserScalarFieldEnum = {
   updatedAt: 'updatedAt',
   image: 'image',
   role: 'role',
+  disabledAt: 'disabledAt',
   emailVerified: 'emailVerified',
   name: 'name',
   phone: 'phone'
@@ -161,6 +162,14 @@ exports.Prisma.VerificationTokenScalarFieldEnum = {
   expires: 'expires'
 };
 
+exports.Prisma.PlatformAdminEventScalarFieldEnum = {
+  id: 'id',
+  actorId: 'actorId',
+  action: 'action',
+  targetId: 'targetId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.TenantScalarFieldEnum = {
   id: 'id',
   slug: 'slug',
@@ -171,6 +180,8 @@ exports.Prisma.TenantScalarFieldEnum = {
   timezone: 'timezone',
   locale: 'locale',
   planCode: 'planCode',
+  subscriptionStatus: 'subscriptionStatus',
+  subscriptionEndsOn: 'subscriptionEndsOn',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -334,6 +345,7 @@ exports.Prisma.WhatsappPhoneNumberScalarFieldEnum = {
   accessTokenAuthTag: 'accessTokenAuthTag',
   accessTokenExpiresAt: 'accessTokenExpiresAt',
   connectedAt: 'connectedAt',
+  pausedAt: 'pausedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -509,6 +521,13 @@ exports.TenantStatus = exports.$Enums.TenantStatus = {
   ARCHIVED: 'ARCHIVED'
 };
 
+exports.SubscriptionStatus = exports.$Enums.SubscriptionStatus = {
+  TRIAL: 'TRIAL',
+  ACTIVE: 'ACTIVE',
+  PAUSED: 'PAUSED',
+  CANCELLED: 'CANCELLED'
+};
+
 exports.DomainKind = exports.$Enums.DomainKind = {
   PLATFORM_SUBDOMAIN: 'PLATFORM_SUBDOMAIN',
   CUSTOM_DOMAIN: 'CUSTOM_DOMAIN',
@@ -607,6 +626,7 @@ exports.Prisma.ModelName = {
   Account: 'Account',
   Session: 'Session',
   VerificationToken: 'VerificationToken',
+  PlatformAdminEvent: 'PlatformAdminEvent',
   Tenant: 'Tenant',
   TenantDomain: 'TenantDomain',
   TenantBranding: 'TenantBranding',

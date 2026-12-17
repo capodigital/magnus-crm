@@ -84,6 +84,7 @@ export const sendWhatsappTemplateMessage = async (
       whatsappPhoneNumber: {
         select: {
           phoneNumberId: true,
+          pausedAt: true,
           accessTokenCiphertext: true,
           accessTokenIv: true,
           accessTokenAuthTag: true,

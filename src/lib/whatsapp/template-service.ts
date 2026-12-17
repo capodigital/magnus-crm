@@ -159,10 +159,12 @@ const getBodyText = (template: MetaTemplateRecord) =>
 const getWhatsappWabaId = async (tenantId: string) => {
   const phoneNumber = await prisma.whatsappPhoneNumber.findFirst({
     where: {
-      tenantId
+      tenantId,
+      pausedAt: null
     },
     select: {
       wabaId: true,
+      pausedAt: true,
       accessTokenCiphertext: true,
       accessTokenIv: true,
       accessTokenAuthTag: true,
@@ -174,7 +176,7 @@ const getWhatsappWabaId = async (tenantId: string) => {
   })
 
   if (!phoneNumber?.wabaId) {
-    throw new WhatsappTemplateError('Vincula primero el WhatsApp Business Account de este workspace.', 409)
+    throw new WhatsappTemplateError('Necesitas una conexión de WhatsApp activa en esta empresa.', 409)
   }
 
   return {

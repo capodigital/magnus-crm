@@ -13,10 +13,11 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
 import { useWorkspaceIdentity } from '@components/crm/WorkspaceIdentity'
+import { selectWorkspace } from '@/app/(dashboard)/workspace-actions'
 
 export default function UserDropdown() {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
-  const { userName, userEmail, userImage } = useWorkspaceIdentity()
+  const { userName, userEmail, userImage, workspaces } = useWorkspaceIdentity()
   const name = userName ?? userEmail ?? 'Mi cuenta'
 
   const initials = name
@@ -63,6 +64,26 @@ export default function UserDropdown() {
           </Typography>
         </Stack>
         <Divider />
+        {workspaces.length > 1 && (
+          <Typography variant='caption' component='div' sx={{ px: 4, pt: 2 }}>
+            Cambiar de empresa
+          </Typography>
+        )}
+        {workspaces.length > 1 &&
+          workspaces.map(({ id, name }, index) => (
+            <MenuItem
+              key={id}
+              selected={index === 0}
+              onClick={() => {
+                setAnchor(null)
+                if (index > 0) void selectWorkspace(id)
+              }}
+              sx={{ whiteSpace: 'normal', overflowWrap: 'anywhere', maxWidth: 280 }}
+            >
+              {name}
+            </MenuItem>
+          ))}
+        {workspaces.length > 1 && <Divider />}
         <MenuItem component='a' href='/settings' onClick={() => setAnchor(null)}>
           Configuración
         </MenuItem>

@@ -34,6 +34,11 @@ export type Session = $Result.DefaultSelection<Prisma.$SessionPayload>
  */
 export type VerificationToken = $Result.DefaultSelection<Prisma.$VerificationTokenPayload>
 /**
+ * Model PlatformAdminEvent
+ *
+ */
+export type PlatformAdminEvent = $Result.DefaultSelection<Prisma.$PlatformAdminEventPayload>
+/**
  * Model Tenant
  *
  */
@@ -160,6 +165,16 @@ export const TenantStatus: {
 };
 
 export type TenantStatus = (typeof TenantStatus)[keyof typeof TenantStatus]
+
+
+export const SubscriptionStatus: {
+  TRIAL: 'TRIAL',
+  ACTIVE: 'ACTIVE',
+  PAUSED: 'PAUSED',
+  CANCELLED: 'CANCELLED'
+};
+
+export type SubscriptionStatus = (typeof SubscriptionStatus)[keyof typeof SubscriptionStatus]
 
 
 export const TenantRole: {
@@ -313,6 +328,10 @@ export const TenantBillingMode: typeof $Enums.TenantBillingMode
 export type TenantStatus = $Enums.TenantStatus
 
 export const TenantStatus: typeof $Enums.TenantStatus
+
+export type SubscriptionStatus = $Enums.SubscriptionStatus
+
+export const SubscriptionStatus: typeof $Enums.SubscriptionStatus
 
 export type TenantRole = $Enums.TenantRole
 
@@ -530,6 +549,16 @@ export class PrismaClient<
     * ```
     */
   get verificationToken(): Prisma.VerificationTokenDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.platformAdminEvent`: Exposes CRUD operations for the **PlatformAdminEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlatformAdminEvents
+    * const platformAdminEvents = await prisma.platformAdminEvent.findMany()
+    * ```
+    */
+  get platformAdminEvent(): Prisma.PlatformAdminEventDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.tenant`: Exposes CRUD operations for the **Tenant** model.
@@ -1148,6 +1177,7 @@ export namespace Prisma {
     Account: 'Account',
     Session: 'Session',
     VerificationToken: 'VerificationToken',
+    PlatformAdminEvent: 'PlatformAdminEvent',
     Tenant: 'Tenant',
     TenantDomain: 'TenantDomain',
     TenantBranding: 'TenantBranding',
@@ -1181,7 +1211,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "account" | "session" | "verificationToken" | "tenant" | "tenantDomain" | "tenantBranding" | "membership" | "contact" | "lead" | "conversation" | "message" | "whatsappMessageTemplate" | "whatsappPhoneNumber" | "whatsappWebhookEvent" | "pipeline" | "pipelineStage" | "activity" | "proposal" | "emailCampaign" | "emailAutomation" | "emailDelivery"
+      modelProps: "user" | "account" | "session" | "verificationToken" | "platformAdminEvent" | "tenant" | "tenantDomain" | "tenantBranding" | "membership" | "contact" | "lead" | "conversation" | "message" | "whatsappMessageTemplate" | "whatsappPhoneNumber" | "whatsappWebhookEvent" | "pipeline" | "pipelineStage" | "activity" | "proposal" | "emailCampaign" | "emailAutomation" | "emailDelivery"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1478,6 +1508,80 @@ export namespace Prisma {
           count: {
             args: Prisma.VerificationTokenCountArgs<ExtArgs>
             result: $Utils.Optional<VerificationTokenCountAggregateOutputType> | number
+          }
+        }
+      }
+      PlatformAdminEvent: {
+        payload: Prisma.$PlatformAdminEventPayload<ExtArgs>
+        fields: Prisma.PlatformAdminEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlatformAdminEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformAdminEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlatformAdminEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformAdminEventPayload>
+          }
+          findFirst: {
+            args: Prisma.PlatformAdminEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformAdminEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlatformAdminEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformAdminEventPayload>
+          }
+          findMany: {
+            args: Prisma.PlatformAdminEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformAdminEventPayload>[]
+          }
+          create: {
+            args: Prisma.PlatformAdminEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformAdminEventPayload>
+          }
+          createMany: {
+            args: Prisma.PlatformAdminEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlatformAdminEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformAdminEventPayload>[]
+          }
+          delete: {
+            args: Prisma.PlatformAdminEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformAdminEventPayload>
+          }
+          update: {
+            args: Prisma.PlatformAdminEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformAdminEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.PlatformAdminEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlatformAdminEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PlatformAdminEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformAdminEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.PlatformAdminEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformAdminEventPayload>
+          }
+          aggregate: {
+            args: Prisma.PlatformAdminEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlatformAdminEvent>
+          }
+          groupBy: {
+            args: Prisma.PlatformAdminEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlatformAdminEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlatformAdminEventCountArgs<ExtArgs>
+            result: $Utils.Optional<PlatformAdminEventCountAggregateOutputType> | number
           }
         }
       }
@@ -2925,6 +3029,7 @@ export namespace Prisma {
     account?: AccountOmit
     session?: SessionOmit
     verificationToken?: VerificationTokenOmit
+    platformAdminEvent?: PlatformAdminEventOmit
     tenant?: TenantOmit
     tenantDomain?: TenantDomainOmit
     tenantBranding?: TenantBrandingOmit
@@ -3606,6 +3711,7 @@ export namespace Prisma {
     updatedAt: Date | null
     image: string | null
     role: $Enums.Role | null
+    disabledAt: Date | null
     emailVerified: Date | null
     name: string | null
     phone: string | null
@@ -3619,6 +3725,7 @@ export namespace Prisma {
     updatedAt: Date | null
     image: string | null
     role: $Enums.Role | null
+    disabledAt: Date | null
     emailVerified: Date | null
     name: string | null
     phone: string | null
@@ -3632,6 +3739,7 @@ export namespace Prisma {
     updatedAt: number
     image: number
     role: number
+    disabledAt: number
     emailVerified: number
     name: number
     phone: number
@@ -3647,6 +3755,7 @@ export namespace Prisma {
     updatedAt?: true
     image?: true
     role?: true
+    disabledAt?: true
     emailVerified?: true
     name?: true
     phone?: true
@@ -3660,6 +3769,7 @@ export namespace Prisma {
     updatedAt?: true
     image?: true
     role?: true
+    disabledAt?: true
     emailVerified?: true
     name?: true
     phone?: true
@@ -3673,6 +3783,7 @@ export namespace Prisma {
     updatedAt?: true
     image?: true
     role?: true
+    disabledAt?: true
     emailVerified?: true
     name?: true
     phone?: true
@@ -3759,6 +3870,7 @@ export namespace Prisma {
     updatedAt: Date
     image: string | null
     role: $Enums.Role
+    disabledAt: Date | null
     emailVerified: Date | null
     name: string | null
     phone: string | null
@@ -3789,6 +3901,7 @@ export namespace Prisma {
     updatedAt?: boolean
     image?: boolean
     role?: boolean
+    disabledAt?: boolean
     emailVerified?: boolean
     name?: boolean
     phone?: boolean
@@ -3808,6 +3921,7 @@ export namespace Prisma {
     updatedAt?: boolean
     image?: boolean
     role?: boolean
+    disabledAt?: boolean
     emailVerified?: boolean
     name?: boolean
     phone?: boolean
@@ -3821,6 +3935,7 @@ export namespace Prisma {
     updatedAt?: boolean
     image?: boolean
     role?: boolean
+    disabledAt?: boolean
     emailVerified?: boolean
     name?: boolean
     phone?: boolean
@@ -3834,12 +3949,13 @@ export namespace Prisma {
     updatedAt?: boolean
     image?: boolean
     role?: boolean
+    disabledAt?: boolean
     emailVerified?: boolean
     name?: boolean
     phone?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "createdAt" | "updatedAt" | "image" | "role" | "emailVerified" | "name" | "phone", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "createdAt" | "updatedAt" | "image" | "role" | "disabledAt" | "emailVerified" | "name" | "phone", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
@@ -3868,6 +3984,7 @@ export namespace Prisma {
       updatedAt: Date
       image: string | null
       role: $Enums.Role
+      disabledAt: Date | null
       emailVerified: Date | null
       name: string | null
       phone: string | null
@@ -4306,6 +4423,7 @@ export namespace Prisma {
     readonly updatedAt: FieldRef<"User", 'DateTime'>
     readonly image: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'Role'>
+    readonly disabledAt: FieldRef<"User", 'DateTime'>
     readonly emailVerified: FieldRef<"User", 'DateTime'>
     readonly name: FieldRef<"User", 'String'>
     readonly phone: FieldRef<"User", 'String'>
@@ -8053,6 +8171,1006 @@ export namespace Prisma {
 
 
   /**
+   * Model PlatformAdminEvent
+   */
+
+  export type AggregatePlatformAdminEvent = {
+    _count: PlatformAdminEventCountAggregateOutputType | null
+    _min: PlatformAdminEventMinAggregateOutputType | null
+    _max: PlatformAdminEventMaxAggregateOutputType | null
+  }
+
+  export type PlatformAdminEventMinAggregateOutputType = {
+    id: string | null
+    actorId: string | null
+    action: string | null
+    targetId: string | null
+    createdAt: Date | null
+  }
+
+  export type PlatformAdminEventMaxAggregateOutputType = {
+    id: string | null
+    actorId: string | null
+    action: string | null
+    targetId: string | null
+    createdAt: Date | null
+  }
+
+  export type PlatformAdminEventCountAggregateOutputType = {
+    id: number
+    actorId: number
+    action: number
+    targetId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PlatformAdminEventMinAggregateInputType = {
+    id?: true
+    actorId?: true
+    action?: true
+    targetId?: true
+    createdAt?: true
+  }
+
+  export type PlatformAdminEventMaxAggregateInputType = {
+    id?: true
+    actorId?: true
+    action?: true
+    targetId?: true
+    createdAt?: true
+  }
+
+  export type PlatformAdminEventCountAggregateInputType = {
+    id?: true
+    actorId?: true
+    action?: true
+    targetId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PlatformAdminEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformAdminEvent to aggregate.
+     */
+    where?: PlatformAdminEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of PlatformAdminEvents to fetch.
+     */
+    orderBy?: PlatformAdminEventOrderByWithRelationInput | PlatformAdminEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: PlatformAdminEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` PlatformAdminEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` PlatformAdminEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned PlatformAdminEvents
+    **/
+    _count?: true | PlatformAdminEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlatformAdminEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlatformAdminEventMaxAggregateInputType
+  }
+
+  export type GetPlatformAdminEventAggregateType<T extends PlatformAdminEventAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlatformAdminEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlatformAdminEvent[P]>
+      : GetScalarType<T[P], AggregatePlatformAdminEvent[P]>
+  }
+
+
+
+
+  export type PlatformAdminEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformAdminEventWhereInput
+    orderBy?: PlatformAdminEventOrderByWithAggregationInput | PlatformAdminEventOrderByWithAggregationInput[]
+    by: PlatformAdminEventScalarFieldEnum[] | PlatformAdminEventScalarFieldEnum
+    having?: PlatformAdminEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlatformAdminEventCountAggregateInputType | true
+    _min?: PlatformAdminEventMinAggregateInputType
+    _max?: PlatformAdminEventMaxAggregateInputType
+  }
+
+  export type PlatformAdminEventGroupByOutputType = {
+    id: string
+    actorId: string
+    action: string
+    targetId: string
+    createdAt: Date
+    _count: PlatformAdminEventCountAggregateOutputType | null
+    _min: PlatformAdminEventMinAggregateOutputType | null
+    _max: PlatformAdminEventMaxAggregateOutputType | null
+  }
+
+  type GetPlatformAdminEventGroupByPayload<T extends PlatformAdminEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlatformAdminEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlatformAdminEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlatformAdminEventGroupByOutputType[P]>
+            : GetScalarType<T[P], PlatformAdminEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlatformAdminEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    actorId?: boolean
+    action?: boolean
+    targetId?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["platformAdminEvent"]>
+
+  export type PlatformAdminEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    actorId?: boolean
+    action?: boolean
+    targetId?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["platformAdminEvent"]>
+
+  export type PlatformAdminEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    actorId?: boolean
+    action?: boolean
+    targetId?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["platformAdminEvent"]>
+
+  export type PlatformAdminEventSelectScalar = {
+    id?: boolean
+    actorId?: boolean
+    action?: boolean
+    targetId?: boolean
+    createdAt?: boolean
+  }
+
+  export type PlatformAdminEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "actorId" | "action" | "targetId" | "createdAt", ExtArgs["result"]["platformAdminEvent"]>
+
+  export type $PlatformAdminEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlatformAdminEvent"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      actorId: string
+      action: string
+      targetId: string
+      createdAt: Date
+    }, ExtArgs["result"]["platformAdminEvent"]>
+    composites: {}
+  }
+
+  type PlatformAdminEventGetPayload<S extends boolean | null | undefined | PlatformAdminEventDefaultArgs> = $Result.GetResult<Prisma.$PlatformAdminEventPayload, S>
+
+  type PlatformAdminEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PlatformAdminEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PlatformAdminEventCountAggregateInputType | true
+    }
+
+  export interface PlatformAdminEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlatformAdminEvent'], meta: { name: 'PlatformAdminEvent' } }
+    /**
+     * Find zero or one PlatformAdminEvent that matches the filter.
+     * @param {PlatformAdminEventFindUniqueArgs} args - Arguments to find a PlatformAdminEvent
+     * @example
+     * // Get one PlatformAdminEvent
+     * const platformAdminEvent = await prisma.platformAdminEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlatformAdminEventFindUniqueArgs>(args: SelectSubset<T, PlatformAdminEventFindUniqueArgs<ExtArgs>>): Prisma__PlatformAdminEventClient<$Result.GetResult<Prisma.$PlatformAdminEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PlatformAdminEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PlatformAdminEventFindUniqueOrThrowArgs} args - Arguments to find a PlatformAdminEvent
+     * @example
+     * // Get one PlatformAdminEvent
+     * const platformAdminEvent = await prisma.platformAdminEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlatformAdminEventFindUniqueOrThrowArgs>(args: SelectSubset<T, PlatformAdminEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlatformAdminEventClient<$Result.GetResult<Prisma.$PlatformAdminEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlatformAdminEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformAdminEventFindFirstArgs} args - Arguments to find a PlatformAdminEvent
+     * @example
+     * // Get one PlatformAdminEvent
+     * const platformAdminEvent = await prisma.platformAdminEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlatformAdminEventFindFirstArgs>(args?: SelectSubset<T, PlatformAdminEventFindFirstArgs<ExtArgs>>): Prisma__PlatformAdminEventClient<$Result.GetResult<Prisma.$PlatformAdminEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlatformAdminEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformAdminEventFindFirstOrThrowArgs} args - Arguments to find a PlatformAdminEvent
+     * @example
+     * // Get one PlatformAdminEvent
+     * const platformAdminEvent = await prisma.platformAdminEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlatformAdminEventFindFirstOrThrowArgs>(args?: SelectSubset<T, PlatformAdminEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlatformAdminEventClient<$Result.GetResult<Prisma.$PlatformAdminEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PlatformAdminEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformAdminEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlatformAdminEvents
+     * const platformAdminEvents = await prisma.platformAdminEvent.findMany()
+     *
+     * // Get first 10 PlatformAdminEvents
+     * const platformAdminEvents = await prisma.platformAdminEvent.findMany({ take: 10 })
+     *
+     * // Only select the `id`
+     * const platformAdminEventWithIdOnly = await prisma.platformAdminEvent.findMany({ select: { id: true } })
+     *
+     */
+    findMany<T extends PlatformAdminEventFindManyArgs>(args?: SelectSubset<T, PlatformAdminEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformAdminEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PlatformAdminEvent.
+     * @param {PlatformAdminEventCreateArgs} args - Arguments to create a PlatformAdminEvent.
+     * @example
+     * // Create one PlatformAdminEvent
+     * const PlatformAdminEvent = await prisma.platformAdminEvent.create({
+     *   data: {
+     *     // ... data to create a PlatformAdminEvent
+     *   }
+     * })
+     *
+     */
+    create<T extends PlatformAdminEventCreateArgs>(args: SelectSubset<T, PlatformAdminEventCreateArgs<ExtArgs>>): Prisma__PlatformAdminEventClient<$Result.GetResult<Prisma.$PlatformAdminEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PlatformAdminEvents.
+     * @param {PlatformAdminEventCreateManyArgs} args - Arguments to create many PlatformAdminEvents.
+     * @example
+     * // Create many PlatformAdminEvents
+     * const platformAdminEvent = await prisma.platformAdminEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends PlatformAdminEventCreateManyArgs>(args?: SelectSubset<T, PlatformAdminEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlatformAdminEvents and returns the data saved in the database.
+     * @param {PlatformAdminEventCreateManyAndReturnArgs} args - Arguments to create many PlatformAdminEvents.
+     * @example
+     * // Create many PlatformAdminEvents
+     * const platformAdminEvent = await prisma.platformAdminEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many PlatformAdminEvents and only return the `id`
+     * const platformAdminEventWithIdOnly = await prisma.platformAdminEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends PlatformAdminEventCreateManyAndReturnArgs>(args?: SelectSubset<T, PlatformAdminEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformAdminEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PlatformAdminEvent.
+     * @param {PlatformAdminEventDeleteArgs} args - Arguments to delete one PlatformAdminEvent.
+     * @example
+     * // Delete one PlatformAdminEvent
+     * const PlatformAdminEvent = await prisma.platformAdminEvent.delete({
+     *   where: {
+     *     // ... filter to delete one PlatformAdminEvent
+     *   }
+     * })
+     *
+     */
+    delete<T extends PlatformAdminEventDeleteArgs>(args: SelectSubset<T, PlatformAdminEventDeleteArgs<ExtArgs>>): Prisma__PlatformAdminEventClient<$Result.GetResult<Prisma.$PlatformAdminEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PlatformAdminEvent.
+     * @param {PlatformAdminEventUpdateArgs} args - Arguments to update one PlatformAdminEvent.
+     * @example
+     * // Update one PlatformAdminEvent
+     * const platformAdminEvent = await prisma.platformAdminEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends PlatformAdminEventUpdateArgs>(args: SelectSubset<T, PlatformAdminEventUpdateArgs<ExtArgs>>): Prisma__PlatformAdminEventClient<$Result.GetResult<Prisma.$PlatformAdminEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PlatformAdminEvents.
+     * @param {PlatformAdminEventDeleteManyArgs} args - Arguments to filter PlatformAdminEvents to delete.
+     * @example
+     * // Delete a few PlatformAdminEvents
+     * const { count } = await prisma.platformAdminEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends PlatformAdminEventDeleteManyArgs>(args?: SelectSubset<T, PlatformAdminEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlatformAdminEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformAdminEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlatformAdminEvents
+     * const platformAdminEvent = await prisma.platformAdminEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends PlatformAdminEventUpdateManyArgs>(args: SelectSubset<T, PlatformAdminEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlatformAdminEvents and returns the data updated in the database.
+     * @param {PlatformAdminEventUpdateManyAndReturnArgs} args - Arguments to update many PlatformAdminEvents.
+     * @example
+     * // Update many PlatformAdminEvents
+     * const platformAdminEvent = await prisma.platformAdminEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more PlatformAdminEvents and only return the `id`
+     * const platformAdminEventWithIdOnly = await prisma.platformAdminEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends PlatformAdminEventUpdateManyAndReturnArgs>(args: SelectSubset<T, PlatformAdminEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformAdminEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PlatformAdminEvent.
+     * @param {PlatformAdminEventUpsertArgs} args - Arguments to update or create a PlatformAdminEvent.
+     * @example
+     * // Update or create a PlatformAdminEvent
+     * const platformAdminEvent = await prisma.platformAdminEvent.upsert({
+     *   create: {
+     *     // ... data to create a PlatformAdminEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlatformAdminEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlatformAdminEventUpsertArgs>(args: SelectSubset<T, PlatformAdminEventUpsertArgs<ExtArgs>>): Prisma__PlatformAdminEventClient<$Result.GetResult<Prisma.$PlatformAdminEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PlatformAdminEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformAdminEventCountArgs} args - Arguments to filter PlatformAdminEvents to count.
+     * @example
+     * // Count the number of PlatformAdminEvents
+     * const count = await prisma.platformAdminEvent.count({
+     *   where: {
+     *     // ... the filter for the PlatformAdminEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlatformAdminEventCountArgs>(
+      args?: Subset<T, PlatformAdminEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlatformAdminEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlatformAdminEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformAdminEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlatformAdminEventAggregateArgs>(args: Subset<T, PlatformAdminEventAggregateArgs>): Prisma.PrismaPromise<GetPlatformAdminEventAggregateType<T>>
+
+    /**
+     * Group by PlatformAdminEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformAdminEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends PlatformAdminEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlatformAdminEventGroupByArgs['orderBy'] }
+        : { orderBy?: PlatformAdminEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlatformAdminEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlatformAdminEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlatformAdminEvent model
+   */
+  readonly fields: PlatformAdminEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlatformAdminEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlatformAdminEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlatformAdminEvent model
+   */
+  interface PlatformAdminEventFieldRefs {
+    readonly id: FieldRef<"PlatformAdminEvent", 'String'>
+    readonly actorId: FieldRef<"PlatformAdminEvent", 'String'>
+    readonly action: FieldRef<"PlatformAdminEvent", 'String'>
+    readonly targetId: FieldRef<"PlatformAdminEvent", 'String'>
+    readonly createdAt: FieldRef<"PlatformAdminEvent", 'DateTime'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * PlatformAdminEvent findUnique
+   */
+  export type PlatformAdminEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+    /**
+     * Filter, which PlatformAdminEvent to fetch.
+     */
+    where: PlatformAdminEventWhereUniqueInput
+  }
+
+  /**
+   * PlatformAdminEvent findUniqueOrThrow
+   */
+  export type PlatformAdminEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+    /**
+     * Filter, which PlatformAdminEvent to fetch.
+     */
+    where: PlatformAdminEventWhereUniqueInput
+  }
+
+  /**
+   * PlatformAdminEvent findFirst
+   */
+  export type PlatformAdminEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+    /**
+     * Filter, which PlatformAdminEvent to fetch.
+     */
+    where?: PlatformAdminEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of PlatformAdminEvents to fetch.
+     */
+    orderBy?: PlatformAdminEventOrderByWithRelationInput | PlatformAdminEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for PlatformAdminEvents.
+     */
+    cursor?: PlatformAdminEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` PlatformAdminEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` PlatformAdminEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of PlatformAdminEvents.
+     */
+    distinct?: PlatformAdminEventScalarFieldEnum | PlatformAdminEventScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformAdminEvent findFirstOrThrow
+   */
+  export type PlatformAdminEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+    /**
+     * Filter, which PlatformAdminEvent to fetch.
+     */
+    where?: PlatformAdminEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of PlatformAdminEvents to fetch.
+     */
+    orderBy?: PlatformAdminEventOrderByWithRelationInput | PlatformAdminEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for PlatformAdminEvents.
+     */
+    cursor?: PlatformAdminEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` PlatformAdminEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` PlatformAdminEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of PlatformAdminEvents.
+     */
+    distinct?: PlatformAdminEventScalarFieldEnum | PlatformAdminEventScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformAdminEvent findMany
+   */
+  export type PlatformAdminEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+    /**
+     * Filter, which PlatformAdminEvents to fetch.
+     */
+    where?: PlatformAdminEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of PlatformAdminEvents to fetch.
+     */
+    orderBy?: PlatformAdminEventOrderByWithRelationInput | PlatformAdminEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing PlatformAdminEvents.
+     */
+    cursor?: PlatformAdminEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` PlatformAdminEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` PlatformAdminEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of PlatformAdminEvents.
+     */
+    distinct?: PlatformAdminEventScalarFieldEnum | PlatformAdminEventScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformAdminEvent create
+   */
+  export type PlatformAdminEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+    /**
+     * The data needed to create a PlatformAdminEvent.
+     */
+    data: XOR<PlatformAdminEventCreateInput, PlatformAdminEventUncheckedCreateInput>
+  }
+
+  /**
+   * PlatformAdminEvent createMany
+   */
+  export type PlatformAdminEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlatformAdminEvents.
+     */
+    data: PlatformAdminEventCreateManyInput | PlatformAdminEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformAdminEvent createManyAndReturn
+   */
+  export type PlatformAdminEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many PlatformAdminEvents.
+     */
+    data: PlatformAdminEventCreateManyInput | PlatformAdminEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformAdminEvent update
+   */
+  export type PlatformAdminEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+    /**
+     * The data needed to update a PlatformAdminEvent.
+     */
+    data: XOR<PlatformAdminEventUpdateInput, PlatformAdminEventUncheckedUpdateInput>
+    /**
+     * Choose, which PlatformAdminEvent to update.
+     */
+    where: PlatformAdminEventWhereUniqueInput
+  }
+
+  /**
+   * PlatformAdminEvent updateMany
+   */
+  export type PlatformAdminEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlatformAdminEvents.
+     */
+    data: XOR<PlatformAdminEventUpdateManyMutationInput, PlatformAdminEventUncheckedUpdateManyInput>
+    /**
+     * Filter which PlatformAdminEvents to update
+     */
+    where?: PlatformAdminEventWhereInput
+    /**
+     * Limit how many PlatformAdminEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlatformAdminEvent updateManyAndReturn
+   */
+  export type PlatformAdminEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+    /**
+     * The data used to update PlatformAdminEvents.
+     */
+    data: XOR<PlatformAdminEventUpdateManyMutationInput, PlatformAdminEventUncheckedUpdateManyInput>
+    /**
+     * Filter which PlatformAdminEvents to update
+     */
+    where?: PlatformAdminEventWhereInput
+    /**
+     * Limit how many PlatformAdminEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlatformAdminEvent upsert
+   */
+  export type PlatformAdminEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+    /**
+     * The filter to search for the PlatformAdminEvent to update in case it exists.
+     */
+    where: PlatformAdminEventWhereUniqueInput
+    /**
+     * In case the PlatformAdminEvent found by the `where` argument doesn't exist, create a new PlatformAdminEvent with this data.
+     */
+    create: XOR<PlatformAdminEventCreateInput, PlatformAdminEventUncheckedCreateInput>
+    /**
+     * In case the PlatformAdminEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlatformAdminEventUpdateInput, PlatformAdminEventUncheckedUpdateInput>
+  }
+
+  /**
+   * PlatformAdminEvent delete
+   */
+  export type PlatformAdminEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+    /**
+     * Filter which PlatformAdminEvent to delete.
+     */
+    where: PlatformAdminEventWhereUniqueInput
+  }
+
+  /**
+   * PlatformAdminEvent deleteMany
+   */
+  export type PlatformAdminEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformAdminEvents to delete
+     */
+    where?: PlatformAdminEventWhereInput
+    /**
+     * Limit how many PlatformAdminEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlatformAdminEvent without action
+   */
+  export type PlatformAdminEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformAdminEvent
+     */
+    select?: PlatformAdminEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformAdminEvent
+     */
+    omit?: PlatformAdminEventOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model Tenant
    */
 
@@ -8072,6 +9190,8 @@ export namespace Prisma {
     timezone: string | null
     locale: string | null
     planCode: string | null
+    subscriptionStatus: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -8086,6 +9206,8 @@ export namespace Prisma {
     timezone: string | null
     locale: string | null
     planCode: string | null
+    subscriptionStatus: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -8100,6 +9222,8 @@ export namespace Prisma {
     timezone: number
     locale: number
     planCode: number
+    subscriptionStatus: number
+    subscriptionEndsOn: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -8116,6 +9240,8 @@ export namespace Prisma {
     timezone?: true
     locale?: true
     planCode?: true
+    subscriptionStatus?: true
+    subscriptionEndsOn?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -8130,6 +9256,8 @@ export namespace Prisma {
     timezone?: true
     locale?: true
     planCode?: true
+    subscriptionStatus?: true
+    subscriptionEndsOn?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -8144,6 +9272,8 @@ export namespace Prisma {
     timezone?: true
     locale?: true
     planCode?: true
+    subscriptionStatus?: true
+    subscriptionEndsOn?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -8231,6 +9361,8 @@ export namespace Prisma {
     timezone: string | null
     locale: string | null
     planCode: string | null
+    subscriptionStatus: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn: Date | null
     createdAt: Date
     updatedAt: Date
     _count: TenantCountAggregateOutputType | null
@@ -8262,6 +9394,8 @@ export namespace Prisma {
     timezone?: boolean
     locale?: boolean
     planCode?: boolean
+    subscriptionStatus?: boolean
+    subscriptionEndsOn?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     domains?: boolean | Tenant$domainsArgs<ExtArgs>
@@ -8294,6 +9428,8 @@ export namespace Prisma {
     timezone?: boolean
     locale?: boolean
     planCode?: boolean
+    subscriptionStatus?: boolean
+    subscriptionEndsOn?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["tenant"]>
@@ -8308,6 +9444,8 @@ export namespace Prisma {
     timezone?: boolean
     locale?: boolean
     planCode?: boolean
+    subscriptionStatus?: boolean
+    subscriptionEndsOn?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["tenant"]>
@@ -8322,11 +9460,13 @@ export namespace Prisma {
     timezone?: boolean
     locale?: boolean
     planCode?: boolean
+    subscriptionStatus?: boolean
+    subscriptionEndsOn?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type TenantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "mode" | "billingMode" | "status" | "timezone" | "locale" | "planCode" | "createdAt" | "updatedAt", ExtArgs["result"]["tenant"]>
+  export type TenantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "mode" | "billingMode" | "status" | "timezone" | "locale" | "planCode" | "subscriptionStatus" | "subscriptionEndsOn" | "createdAt" | "updatedAt", ExtArgs["result"]["tenant"]>
   export type TenantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     domains?: boolean | Tenant$domainsArgs<ExtArgs>
     branding?: boolean | Tenant$brandingArgs<ExtArgs>
@@ -8381,6 +9521,8 @@ export namespace Prisma {
       timezone: string | null
       locale: string | null
       planCode: string | null
+      subscriptionStatus: $Enums.SubscriptionStatus | null
+      subscriptionEndsOn: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["tenant"]>
@@ -8832,6 +9974,8 @@ export namespace Prisma {
     readonly timezone: FieldRef<"Tenant", 'String'>
     readonly locale: FieldRef<"Tenant", 'String'>
     readonly planCode: FieldRef<"Tenant", 'String'>
+    readonly subscriptionStatus: FieldRef<"Tenant", 'SubscriptionStatus'>
+    readonly subscriptionEndsOn: FieldRef<"Tenant", 'DateTime'>
     readonly createdAt: FieldRef<"Tenant", 'DateTime'>
     readonly updatedAt: FieldRef<"Tenant", 'DateTime'>
   }
@@ -19782,6 +20926,7 @@ export namespace Prisma {
     accessTokenAuthTag: string | null
     accessTokenExpiresAt: Date | null
     connectedAt: Date | null
+    pausedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -19803,6 +20948,7 @@ export namespace Prisma {
     accessTokenAuthTag: string | null
     accessTokenExpiresAt: Date | null
     connectedAt: Date | null
+    pausedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -19824,6 +20970,7 @@ export namespace Prisma {
     accessTokenAuthTag: number
     accessTokenExpiresAt: number
     connectedAt: number
+    pausedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -19847,6 +20994,7 @@ export namespace Prisma {
     accessTokenAuthTag?: true
     accessTokenExpiresAt?: true
     connectedAt?: true
+    pausedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -19868,6 +21016,7 @@ export namespace Prisma {
     accessTokenAuthTag?: true
     accessTokenExpiresAt?: true
     connectedAt?: true
+    pausedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -19889,6 +21038,7 @@ export namespace Prisma {
     accessTokenAuthTag?: true
     accessTokenExpiresAt?: true
     connectedAt?: true
+    pausedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -19983,6 +21133,7 @@ export namespace Prisma {
     accessTokenAuthTag: string | null
     accessTokenExpiresAt: Date | null
     connectedAt: Date | null
+    pausedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: WhatsappPhoneNumberCountAggregateOutputType | null
@@ -20021,6 +21172,7 @@ export namespace Prisma {
     accessTokenAuthTag?: boolean
     accessTokenExpiresAt?: boolean
     connectedAt?: boolean
+    pausedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     tenant?: boolean | TenantDefaultArgs<ExtArgs>
@@ -20046,6 +21198,7 @@ export namespace Prisma {
     accessTokenAuthTag?: boolean
     accessTokenExpiresAt?: boolean
     connectedAt?: boolean
+    pausedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     tenant?: boolean | TenantDefaultArgs<ExtArgs>
@@ -20068,6 +21221,7 @@ export namespace Prisma {
     accessTokenAuthTag?: boolean
     accessTokenExpiresAt?: boolean
     connectedAt?: boolean
+    pausedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     tenant?: boolean | TenantDefaultArgs<ExtArgs>
@@ -20090,11 +21244,12 @@ export namespace Prisma {
     accessTokenAuthTag?: boolean
     accessTokenExpiresAt?: boolean
     connectedAt?: boolean
+    pausedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type WhatsappPhoneNumberOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "wabaId" | "phoneNumberId" | "businessId" | "displayPhoneNumber" | "verifiedName" | "qualityRating" | "codeVerificationStatus" | "connectionSource" | "registrationStatus" | "accessTokenCiphertext" | "accessTokenIv" | "accessTokenAuthTag" | "accessTokenExpiresAt" | "connectedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["whatsappPhoneNumber"]>
+  export type WhatsappPhoneNumberOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "wabaId" | "phoneNumberId" | "businessId" | "displayPhoneNumber" | "verifiedName" | "qualityRating" | "codeVerificationStatus" | "connectionSource" | "registrationStatus" | "accessTokenCiphertext" | "accessTokenIv" | "accessTokenAuthTag" | "accessTokenExpiresAt" | "connectedAt" | "pausedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["whatsappPhoneNumber"]>
   export type WhatsappPhoneNumberInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tenant?: boolean | TenantDefaultArgs<ExtArgs>
     conversations?: boolean | WhatsappPhoneNumber$conversationsArgs<ExtArgs>
@@ -20132,6 +21287,7 @@ export namespace Prisma {
       accessTokenAuthTag: string | null
       accessTokenExpiresAt: Date | null
       connectedAt: Date | null
+      pausedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["whatsappPhoneNumber"]>
@@ -20576,6 +21732,7 @@ export namespace Prisma {
     readonly accessTokenAuthTag: FieldRef<"WhatsappPhoneNumber", 'String'>
     readonly accessTokenExpiresAt: FieldRef<"WhatsappPhoneNumber", 'DateTime'>
     readonly connectedAt: FieldRef<"WhatsappPhoneNumber", 'DateTime'>
+    readonly pausedAt: FieldRef<"WhatsappPhoneNumber", 'DateTime'>
     readonly createdAt: FieldRef<"WhatsappPhoneNumber", 'DateTime'>
     readonly updatedAt: FieldRef<"WhatsappPhoneNumber", 'DateTime'>
   }
@@ -30635,6 +31792,7 @@ export namespace Prisma {
     updatedAt: 'updatedAt',
     image: 'image',
     role: 'role',
+    disabledAt: 'disabledAt',
     emailVerified: 'emailVerified',
     name: 'name',
     phone: 'phone'
@@ -30680,6 +31838,17 @@ export namespace Prisma {
   export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFieldEnum)[keyof typeof VerificationTokenScalarFieldEnum]
 
 
+  export const PlatformAdminEventScalarFieldEnum: {
+    id: 'id',
+    actorId: 'actorId',
+    action: 'action',
+    targetId: 'targetId',
+    createdAt: 'createdAt'
+  };
+
+  export type PlatformAdminEventScalarFieldEnum = (typeof PlatformAdminEventScalarFieldEnum)[keyof typeof PlatformAdminEventScalarFieldEnum]
+
+
   export const TenantScalarFieldEnum: {
     id: 'id',
     slug: 'slug',
@@ -30690,6 +31859,8 @@ export namespace Prisma {
     timezone: 'timezone',
     locale: 'locale',
     planCode: 'planCode',
+    subscriptionStatus: 'subscriptionStatus',
+    subscriptionEndsOn: 'subscriptionEndsOn',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -30880,6 +32051,7 @@ export namespace Prisma {
     accessTokenAuthTag: 'accessTokenAuthTag',
     accessTokenExpiresAt: 'accessTokenExpiresAt',
     connectedAt: 'connectedAt',
+    pausedAt: 'pausedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -31183,6 +32355,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'SubscriptionStatus'
+   */
+  export type EnumSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionStatus'>
+
+
+
+  /**
+   * Reference to a field of type 'SubscriptionStatus[]'
+   */
+  export type ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionStatus[]'>
+
+
+
+  /**
    * Reference to a field of type 'DomainKind'
    */
   export type EnumDomainKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DomainKind'>
@@ -31441,6 +32627,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     image?: StringNullableFilter<"User"> | string | null
     role?: EnumRoleFilter<"User"> | $Enums.Role
+    disabledAt?: DateTimeNullableFilter<"User"> | Date | string | null
     emailVerified?: DateTimeNullableFilter<"User"> | Date | string | null
     name?: StringNullableFilter<"User"> | string | null
     phone?: StringNullableFilter<"User"> | string | null
@@ -31459,6 +32646,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     image?: SortOrderInput | SortOrder
     role?: SortOrder
+    disabledAt?: SortOrderInput | SortOrder
     emailVerified?: SortOrderInput | SortOrder
     name?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
@@ -31480,6 +32668,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     image?: StringNullableFilter<"User"> | string | null
     role?: EnumRoleFilter<"User"> | $Enums.Role
+    disabledAt?: DateTimeNullableFilter<"User"> | Date | string | null
     emailVerified?: DateTimeNullableFilter<"User"> | Date | string | null
     name?: StringNullableFilter<"User"> | string | null
     phone?: StringNullableFilter<"User"> | string | null
@@ -31498,6 +32687,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     image?: SortOrderInput | SortOrder
     role?: SortOrder
+    disabledAt?: SortOrderInput | SortOrder
     emailVerified?: SortOrderInput | SortOrder
     name?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
@@ -31517,6 +32707,7 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     image?: StringNullableWithAggregatesFilter<"User"> | string | null
     role?: EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
+    disabledAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     emailVerified?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     name?: StringNullableWithAggregatesFilter<"User"> | string | null
     phone?: StringNullableWithAggregatesFilter<"User"> | string | null
@@ -31708,6 +32899,58 @@ export namespace Prisma {
     expires?: DateTimeWithAggregatesFilter<"VerificationToken"> | Date | string
   }
 
+  export type PlatformAdminEventWhereInput = {
+    AND?: PlatformAdminEventWhereInput | PlatformAdminEventWhereInput[]
+    OR?: PlatformAdminEventWhereInput[]
+    NOT?: PlatformAdminEventWhereInput | PlatformAdminEventWhereInput[]
+    id?: StringFilter<"PlatformAdminEvent"> | string
+    actorId?: StringFilter<"PlatformAdminEvent"> | string
+    action?: StringFilter<"PlatformAdminEvent"> | string
+    targetId?: StringFilter<"PlatformAdminEvent"> | string
+    createdAt?: DateTimeFilter<"PlatformAdminEvent"> | Date | string
+  }
+
+  export type PlatformAdminEventOrderByWithRelationInput = {
+    id?: SortOrder
+    actorId?: SortOrder
+    action?: SortOrder
+    targetId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PlatformAdminEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PlatformAdminEventWhereInput | PlatformAdminEventWhereInput[]
+    OR?: PlatformAdminEventWhereInput[]
+    NOT?: PlatformAdminEventWhereInput | PlatformAdminEventWhereInput[]
+    actorId?: StringFilter<"PlatformAdminEvent"> | string
+    action?: StringFilter<"PlatformAdminEvent"> | string
+    targetId?: StringFilter<"PlatformAdminEvent"> | string
+    createdAt?: DateTimeFilter<"PlatformAdminEvent"> | Date | string
+  }, "id">
+
+  export type PlatformAdminEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    actorId?: SortOrder
+    action?: SortOrder
+    targetId?: SortOrder
+    createdAt?: SortOrder
+    _count?: PlatformAdminEventCountOrderByAggregateInput
+    _max?: PlatformAdminEventMaxOrderByAggregateInput
+    _min?: PlatformAdminEventMinOrderByAggregateInput
+  }
+
+  export type PlatformAdminEventScalarWhereWithAggregatesInput = {
+    AND?: PlatformAdminEventScalarWhereWithAggregatesInput | PlatformAdminEventScalarWhereWithAggregatesInput[]
+    OR?: PlatformAdminEventScalarWhereWithAggregatesInput[]
+    NOT?: PlatformAdminEventScalarWhereWithAggregatesInput | PlatformAdminEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PlatformAdminEvent"> | string
+    actorId?: StringWithAggregatesFilter<"PlatformAdminEvent"> | string
+    action?: StringWithAggregatesFilter<"PlatformAdminEvent"> | string
+    targetId?: StringWithAggregatesFilter<"PlatformAdminEvent"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"PlatformAdminEvent"> | Date | string
+  }
+
   export type TenantWhereInput = {
     AND?: TenantWhereInput | TenantWhereInput[]
     OR?: TenantWhereInput[]
@@ -31721,6 +32964,8 @@ export namespace Prisma {
     timezone?: StringNullableFilter<"Tenant"> | string | null
     locale?: StringNullableFilter<"Tenant"> | string | null
     planCode?: StringNullableFilter<"Tenant"> | string | null
+    subscriptionStatus?: EnumSubscriptionStatusNullableFilter<"Tenant"> | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: DateTimeNullableFilter<"Tenant"> | Date | string | null
     createdAt?: DateTimeFilter<"Tenant"> | Date | string
     updatedAt?: DateTimeFilter<"Tenant"> | Date | string
     domains?: TenantDomainListRelationFilter
@@ -31752,6 +32997,8 @@ export namespace Prisma {
     timezone?: SortOrderInput | SortOrder
     locale?: SortOrderInput | SortOrder
     planCode?: SortOrderInput | SortOrder
+    subscriptionStatus?: SortOrderInput | SortOrder
+    subscriptionEndsOn?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     domains?: TenantDomainOrderByRelationAggregateInput
@@ -31786,6 +33033,8 @@ export namespace Prisma {
     timezone?: StringNullableFilter<"Tenant"> | string | null
     locale?: StringNullableFilter<"Tenant"> | string | null
     planCode?: StringNullableFilter<"Tenant"> | string | null
+    subscriptionStatus?: EnumSubscriptionStatusNullableFilter<"Tenant"> | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: DateTimeNullableFilter<"Tenant"> | Date | string | null
     createdAt?: DateTimeFilter<"Tenant"> | Date | string
     updatedAt?: DateTimeFilter<"Tenant"> | Date | string
     domains?: TenantDomainListRelationFilter
@@ -31817,6 +33066,8 @@ export namespace Prisma {
     timezone?: SortOrderInput | SortOrder
     locale?: SortOrderInput | SortOrder
     planCode?: SortOrderInput | SortOrder
+    subscriptionStatus?: SortOrderInput | SortOrder
+    subscriptionEndsOn?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: TenantCountOrderByAggregateInput
@@ -31837,6 +33088,8 @@ export namespace Prisma {
     timezone?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
     locale?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
     planCode?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
+    subscriptionStatus?: EnumSubscriptionStatusNullableWithAggregatesFilter<"Tenant"> | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: DateTimeNullableWithAggregatesFilter<"Tenant"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Tenant"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Tenant"> | Date | string
   }
@@ -32764,6 +34017,7 @@ export namespace Prisma {
     accessTokenAuthTag?: StringNullableFilter<"WhatsappPhoneNumber"> | string | null
     accessTokenExpiresAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     connectedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
+    pausedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     createdAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
     updatedAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
     tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
@@ -32788,6 +34042,7 @@ export namespace Prisma {
     accessTokenAuthTag?: SortOrderInput | SortOrder
     accessTokenExpiresAt?: SortOrderInput | SortOrder
     connectedAt?: SortOrderInput | SortOrder
+    pausedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     tenant?: TenantOrderByWithRelationInput
@@ -32815,6 +34070,7 @@ export namespace Prisma {
     accessTokenAuthTag?: StringNullableFilter<"WhatsappPhoneNumber"> | string | null
     accessTokenExpiresAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     connectedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
+    pausedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     createdAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
     updatedAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
     tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
@@ -32839,6 +34095,7 @@ export namespace Prisma {
     accessTokenAuthTag?: SortOrderInput | SortOrder
     accessTokenExpiresAt?: SortOrderInput | SortOrder
     connectedAt?: SortOrderInput | SortOrder
+    pausedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: WhatsappPhoneNumberCountOrderByAggregateInput
@@ -32866,6 +34123,7 @@ export namespace Prisma {
     accessTokenAuthTag?: StringNullableWithAggregatesFilter<"WhatsappPhoneNumber"> | string | null
     accessTokenExpiresAt?: DateTimeNullableWithAggregatesFilter<"WhatsappPhoneNumber"> | Date | string | null
     connectedAt?: DateTimeNullableWithAggregatesFilter<"WhatsappPhoneNumber"> | Date | string | null
+    pausedAt?: DateTimeNullableWithAggregatesFilter<"WhatsappPhoneNumber"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"WhatsappPhoneNumber"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"WhatsappPhoneNumber"> | Date | string
   }
@@ -33644,6 +34902,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -33662,6 +34921,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -33680,6 +34940,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -33698,6 +34959,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -33716,6 +34978,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -33729,6 +34992,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -33742,6 +35006,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -33941,6 +35206,62 @@ export namespace Prisma {
     expires?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PlatformAdminEventCreateInput = {
+    id?: string
+    actorId: string
+    action: string
+    targetId: string
+    createdAt?: Date | string
+  }
+
+  export type PlatformAdminEventUncheckedCreateInput = {
+    id?: string
+    actorId: string
+    action: string
+    targetId: string
+    createdAt?: Date | string
+  }
+
+  export type PlatformAdminEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformAdminEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformAdminEventCreateManyInput = {
+    id?: string
+    actorId: string
+    action: string
+    targetId: string
+    createdAt?: Date | string
+  }
+
+  export type PlatformAdminEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformAdminEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TenantCreateInput = {
     id?: string
     slug: string
@@ -33951,6 +35272,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -33982,6 +35305,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -34013,6 +35338,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -34044,6 +35371,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -34075,6 +35404,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -34089,6 +35420,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -34103,6 +35436,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -35130,6 +36465,7 @@ export namespace Prisma {
     accessTokenAuthTag?: string | null
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     tenant: TenantCreateNestedOneWithoutWhatsappPhoneNumbersInput
@@ -35154,6 +36490,7 @@ export namespace Prisma {
     accessTokenAuthTag?: string | null
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     conversations?: ConversationUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
@@ -35176,6 +36513,7 @@ export namespace Prisma {
     accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tenant?: TenantUpdateOneRequiredWithoutWhatsappPhoneNumbersNestedInput
@@ -35200,6 +36538,7 @@ export namespace Prisma {
     accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     conversations?: ConversationUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
@@ -35223,6 +36562,7 @@ export namespace Prisma {
     accessTokenAuthTag?: string | null
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -35243,6 +36583,7 @@ export namespace Prisma {
     accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -35264,6 +36605,7 @@ export namespace Prisma {
     accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -36235,6 +37577,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     image?: SortOrder
     role?: SortOrder
+    disabledAt?: SortOrder
     emailVerified?: SortOrder
     name?: SortOrder
     phone?: SortOrder
@@ -36248,6 +37591,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     image?: SortOrder
     role?: SortOrder
+    disabledAt?: SortOrder
     emailVerified?: SortOrder
     name?: SortOrder
     phone?: SortOrder
@@ -36261,6 +37605,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     image?: SortOrder
     role?: SortOrder
+    disabledAt?: SortOrder
     emailVerified?: SortOrder
     name?: SortOrder
     phone?: SortOrder
@@ -36474,6 +37819,30 @@ export namespace Prisma {
     expires?: SortOrder
   }
 
+  export type PlatformAdminEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    actorId?: SortOrder
+    action?: SortOrder
+    targetId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PlatformAdminEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    actorId?: SortOrder
+    action?: SortOrder
+    targetId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PlatformAdminEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    actorId?: SortOrder
+    action?: SortOrder
+    targetId?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type EnumTenantModeFilter<$PrismaModel = never> = {
     equals?: $Enums.TenantMode | EnumTenantModeFieldRefInput<$PrismaModel>
     in?: $Enums.TenantMode[] | ListEnumTenantModeFieldRefInput<$PrismaModel>
@@ -36493,6 +37862,13 @@ export namespace Prisma {
     in?: $Enums.TenantStatus[] | ListEnumTenantStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.TenantStatus[] | ListEnumTenantStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumTenantStatusFilter<$PrismaModel> | $Enums.TenantStatus
+  }
+
+  export type EnumSubscriptionStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | EnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSubscriptionStatusNullableFilter<$PrismaModel> | $Enums.SubscriptionStatus | null
   }
 
   export type TenantDomainListRelationFilter = {
@@ -36640,6 +38016,8 @@ export namespace Prisma {
     timezone?: SortOrder
     locale?: SortOrder
     planCode?: SortOrder
+    subscriptionStatus?: SortOrder
+    subscriptionEndsOn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -36654,6 +38032,8 @@ export namespace Prisma {
     timezone?: SortOrder
     locale?: SortOrder
     planCode?: SortOrder
+    subscriptionStatus?: SortOrder
+    subscriptionEndsOn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -36668,6 +38048,8 @@ export namespace Prisma {
     timezone?: SortOrder
     locale?: SortOrder
     planCode?: SortOrder
+    subscriptionStatus?: SortOrder
+    subscriptionEndsOn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -36700,6 +38082,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTenantStatusFilter<$PrismaModel>
     _max?: NestedEnumTenantStatusFilter<$PrismaModel>
+  }
+
+  export type EnumSubscriptionStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | EnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSubscriptionStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.SubscriptionStatus | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumSubscriptionStatusNullableFilter<$PrismaModel>
+    _max?: NestedEnumSubscriptionStatusNullableFilter<$PrismaModel>
   }
 
   export type EnumDomainKindFilter<$PrismaModel = never> = {
@@ -37572,6 +38964,7 @@ export namespace Prisma {
     accessTokenAuthTag?: SortOrder
     accessTokenExpiresAt?: SortOrder
     connectedAt?: SortOrder
+    pausedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -37593,6 +38986,7 @@ export namespace Prisma {
     accessTokenAuthTag?: SortOrder
     accessTokenExpiresAt?: SortOrder
     connectedAt?: SortOrder
+    pausedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -37614,6 +39008,7 @@ export namespace Prisma {
     accessTokenAuthTag?: SortOrder
     accessTokenExpiresAt?: SortOrder
     connectedAt?: SortOrder
+    pausedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -38653,6 +40048,10 @@ export namespace Prisma {
 
   export type EnumTenantStatusFieldUpdateOperationsInput = {
     set?: $Enums.TenantStatus
+  }
+
+  export type NullableEnumSubscriptionStatusFieldUpdateOperationsInput = {
+    set?: $Enums.SubscriptionStatus | null
   }
 
   export type TenantDomainUpdateManyWithoutTenantNestedInput = {
@@ -40545,6 +41944,13 @@ export namespace Prisma {
     not?: NestedEnumTenantStatusFilter<$PrismaModel> | $Enums.TenantStatus
   }
 
+  export type NestedEnumSubscriptionStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | EnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSubscriptionStatusNullableFilter<$PrismaModel> | $Enums.SubscriptionStatus | null
+  }
+
   export type NestedEnumTenantModeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.TenantMode | EnumTenantModeFieldRefInput<$PrismaModel>
     in?: $Enums.TenantMode[] | ListEnumTenantModeFieldRefInput<$PrismaModel>
@@ -40573,6 +41979,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTenantStatusFilter<$PrismaModel>
     _max?: NestedEnumTenantStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSubscriptionStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SubscriptionStatus | EnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SubscriptionStatus[] | ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSubscriptionStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.SubscriptionStatus | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumSubscriptionStatusNullableFilter<$PrismaModel>
+    _max?: NestedEnumSubscriptionStatusNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumDomainKindFilter<$PrismaModel = never> = {
@@ -41289,6 +42705,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -41306,6 +42723,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -41339,6 +42757,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -41356,6 +42775,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -41373,6 +42793,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -41390,6 +42811,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -41423,6 +42845,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -41440,6 +42863,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -41824,6 +43248,7 @@ export namespace Prisma {
     accessTokenAuthTag?: string | null
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     conversations?: ConversationCreateNestedManyWithoutWhatsappPhoneNumberInput
@@ -41846,6 +43271,7 @@ export namespace Prisma {
     accessTokenAuthTag?: string | null
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     conversations?: ConversationUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
@@ -42453,6 +43879,7 @@ export namespace Prisma {
     accessTokenAuthTag?: StringNullableFilter<"WhatsappPhoneNumber"> | string | null
     accessTokenExpiresAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     connectedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
+    pausedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     createdAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
     updatedAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
   }
@@ -42739,6 +44166,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
@@ -42769,6 +44198,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
@@ -42815,6 +44246,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
@@ -42845,6 +44278,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
@@ -42875,6 +44310,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -42905,6 +44342,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -42951,6 +44390,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -42981,6 +44422,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -43011,6 +44454,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -43041,6 +44486,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -43074,6 +44521,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -43091,6 +44539,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -43126,6 +44575,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -43156,6 +44607,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -43195,6 +44648,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -43212,6 +44666,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -43231,6 +44686,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -43261,6 +44718,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -43527,6 +44986,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -43557,6 +45018,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -43667,6 +45130,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -43697,6 +45162,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -43849,6 +45316,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -43866,6 +45334,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -43945,6 +45414,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -43975,6 +45446,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -44151,6 +45624,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44168,6 +45642,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44203,6 +45678,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -44233,6 +45710,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -44376,6 +45855,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -44393,6 +45873,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     image?: string | null
     role?: $Enums.Role
+    disabledAt?: Date | string | null
     emailVerified?: Date | string | null
     name?: string | null
     phone?: string | null
@@ -44423,6 +45904,7 @@ export namespace Prisma {
     accessTokenAuthTag?: string | null
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     tenant: TenantCreateNestedOneWithoutWhatsappPhoneNumbersInput
@@ -44446,6 +45928,7 @@ export namespace Prisma {
     accessTokenAuthTag?: string | null
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     webhookEvents?: WhatsappWebhookEventUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
@@ -44535,6 +46018,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -44565,6 +46050,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -44726,6 +46213,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44743,6 +46231,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    disabledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44779,6 +46268,7 @@ export namespace Prisma {
     accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tenant?: TenantUpdateOneRequiredWithoutWhatsappPhoneNumbersNestedInput
@@ -44802,6 +46292,7 @@ export namespace Prisma {
     accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     webhookEvents?: WhatsappWebhookEventUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
@@ -44833,6 +46324,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -44863,6 +46356,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -44981,6 +46476,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -45011,6 +46508,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -45125,6 +46624,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -45155,6 +46656,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -45259,6 +46762,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -45289,6 +46794,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -45335,6 +46842,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -45365,6 +46874,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -45505,6 +47016,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -45535,6 +47048,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -45597,6 +47112,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -45627,6 +47144,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -45668,6 +47187,7 @@ export namespace Prisma {
     accessTokenAuthTag?: string | null
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     tenant: TenantCreateNestedOneWithoutWhatsappPhoneNumbersInput
@@ -45691,6 +47211,7 @@ export namespace Prisma {
     accessTokenAuthTag?: string | null
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     conversations?: ConversationUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
@@ -45722,6 +47243,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -45752,6 +47275,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -45799,6 +47324,7 @@ export namespace Prisma {
     accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tenant?: TenantUpdateOneRequiredWithoutWhatsappPhoneNumbersNestedInput
@@ -45822,6 +47348,7 @@ export namespace Prisma {
     accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     conversations?: ConversationUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
@@ -45837,6 +47364,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -45867,6 +47396,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -46007,6 +47538,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -46037,6 +47570,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -46099,6 +47634,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -46129,6 +47666,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -46258,6 +47797,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -46288,6 +47829,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -46367,6 +47910,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -46397,6 +47942,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -46502,6 +48049,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -46532,6 +48081,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -46627,6 +48178,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -46657,6 +48210,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -46762,6 +48317,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -46792,6 +48349,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -46887,6 +48446,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -46917,6 +48478,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -47021,6 +48584,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -47051,6 +48616,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -47097,6 +48664,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -47127,6 +48696,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -47231,6 +48802,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -47261,6 +48834,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -47307,6 +48882,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
@@ -47337,6 +48914,8 @@ export namespace Prisma {
     timezone?: string | null
     locale?: string | null
     planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
@@ -47506,6 +49085,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
@@ -47536,6 +49117,8 @@ export namespace Prisma {
     timezone?: NullableStringFieldUpdateOperationsInput | string | null
     locale?: NullableStringFieldUpdateOperationsInput | string | null
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
@@ -48104,6 +49687,7 @@ export namespace Prisma {
     accessTokenAuthTag?: string | null
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -48609,6 +50193,7 @@ export namespace Prisma {
     accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     conversations?: ConversationUpdateManyWithoutWhatsappPhoneNumberNestedInput
@@ -48631,6 +50216,7 @@ export namespace Prisma {
     accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     conversations?: ConversationUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
@@ -48653,6 +50239,7 @@ export namespace Prisma {
     accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

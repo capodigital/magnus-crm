@@ -38,7 +38,7 @@ const providers: NextAuthOptions['providers'] = [
         where: { email }
       })
 
-      if (!user?.password) return null
+      if (!user?.password || user.disabledAt) return null
 
       const passwordMatches = await bcrypt.compare(password, user.password)
 
@@ -87,6 +87,9 @@ export const authOptions: NextAuthOptions = {
       const email = verifiedGoogleEmail(profile)
 
       if (!email) return false
+      const existing = await prisma.user.findUnique({ where: { email }, select: { disabledAt: true } })
+
+      if (existing?.disabledAt) return false
       const session = await getServerSession(authOptions)
 
       if (session?.user?.email && session.user.email.trim().toLowerCase() !== email)
@@ -116,12 +119,14 @@ export const authOptions: NextAuthOptions = {
           image: true,
           name: true,
           phone: true,
+          disabledAt: true,
           role: true
         }
       })
 
-      if (!dbUser) return token
+      if (!dbUser || dbUser.disabledAt) return { ...token, disabled: true, role: 'USUARIO' }
 
+      token.disabled = false
       token.role = dbUser.role
       token.phone = dbUser.phone
       token.name = dbUser.name ?? token.name
@@ -131,6 +136,7 @@ export const authOptions: NextAuthOptions = {
       return token
     },
     async session({ session, token }: { session: any; token: JWT }) {
+      if (token.disabled || !token.id) return { expires: session.expires }
       if (!session.user) return session
 
       session.user.id = token.id

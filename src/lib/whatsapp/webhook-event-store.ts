@@ -76,7 +76,9 @@ const findStoredWebhookEvent = async (tenantId: string, eventKey: string) =>
 export const findWhatsappPhoneNumberBinding = async (phoneNumberId: string) =>
   prisma.whatsappPhoneNumber.findUnique({
     where: {
-      phoneNumberId
+      phoneNumberId,
+      pausedAt: null,
+      tenant: { status: 'ACTIVE' }
     },
     select: whatsappPhoneNumberBindingSelect
   })

@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { headers } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 
 import { Prisma } from '../../prisma/generated/prisma/client'
@@ -56,6 +56,8 @@ const membershipSummarySelect = {
 
 type SessionData = Awaited<ReturnType<typeof auth>>
 
+export const workspaceCookie = 'magnus_workspace'
+
 export type ResolvedTenant = PrismaTypes.TenantGetPayload<{
   select: typeof tenantSummarySelect
 }>
@@ -66,6 +68,7 @@ export type ResolvedMembership = PrismaTypes.MembershipGetPayload<{
 
 export type AppContext = {
   session: SessionData
+  hasInactiveWorkspace: boolean
   requestTenant: TenantContext
   tenant: ResolvedTenant | null
   membership: ResolvedMembership | null
@@ -152,13 +155,26 @@ export const getCurrentAppContext = async (): Promise<AppContext> => {
   const [requestTenant, session] = await Promise.all([getRequestTenantContext(), auth()])
   const userId = session?.user?.id
 
-  const [tenant, memberships] = await Promise.all([
+  const [tenant, allMemberships] = await Promise.all([
     findTenantForRequest(requestTenant),
     userId ? findMembershipsForUser(userId) : Promise.resolve([])
   ])
 
+  const memberships = allMemberships.filter(
+    item => item.tenant.status === 'ACTIVE' && (requestTenant.isPlatformHost || item.tenantId === tenant?.id)
+  )
+
+  // Only reorder active memberships returned for this session. A cookie never grants access.
+  if (requestTenant.isPlatformHost && memberships.length > 1) {
+    const selected = (await cookies()).get(workspaceCookie)?.value
+    const index = memberships.findIndex(item => item.id === selected)
+
+    if (index > 0) memberships.unshift(...memberships.splice(index, 1))
+  }
+
   return {
     session,
+    hasInactiveWorkspace: allMemberships.some(item => item.tenant.status !== 'ACTIVE'),
     requestTenant,
     tenant,
     membership: tenant ? (memberships.find(item => item.tenantId === tenant.id) ?? null) : null,
@@ -170,6 +186,7 @@ export const requireAppSession = async (): Promise<AuthenticatedAppContext> => {
   const context = await getCurrentAppContext()
 
   if (!context.session?.user) {
+    if (context.session) redirect('/acceso-pausado')
     redirect('/login')
   }
 
@@ -181,6 +198,8 @@ export const requireTenantAccess = async (): Promise<AuthenticatedAppContext | T
 
   if (context.requestTenant.isPlatformHost) {
     if (!context.memberships.length) {
+      if (context.hasInactiveWorkspace) redirect('/acceso-pausado')
+
       const googleAccount = await prisma.account.findFirst({
         where: { userId: context.session.user.id, provider: 'google' },
         select: { id: true }

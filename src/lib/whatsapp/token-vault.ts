@@ -14,6 +14,7 @@ export type EncryptedMetaAccessToken = {
 }
 
 export type StoredMetaAccessToken = {
+  pausedAt?: Date | null
   accessTokenCiphertext?: string | null
   accessTokenIv?: string | null
   accessTokenAuthTag?: string | null
@@ -85,6 +86,10 @@ export const decryptMetaAccessToken = (storedToken: StoredMetaAccessToken) => {
 }
 
 export const resolveMetaAccessToken = (storedToken?: StoredMetaAccessToken | null) => {
+  if (storedToken?.pausedAt) {
+    throw new WhatsappMetaApiError('La conexión de WhatsApp está pausada. Contacta con el administrador.', 409)
+  }
+
   if (
     !storedToken?.accessTokenCiphertext &&
     !storedToken?.accessTokenIv &&

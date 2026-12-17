@@ -4,6 +4,8 @@ import { createContext, useContext } from 'react'
 import type { ReactNode } from 'react'
 
 type Identity = {
+  canAdministerPlatform: boolean
+  workspaces: Array<{ id: string; name: string }>
   workspaceName: string | null
   userName: string | null
   userEmail: string | null
@@ -11,6 +13,8 @@ type Identity = {
 }
 
 const WorkspaceContext = createContext<Identity>({
+  canAdministerPlatform: false,
+  workspaces: [],
   workspaceName: null,
   userName: null,
   userEmail: null,

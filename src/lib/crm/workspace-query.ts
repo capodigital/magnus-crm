@@ -102,17 +102,21 @@ export type WorkspaceSummary = Awaited<ReturnType<typeof getWorkspaceSummary>>
 export type WorkspaceLead = WorkspaceSummary['recentLeads'][number]
 
 export const getWorkspacePlan = cache((tenantId: string) =>
-  prisma.tenant.findUnique({ where: { id: tenantId }, select: { planCode: true } })
+  prisma.tenant.findUnique({
+    where: { id: tenantId },
+    select: { planCode: true, subscriptionStatus: true, subscriptionEndsOn: true }
+  })
 )
 
 export const getWorkspaceWhatsappConnection = cache((tenantId: string) =>
   prisma.whatsappPhoneNumber.findFirst({
     where: { tenantId },
-    orderBy: { createdAt: 'desc' },
+    orderBy: [{ pausedAt: { sort: 'desc', nulls: 'first' } }, { createdAt: 'desc' }],
     select: {
       wabaId: true,
       phoneNumberId: true,
       displayPhoneNumber: true,
+      pausedAt: true,
       verifiedName: true,
       connectionSource: true,
       registrationStatus: true

@@ -6,6 +6,7 @@ import { resolveTenantContext } from '@/lib/tenant'
 import { safeCallbackPath } from '@/lib/auth/navigation'
 
 const protectedRoutes = [
+  '/admin',
   '/home',
   '/contacts',
   '/opportunities',

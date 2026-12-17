@@ -46,6 +46,7 @@ export const registerTenantWhatsappPhone = async (input: { tenantId: string; pho
     select: {
       id: true,
       phoneNumberId: true,
+      pausedAt: true,
       accessTokenCiphertext: true,
       accessTokenIv: true,
       accessTokenAuthTag: true,
@@ -56,6 +57,9 @@ export const registerTenantWhatsappPhone = async (input: { tenantId: string; pho
   if (!phoneNumber) {
     throw new WhatsappPhoneRegistrationError('El número de WhatsApp no está vinculado a este workspace.', 404)
   }
+
+  // A local pause is not a failed registration with Meta.
+  if (phoneNumber.pausedAt) throw new WhatsappPhoneRegistrationError('La conexión de WhatsApp está pausada.', 409)
 
   try {
     const response = await requestMetaApi<MetaPhoneRegistrationResponse>(

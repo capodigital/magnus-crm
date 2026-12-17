@@ -42,6 +42,8 @@ const Layout = async (props: ChildrenType) => {
     <Providers direction={direction}>
       <WorkspaceIdentity
         value={{
+          canAdministerPlatform: context.requestTenant.isPlatformHost && context.session.user.role === 'SUPER_ADMIN',
+          workspaces: context.memberships.map(({ id, tenant }) => ({ id, name: tenant.name })),
           workspaceName: workspace?.name ?? null,
           userName: context.session.user.name ?? null,
           userEmail: context.session.user.email ?? null,

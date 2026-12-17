@@ -10,7 +10,7 @@ import Button from '@components/crm/LinkButton'
 
 import PageHeading from './PageHeading'
 
-type Props = { hasConnection: boolean; needsRegistration: boolean; phoneNumber: string | null }
+type Props = { hasConnection: boolean; paused: boolean; needsRegistration: boolean; phoneNumber: string | null }
 
 const plannedIntegrations = [
   {
@@ -20,7 +20,7 @@ const plannedIntegrations = [
   }
 ]
 
-export default function IntegrationsCatalog({ hasConnection, needsRegistration, phoneNumber }: Props) {
+export default function IntegrationsCatalog({ hasConnection, paused, needsRegistration, phoneNumber }: Props) {
   return (
     <Stack spacing={5}>
       <PageHeading
@@ -58,8 +58,8 @@ export default function IntegrationsCatalog({ hasConnection, needsRegistration, 
               <Chip
                 size='small'
                 variant='outlined'
-                color={needsRegistration ? 'warning' : hasConnection ? 'success' : 'default'}
-                label={needsRegistration ? 'Completar registro' : hasConnection ? 'Vinculada' : 'Sin conectar'}
+                color={paused || needsRegistration ? 'warning' : hasConnection ? 'success' : 'default'}
+                label={paused ? 'Pausada' : needsRegistration ? 'Completar registro' : hasConnection ? 'Vinculada' : 'Sin conectar'}
               />
             </Stack>
             <Stack spacing={1.5} sx={{ flex: 1 }}>

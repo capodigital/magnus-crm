@@ -1,4 +1,5 @@
 import Accordion from '@mui/material/Accordion'
+import Alert from '@mui/material/Alert'
 import AccordionDetails from '@mui/material/AccordionDetails'
 import AccordionSummary from '@mui/material/AccordionSummary'
 import Box from '@mui/material/Box'
@@ -34,6 +35,14 @@ export default async function WhatsappIntegrationPage() {
       process.env.META_APP_SECRET?.trim() &&
       hasValidMetaEncryptionKey()
   )
+
+  if (phoneNumber?.pausedAt) {
+    return (
+      <Alert severity='warning'>
+        La conexión de WhatsApp está pausada en Magnus. Contacta con el administrador de la plataforma para reactivarla.
+      </Alert>
+    )
+  }
 
   const step = !phoneNumber
     ? 0

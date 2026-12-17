@@ -18,9 +18,7 @@ export async function POST() {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 })
   }
 
-  const activeMembership = context.tenant
-    ? context.membership
-    : context.memberships.find(membership => allowedRoles.has(membership.role))
+  const activeMembership = context.membership ?? context.memberships[0]
 
   if (!activeMembership || !allowedRoles.has(activeMembership.role)) {
     return NextResponse.json({ error: 'Workspace owner or admin access is required.' }, { status: 403 })
@@ -31,7 +29,7 @@ export async function POST() {
 
   response.cookies.set({
     name: EMBEDDED_SIGNUP_STATE_COOKIE,
-    value: state,
+    value: activeMembership.id + '.' + state,
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',

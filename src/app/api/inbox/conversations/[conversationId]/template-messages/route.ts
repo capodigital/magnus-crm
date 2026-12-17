@@ -21,9 +21,7 @@ export async function POST(request: Request, context: RouteContext) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 })
   }
 
-  const activeMembership = appContext.tenant
-    ? appContext.membership
-    : appContext.memberships.find(membership => inboxRoles.has(membership.role))
+  const activeMembership = appContext.membership ?? appContext.memberships[0]
 
   if (!activeMembership || !inboxRoles.has(activeMembership.role)) {
     return NextResponse.json({ error: 'Inbox access is required.' }, { status: 403 })

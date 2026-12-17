@@ -83,6 +83,7 @@ export const sendWhatsappTextMessage = async (input: SendWhatsappTextInput): Pro
       whatsappPhoneNumber: {
         select: {
           phoneNumberId: true,
+          pausedAt: true,
           accessTokenCiphertext: true,
           accessTokenIv: true,
           accessTokenAuthTag: true,

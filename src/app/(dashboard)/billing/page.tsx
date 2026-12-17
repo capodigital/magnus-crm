@@ -8,13 +8,14 @@ import Typography from '@mui/material/Typography'
 import EmptyState from '@components/crm/EmptyState'
 import PageHeading from '@components/crm/PageHeading'
 
+import { formatDay, subscriptionLabels } from '@/lib/admin/contracts'
 import { requireTenantAccess } from '@/lib/app-context'
 import { getWorkspacePlan } from '@/lib/crm/workspace-query'
 
 export default async function BillingPage() {
   const context = await requireTenantAccess()
   const workspace = context.tenant ?? context.memberships[0]?.tenant
-  const plan = workspace ? (await getWorkspacePlan(workspace.id))?.planCode : null
+  const plan = workspace ? await getWorkspacePlan(workspace.id) : null
 
   return (
     <Stack spacing={5}>
@@ -36,7 +37,13 @@ export default async function BillingPage() {
               <Typography variant='body2' color='text.secondary'>
                 Plan actual
               </Typography>
-              <Chip label={plan ?? 'Sin plan asignado'} variant='outlined' sx={{ alignSelf: 'flex-start' }} />
+              <Chip label={plan?.planCode ?? 'Sin plan asignado'} variant='outlined' sx={{ alignSelf: 'flex-start' }} />
+              {plan?.subscriptionStatus && (
+                <Typography variant='body2'>
+                  Suscripción · {subscriptionLabels[plan.subscriptionStatus]}
+                  {plan.subscriptionEndsOn && ' · Fin del período ' + formatDay(plan.subscriptionEndsOn.toISOString())}
+                </Typography>
+              )}
             </Stack>
             <Button href='/settings' variant='outlined'>
               Ver configuración
