@@ -62,7 +62,9 @@ export default function AdminEditor({ row, onClose, onSaved }: Props) {
       : 'NONE'
   )
 
-  const readOnly = row !== 'new' && row.kind === 'usuarios' && row.role === 'SUPER_ADMIN'
+  const readOnly =
+    row !== 'new' &&
+    ((row.kind === 'usuarios' && row.role === 'SUPER_ADMIN') || (row.kind === 'suscripciones' && row.managed))
 
   const title =
     row === 'new'
@@ -309,6 +311,17 @@ export default function AdminEditor({ row, onClose, onSaved }: Props) {
               </>
             ))}
           {row !== 'new' && row.kind === 'suscripciones' && (
+            <Button variant='outlined' href={'/admin/consumo/' + row.id}>
+              Consumo y facturación
+            </Button>
+          )}
+          {row !== 'new' && row.kind === 'suscripciones' && row.managed && (
+            <Alert severity='info'>
+              Stripe gestiona esta suscripción. Estado · {row.stripeStatus ?? 'Pendiente de contratación'}
+              {row.stripeCancelAtEnd ? ' · Cancelación programada' : ''}
+            </Alert>
+          )}
+          {row !== 'new' && row.kind === 'suscripciones' && !row.managed && (
             <>
               <TextField
                 select
@@ -322,13 +335,14 @@ export default function AdminEditor({ row, onClose, onSaved }: Props) {
               </TextField>
               {status !== 'NONE' && (
                 <>
-                  <TextField
-                    required
-                    name='plan'
-                    label='Nombre del plan'
-                    defaultValue={row.planCode || ''}
-                    slotProps={{ htmlInput: { maxLength: 60 } }}
-                  />
+                  <TextField required name='plan' select label='Plan mensual' defaultValue={row.planCode || 'STARTER'}>
+                    {row.planCode && !['STARTER', 'BUSINESS', 'PRO'].includes(row.planCode) && (
+                      <MenuItem value={row.planCode}>{row.planCode}</MenuItem>
+                    )}
+                    <MenuItem value='STARTER'>Starter · 29 USD</MenuItem>
+                    <MenuItem value='BUSINESS'>Business · 59 USD</MenuItem>
+                    <MenuItem value='PRO'>Pro · 99 USD</MenuItem>
+                  </TextField>
                   <TextField
                     name='date'
                     label='Fin del período'
@@ -342,8 +356,8 @@ export default function AdminEditor({ row, onClose, onSaved }: Props) {
                 {options(billingLabels)}
               </TextField>
               <Alert severity='info'>
-                Registro manual. Los cambios de plan y fecha no generan cobros ni suspenden el acceso. Gestiona el
-                acceso desde Empresas.
+                Registro manual sin cargos en Stripe. La empresa paga los mensajes directamente a Meta. El plan
+                determina la capacidad y el acceso de escritura.
               </Alert>
             </>
           )}

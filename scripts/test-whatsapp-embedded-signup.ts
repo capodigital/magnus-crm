@@ -140,7 +140,11 @@ const testConnection = async () => {
 
   // Exercise the real registration and token encryption without accessing a database.
   const tx = {
-    tenant: { findUnique: async () => ({ id: tenantId, slug: 'demo' }) },
+    $queryRaw: async () => [],
+    tenant: {
+      findUnique: async () => ({ id: tenantId, slug: 'demo' }),
+      findUniqueOrThrow: async () => ({ id: tenantId, billingMode: 'META_ONLY', planCode: null })
+    },
     whatsappPhoneNumber: {
       findUnique: async () => (existingTenant ? { tenantId: existingTenant } : null),
       create: async ({ data }: { data: Binding }) => {

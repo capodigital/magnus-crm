@@ -152,6 +152,9 @@ async function loadRows({ section, q, status, page }: ReturnType<typeof parseAdm
         subscriptionStatus: true,
         subscriptionEndsOn: true,
         billingMode: true,
+        stripeStatus: true,
+        stripeCustomerId: true,
+        stripeCancelAtEnd: true,
         _count: { select: { memberships: true, whatsappPhoneNumbers: true } },
         memberships: { where: { isOwner: true }, take: 1, select: { user: { select: { email: true, role: true } } } }
       }
@@ -160,7 +163,12 @@ async function loadRows({ section, q, status, page }: ReturnType<typeof parseAdm
 
   return {
     total,
-    rows: records.map(({ memberships, ...row }) => ({ ...row, kind: section, owner: memberships[0]?.user ?? null }))
+    rows: records.map(({ memberships, stripeCustomerId, ...row }) => ({
+      ...row,
+      managed: !!stripeCustomerId,
+      kind: section,
+      owner: memberships[0]?.user ?? null
+    }))
   }
 }
 

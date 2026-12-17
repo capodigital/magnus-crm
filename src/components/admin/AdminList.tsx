@@ -65,7 +65,9 @@ function display(row: AdminRow) {
   if (row.kind === 'suscripciones')
     return {
       name: row.name,
-      detail: billingLabels[row.billingMode],
+      detail: row.stripeStatus
+        ? 'Stripe · ' + row.stripeStatus + (row.stripeCancelAtEnd ? ' · Fin programado' : '')
+        : billingLabels[row.billingMode],
       a: row.planCode || 'Sin asignar',
       b: formatDay(row.subscriptionEndsOn),
       status: row.subscriptionStatus ? subscriptionLabels[row.subscriptionStatus] : 'Sin suscripción',

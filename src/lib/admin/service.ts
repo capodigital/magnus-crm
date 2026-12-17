@@ -2,6 +2,8 @@ import 'server-only'
 
 import type { Prisma } from '../../../prisma/generated/prisma'
 
+import { allowAddition, checkCapacity, lockedAccount } from '@/lib/billing/limits'
+import { planCode as resolvePlan } from '@/lib/billing/plans'
 import { createCompanyWorkspace } from '@/lib/auth/create-company-workspace'
 import { booleanInput, choice, CrmError, objectInput, optionalText, textInput } from '@/lib/crm/contracts'
 import prisma from '@/lib/prisma'
@@ -39,10 +41,19 @@ async function accountByEmail(tx: Tx, input: unknown) {
 }
 
 async function saveSubscription(tx: Tx, id: string, data: Input) {
+  const account = await lockedAccount(tx, id)
+
+  if (account.stripeSubscriptionId || account.stripeCustomerId)
+    throw new CrmError('Stripe gestiona esta suscripción. Actualiza su estado desde Facturación.', 409)
   const active = data.status !== 'NONE'
   const subscriptionStatus = active ? option(data.status, subscriptionLabels) : null
   const subscriptionEndsOn = active ? parseDay(data.endsOn) : null
   const planCode = active ? textInput(data.planCode, 'Plan', 60) : null
+  const code = resolvePlan(planCode)
+
+  if (code) checkCapacity(account, code)
+  else if (active && planCode !== account.planCode && data.billingMode !== 'META_ONLY')
+    throw new CrmError('Elige Starter, Business o Pro.')
   const billingMode = option(data.billingMode, billingLabels)
 
   await tx.tenant.update({
@@ -125,6 +136,7 @@ async function execute(tx: Tx, action: string, data: Input) {
       if (user.role === 'SUPER_ADMIN') throw new CrmError('No se puede añadir esta cuenta desde el panel.', 403)
 
       await tx.tenant.findUniqueOrThrow({ where: { id }, select: { id: true } })
+      await allowAddition(tx, id, 'user')
       await tx.membership.create({ data: { tenantId: id, userId: user.id, role: option(data.role, roleLabels) } })
       break
     }

@@ -64,6 +64,11 @@ export default async function WhatsappIntegrationPage() {
           ) : undefined
         }
       />
+      {canManage && (
+        <Alert severity='info' action={<Button href='/billing'>Ver consumo</Button>}>
+          Meta cobra los mensajes directamente a tu empresa. Vincula tu propio método de pago en WhatsApp Business.
+        </Alert>
+      )}
       {phoneNumber?.pausedAt ? (
         <Alert severity='warning'>
           Contacta con el administrador de Magnus para reactivar WhatsApp. Los mensajes que lleguen durante la pausa no

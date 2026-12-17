@@ -1,10 +1,8 @@
 import 'server-only'
 
-import {
-  WhatsappWebhookProcessingStatus,
-  WhatsappWebhookEventType
-} from '../../../prisma/generated/prisma'
+import { WhatsappWebhookProcessingStatus, WhatsappWebhookEventType } from '../../../prisma/generated/prisma'
 
+import { recordDelivery } from '@/lib/billing/usage'
 import { upsertInboundWhatsappMessage } from '@/lib/crm/inbox-repository'
 import { reconcileWhatsappStatus } from '@/lib/whatsapp/status-service'
 import {
@@ -51,7 +49,11 @@ const markEventProcessing = async (
   })
 }
 
-const processMessageEvent = async (event: ExtractedWhatsappMessageEvent, tenantId: string, whatsappPhoneNumberId: string) => {
+const processMessageEvent = async (
+  event: ExtractedWhatsappMessageEvent,
+  tenantId: string,
+  whatsappPhoneNumberId: string
+) => {
   const threadKey = buildThreadKey(event)
 
   if (!threadKey) {
@@ -138,6 +140,7 @@ export const processWhatsappWebhookPayload = async (
     }
 
     if (event.eventType === 'STATUS') {
+      await recordDelivery(phoneNumberBinding.tenantId, phoneNumberBinding.id, event)
       const statusResult = await reconcileWhatsappStatus(event, phoneNumberBinding.tenantId)
 
       await markEventProcessing(
@@ -157,11 +160,7 @@ export const processWhatsappWebhookPayload = async (
 
     try {
       await processMessageEvent(event, phoneNumberBinding.tenantId, phoneNumberBinding.id)
-      await markEventProcessing(
-        phoneNumberBinding.tenantId,
-        event.eventKey,
-        WhatsappWebhookProcessingStatus.PROCESSED
-      )
+      await markEventProcessing(phoneNumberBinding.tenantId, event.eventKey, WhatsappWebhookProcessingStatus.PROCESSED)
 
       result.processedMessages += 1
     } catch (error) {

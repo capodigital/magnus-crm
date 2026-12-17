@@ -182,6 +182,16 @@ exports.Prisma.TenantScalarFieldEnum = {
   planCode: 'planCode',
   subscriptionStatus: 'subscriptionStatus',
   subscriptionEndsOn: 'subscriptionEndsOn',
+  stripeCustomerId: 'stripeCustomerId',
+  stripeSubscriptionId: 'stripeSubscriptionId',
+  stripeStatus: 'stripeStatus',
+  stripeLive: 'stripeLive',
+  stripeRenewsAt: 'stripeRenewsAt',
+  stripeCancelAtEnd: 'stripeCancelAtEnd',
+  stripeAttempt: 'stripeAttempt',
+  stripeSyncedAt: 'stripeSyncedAt',
+  whatsappBudgetCents: 'whatsappBudgetCents',
+  whatsappCapCents: 'whatsappCapCents',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -346,8 +356,30 @@ exports.Prisma.WhatsappPhoneNumberScalarFieldEnum = {
   accessTokenExpiresAt: 'accessTokenExpiresAt',
   connectedAt: 'connectedAt',
   pausedAt: 'pausedAt',
+  paymentIssue: 'paymentIssue',
+  businessVerification: 'businessVerification',
+  healthCheckedAt: 'healthCheckedAt',
+  metaSendState: 'metaSendState',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.StripeEventScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.WhatsappUsageScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  phoneId: 'phoneId',
+  messageId: 'messageId',
+  category: 'category',
+  market: 'market',
+  pricingType: 'pricingType',
+  costUnits: 'costUnits',
+  occurredAt: 'occurredAt'
 };
 
 exports.Prisma.WhatsappWebhookEventScalarFieldEnum = {
@@ -637,6 +669,8 @@ exports.Prisma.ModelName = {
   Message: 'Message',
   WhatsappMessageTemplate: 'WhatsappMessageTemplate',
   WhatsappPhoneNumber: 'WhatsappPhoneNumber',
+  StripeEvent: 'StripeEvent',
+  WhatsappUsage: 'WhatsappUsage',
   WhatsappWebhookEvent: 'WhatsappWebhookEvent',
   Pipeline: 'Pipeline',
   PipelineStage: 'PipelineStage',

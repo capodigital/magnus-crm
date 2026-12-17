@@ -10,7 +10,10 @@ export const sections = Object.keys(sectionLabels) as Section[]
 export const pageSize = 15
 export const companyLabels = { ACTIVE: 'Activa', SUSPENDED: 'Suspendida', ARCHIVED: 'Archivada' }
 export const subscriptionLabels = { TRIAL: 'En prueba', ACTIVE: 'Activa', PAUSED: 'Pausada', CANCELLED: 'Cancelada' }
-export const billingLabels = { PLATFORM_PLUS_META: 'Plataforma y Meta', META_ONLY: 'Solo Meta' }
+export const billingLabels = {
+  PLATFORM_PLUS_META: 'CRM de pago · Meta directo',
+  META_ONLY: 'CRM exento · Meta directo'
+}
 export const roleLabels = { ADMIN: 'Administrador', MEMBER: 'Miembro', AGENT: 'Agente', VIEWER: 'Solo lectura' }
 export const userLabels = { ACTIVE: 'Activo', DISABLED: 'Suspendido' }
 export const phoneLabels = {

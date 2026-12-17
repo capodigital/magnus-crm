@@ -2,10 +2,15 @@ import 'server-only'
 
 import { WhatsappConnectionSource, WhatsappPhoneRegistrationStatus } from '../../../prisma/generated/prisma/client'
 
+import { CrmError } from '@/lib/crm/contracts'
 import { type EmbeddedSignupSessionInfo } from '@/lib/whatsapp/embedded-signup-message'
 import { exchangeMetaEmbeddedSignupCode, requestMetaApi, WhatsappMetaApiError } from '@/lib/whatsapp/meta-client'
 import { getNextMetaPageCursor } from '@/lib/whatsapp/meta-pagination'
-import { registerTenantWhatsappPhoneNumber, WhatsappPhoneConflictError } from '@/lib/whatsapp/phone-number-registration'
+import {
+  registerTenantWhatsappPhoneNumber,
+  WhatsappPhoneConflictError,
+  preflightPhone
+} from '@/lib/whatsapp/phone-number-registration'
 
 type MetaPhone = {
   id: string
@@ -158,10 +163,11 @@ export const connectTenantWhatsappViaEmbeddedSignup = async (input: {
       accessToken
     )
 
+    await preflightPhone(tenantId, phone.id!)
     await subscribeAppToWaba(wabaId, accessToken)
 
     // The browser's business_id is not proof of portfolio ownership. Only persist verified assets.
-    return await registerTenantWhatsappPhoneNumber({
+    const connected = await registerTenantWhatsappPhoneNumber({
       tenantId,
       wabaId,
       phoneNumberId: phone.id,
@@ -174,7 +180,11 @@ export const connectTenantWhatsappViaEmbeddedSignup = async (input: {
       registrationStatus,
       connectionSource: WhatsappConnectionSource.EMBEDDED_SIGNUP
     })
+
+    return connected
   } catch (error) {
+    if (error instanceof CrmError) throw new EmbeddedSignupError(error.message, error.status)
+
     if (error instanceof WhatsappPhoneConflictError) {
       throw new EmbeddedSignupError('Este número de WhatsApp ya está vinculado a otro espacio de trabajo.', 409)
     }

@@ -3,6 +3,7 @@ import 'server-only'
 import { WhatsappConnectionSource } from '../../../prisma/generated/prisma/client'
 import type { Prisma, WhatsappPhoneRegistrationStatus } from '../../../prisma/generated/prisma/client'
 
+import { allowAddition } from '@/lib/billing/limits'
 import prisma from '@/lib/prisma'
 import { encryptMetaAccessToken } from '@/lib/whatsapp/token-vault'
 
@@ -56,6 +57,15 @@ const normalizeOptionalValue = (value?: string | null) => {
   return normalizedValue ? normalizedValue : null
 }
 
+export async function preflightPhone(tenantId: string, phoneNumberId: string) {
+  await prisma.$transaction(async tx => {
+    const existing = await tx.whatsappPhoneNumber.findUnique({ where: { phoneNumberId }, select: { tenantId: true } })
+
+    if (existing && existing.tenantId !== tenantId) throw new WhatsappPhoneConflictError()
+    if (!existing) await allowAddition(tx, tenantId, 'phone')
+  })
+}
+
 const upsertWhatsappPhoneNumberForTenant = async (
   input: {
     tenantId: string
@@ -90,6 +100,8 @@ const upsertWhatsappPhoneNumberForTenant = async (
     )
   }
 
+  if (!existingPhoneNumber) await allowAddition(tx, input.tenantId, 'phone')
+
   const encryptedToken = input.accessToken ? encryptMetaAccessToken(input.accessToken) : null
 
   const connectionData = encryptedToken
@@ -99,6 +111,10 @@ const upsertWhatsappPhoneNumberForTenant = async (
         accessTokenExpiresAt: input.accessTokenExpiresAt ?? null,
         ...(input.registrationStatus ? { registrationStatus: input.registrationStatus } : {}),
         connectionSource: input.connectionSource ?? WhatsappConnectionSource.EMBEDDED_SIGNUP,
+        paymentIssue: null,
+        metaSendState: null,
+        healthCheckedAt: null,
+        businessVerification: null,
         connectedAt: new Date()
       }
     : {}

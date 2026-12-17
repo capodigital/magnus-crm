@@ -161,6 +161,15 @@ export async function saveAutomation(tenantId: string, input: unknown, id?: stri
 
   if (active) requireEmailConfiguration()
   const trigger = choice(data.trigger, ['CONTACT_CREATED', 'LEAD_STAGE_CHANGED'])
+
+  if (
+    active &&
+    trigger === 'LEAD_STAGE_CHANGED' &&
+    (
+      await prisma.tenant.findUnique({ where: { id: tenantId }, select: { planCode: true } })
+    )?.planCode?.toUpperCase() === 'STARTER'
+  )
+    throw new CrmError('Las automatizaciones por etapa requieren Business o Pro.', 403)
   const stageId = trigger === 'LEAD_STAGE_CHANGED' ? optionalText(data.stageId) : null
 
   if (stageId && !(await prisma.pipelineStage.findFirst({ where: { tenantId, id: stageId } })))

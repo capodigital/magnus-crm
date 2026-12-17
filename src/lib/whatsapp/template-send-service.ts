@@ -10,6 +10,8 @@ import {
 import type { Prisma } from '../../../prisma/generated/prisma'
 
 import prisma from '@/lib/prisma'
+import { withReservation } from '@/lib/billing/usage'
+import { CrmError } from '@/lib/crm/contracts'
 import { postMetaMessageWithAccessToken, WhatsappMetaApiError } from '@/lib/whatsapp/meta-client'
 import { WhatsappOutboundError } from '@/lib/whatsapp/outbound-service'
 import { getWhatsappTemplateVariableIndexes, renderWhatsappTemplateBody } from '@/lib/whatsapp/template-utils'
@@ -149,24 +151,30 @@ export const sendWhatsappTemplateMessage = async (
   let payload
 
   try {
-    payload = await postMetaMessageWithAccessToken(
-      phoneNumberId,
-      {
-        messaging_product: 'whatsapp',
-        recipient_type: 'individual',
-        to: recipient,
-        type: 'template',
-        template: {
-          name: template.name,
-          language: {
-            code: template.language
-          },
-          ...(components ? { components } : {})
-        }
-      },
-      resolveMetaAccessToken(conversation.whatsappPhoneNumber)
+    const token = resolveMetaAccessToken(conversation.whatsappPhoneNumber)
+
+    payload = await withReservation(input.tenantId, phoneNumberId, recipient, template.category, () =>
+      postMetaMessageWithAccessToken(
+        phoneNumberId,
+        {
+          messaging_product: 'whatsapp',
+          recipient_type: 'individual',
+          to: recipient,
+          type: 'template',
+          template: {
+            name: template.name,
+            language: {
+              code: template.language
+            },
+            ...(components ? { components } : {})
+          }
+        },
+        token
+      )
     )
   } catch (error) {
+    if (error instanceof CrmError) throw new WhatsappOutboundError(error.message, error.status)
+
     if (error instanceof WhatsappMetaApiError) {
       throw new WhatsappOutboundError(error.message, error.statusCode)
     }

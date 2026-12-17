@@ -1,5 +1,7 @@
 import Button from '@mui/material/Button'
 
+import BillingNotice from '@components/billing/BillingNotice'
+
 // Type Imports
 import type { ChildrenType } from '@core/types'
 
@@ -37,6 +39,10 @@ const Layout = async (props: ChildrenType) => {
 
   const context = await requireTenantAccess()
   const workspace = context.tenant ?? context.memberships[0]?.tenant
+  const membership = context.membership ?? context.memberships[0]
+
+  const notice =
+    membership && ['OWNER', 'ADMIN'].includes(membership.role) ? <BillingNotice tenantId={membership.tenantId} /> : null
 
   return (
     <Providers direction={direction}>
@@ -55,12 +61,14 @@ const Layout = async (props: ChildrenType) => {
           verticalLayout={
             <VerticalLayout navigation={<Navigation mode={mode} />} navbar={<Navbar />} footer={<VerticalFooter />}>
               <CrmNavigation />
+              {notice}
               {children}
             </VerticalLayout>
           }
           horizontalLayout={
             <HorizontalLayout header={<Header />} footer={<HorizontalFooter />}>
               <CrmNavigation />
+              {notice}
               {children}
             </HorizontalLayout>
           }

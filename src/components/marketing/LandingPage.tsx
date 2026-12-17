@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { codes, plans } from '@/lib/billing/plans'
 import { publicSite } from '@/configs/publicSite'
 
 import SalesPreview from './SalesPreview'
@@ -171,6 +172,39 @@ const LandingPage = () => (
             </aside>
           </div>
         </div>
+      </section>
+      <section id='planes' className={styles.shell} aria-label='Planes de Magnus CRM'>
+        <h2 className={styles.sectionTitle}>Un plan para cada equipo</h2>
+        <div className={styles.prices}>
+          {codes.map(code => {
+            const p = plans[code]
+
+            return (
+              <article key={code}>
+                <h3>{p.name}</h3>
+                <p>
+                  <strong>{p.usd} USD</strong> / mes
+                </p>
+                <p>
+                  {p.users} usuarios · {p.phones} {p.phones === 1 ? 'número' : 'números'} de WhatsApp
+                </p>
+                <p>
+                  Bandeja compartida,{' '}
+                  {p.advanced
+                    ? 'automatizaciones por etapa e informes completos.'
+                    : 'automatizaciones de bienvenida e informes básicos.'}
+                </p>
+                <Link href='/register' className={styles.buttonPrimary}>
+                  Crear mi cuenta
+                </Link>
+              </article>
+            )
+          })}
+        </div>
+        <p className={styles.priceNote}>
+          Cuota mensual por empresa con renovación automática. Meta factura directamente a tu negocio los mensajes de
+          WhatsApp de pago según el destino y el tipo de mensaje.
+        </p>
       </section>
       <section className={styles.shell} aria-label='Empieza con Magnus CRM'>
         <div className={styles.invitation}>

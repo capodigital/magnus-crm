@@ -6,6 +6,8 @@ import { notFound, redirect } from 'next/navigation'
 
 import { Prisma } from '../../../prisma/generated/prisma'
 
+import { assertPaid } from '@/lib/billing/limits'
+import prisma from '@/lib/prisma'
 import { getCurrentAppContext } from '@/lib/app-context'
 import { CrmError } from './contracts'
 
@@ -28,6 +30,8 @@ export async function crmAccess(write = false, marketing = false) {
   if (write && membership.role === 'VIEWER') throw new CrmError('Tu rol permite consultar, pero no modificar.', 403)
   if (marketing && !['OWNER', 'ADMIN'].includes(membership.role))
     throw new CrmError('Solo administradores pueden gestionar campañas y automatizaciones.', 403)
+
+  if (write) assertPaid(await prisma.tenant.findUniqueOrThrow({ where: { id: membership.tenantId } }))
 
   return {
     tenantId: membership.tenantId,
@@ -59,7 +63,9 @@ export async function crmRoute(run: () => Promise<unknown>) {
 }
 
 export async function crmPageAccess() {
-  try { return await crmAccess() } catch (error) {
+  try {
+    return await crmAccess()
+  } catch (error) {
     if (error instanceof CrmError && error.status === 401) redirect('/login')
     if (error instanceof CrmError && error.status === 403) notFound()
     throw error

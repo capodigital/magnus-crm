@@ -207,6 +207,17 @@ model Tenant {
   planCode                 String?
   subscriptionStatus       SubscriptionStatus?
   subscriptionEndsOn       DateTime?                 @db.Date
+  stripeCustomerId         String?                   @unique
+  stripeSubscriptionId     String?                   @unique
+  stripeStatus             String?
+  stripeLive               Boolean?
+  stripeRenewsAt           DateTime?
+  stripeCancelAtEnd        Boolean                   @default(false)
+  stripeAttempt            Int                       @default(0)
+  stripeSyncedAt           DateTime?
+  whatsappBudgetCents      Int?
+  whatsappCapCents         Int?
+  usage                    WhatsappUsage[]
   createdAt                DateTime                  @default(now())
   updatedAt                DateTime                  @updatedAt
   domains                  TenantDomain[]
@@ -457,6 +468,11 @@ model WhatsappPhoneNumber {
   accessTokenExpiresAt   DateTime?
   connectedAt            DateTime?
   pausedAt               DateTime?
+  paymentIssue           Boolean?
+  businessVerification   String?
+  healthCheckedAt        DateTime?
+  metaSendState          String?
+  usage                  WhatsappUsage[]
   createdAt              DateTime                        @default(now())
   updatedAt              DateTime                        @updatedAt
   tenant                 Tenant                          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
@@ -466,6 +482,32 @@ model WhatsappPhoneNumber {
   @@index([tenantId, wabaId])
   @@index([tenantId, displayPhoneNumber])
   @@map("whatsapp_phone_numbers")
+}
+
+model StripeEvent {
+  id        String   @id
+  type      String
+  createdAt DateTime @default(now())
+
+  @@map("stripe_events")
+}
+
+model WhatsappUsage {
+  id          String              @id @default(cuid())
+  tenantId    String
+  phoneId     String
+  messageId   String?
+  category    String
+  market      String
+  pricingType String
+  costUnits   Int?
+  occurredAt  DateTime            @default(now())
+  tenant      Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  phone       WhatsappPhoneNumber @relation(fields: [phoneId], references: [id], onDelete: Cascade)
+
+  @@unique([phoneId, messageId])
+  @@index([tenantId, occurredAt])
+  @@map("whatsapp_usage")
 }
 
 model WhatsappWebhookEvent {

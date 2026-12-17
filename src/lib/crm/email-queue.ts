@@ -55,6 +55,13 @@ export async function enqueueAutomations(
 ) {
   if (!contact.email || !contact.marketingConsent || contact.unsubscribedAt) return
 
+  if (
+    trigger === 'LEAD_STAGE_CHANGED' &&
+    (await tx.tenant.findUnique({ where: { id: tenantId }, select: { planCode: true } }))?.planCode?.toUpperCase() ===
+      'STARTER'
+  )
+    return
+
   const rules = await tx.emailAutomation.findMany({
     where: {
       tenantId,

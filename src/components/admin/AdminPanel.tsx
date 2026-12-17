@@ -71,9 +71,20 @@ export default function AdminPanel({ data }: { data: AdminPageData }) {
         </Stack>
       </Box>
       <Box component='main' sx={{ maxWidth: 1200, mx: 'auto', px: { xs: 4, md: 7 }, pt: { xs: 5, md: 8 } }}>
-        <Typography variant='h3' component='h1' sx={{ fontWeight: 700, mb: 5, letterSpacing: '-.025em' }}>
-          Administración
-        </Typography>
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={3}
+          justifyContent='space-between'
+          alignItems={{ sm: 'center' }}
+          sx={{ mb: 5 }}
+        >
+          <Typography variant='h3' component='h1' sx={{ fontWeight: 700, letterSpacing: '-.025em' }}>
+            Administración
+          </Typography>
+          <Button variant='contained' href='/admin/consumo' startIcon={<i className='tabler-brand-whatsapp' />}>
+            Consumo de WhatsApp
+          </Button>
+        </Stack>
         <Box
           component='nav'
           aria-label='Administración de la plataforma'

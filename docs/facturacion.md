@@ -1,0 +1,44 @@
+# Facturación de Magnus y consumo de WhatsApp
+
+## Modelo comercial
+
+La suscripción corresponde a la empresa. El propietario contrata una cuota mensual en dólares en Stripe. Cada cliente conecta su propio número y gestiona sus pagos en [Meta](https://business.facebook.com/latest/billing_hub/payment_methods/). La integración no comparte líneas de crédito ni envía consumos, teléfonos o conversaciones a Stripe. Para una empresa existente hay que confirmar quién financia la cuenta de WhatsApp antes de ofrecerle este modelo.
+
+| Plan | USD/mes | Usuarios | Números | Automatización e informe |
+|---|---:|---:|---:|---|
+| Starter | 29 | 2 | 1 | Alta de contacto y resumen |
+| Business | 59 | 5 | 2 | También cambios de etapa, destinos y CSV |
+| Pro | 99 | 15 | 5 | También cambios de etapa, destinos y CSV |
+
+Los tres planes incluyen la bandeja compartida. Los usuarios incluyen al propietario y se cuentan todos los números vinculados, incluso en pausa. El límite se comprueba al añadir usuarios, al conectar números, al contratar y al enviar. Si se reduce el plan desde Stripe sin retirar excedentes, Magnus conserva los datos y bloquea los envíos hasta resolver el exceso. Las automatizaciones por etapa son las de correo que ya existen en el CRM.
+
+## Preparación y despliegue
+
+1. En un entorno de prueba aislado, instala las dependencias, regenera el cliente con `npx prisma generate` y aplica las migraciones antes de servir la nueva versión. Para bases con historial de Prisma al día usa `npm run db:migrate:deploy`. El cambio aditivo está en `prisma/migrations/20261217_direct_billing/migration.sql`. Verifica el historial de la base de destino si se creó con db push. No uses reset en producción.
+2. Para reconstruir entregas previas desde los estados de WhatsApp ejecuta `npm run db:backfill:whatsapp-usage` con DATABASE_URL del destino. La variable de entorno tiene prioridad sobre el archivo .env. Se puede repetir. Los estados sin precios se muestran como pendientes de valoración. Ejecuta de nuevo tras el cambio de versión para incluir los estados recibidos durante el despliegue.
+3. Mantén BILLING_ENABLED=false durante la preparación. La medición funciona sin Stripe. Revisa **Administración → Suscripciones** antes de activarlo. Marca explícitamente las empresas internas exentas, incluida la de Magnus si procede. El valor heredado META_ONLY significa cuota de CRM exenta. PLATFORM_PLUS_META significa cuota de CRM más consumo que el cliente paga a Meta por separado. Respeta los planes manuales activos y convierte nombres libres al catálogo antes de activar la validación.
+4. Usa una cuenta o catálogo específico de Magnus y una base separada por entorno. Guarda en el servidor STRIPE_SECRET_KEY de prueba. Con `npm run stripe:setup -- --test` se crean o reutilizan tres precios y una configuración de portal en el entorno de prueba. En producción el comando explícito es `npm run stripe:setup -- --live` con clave de producción. Estos comandos escriben en Stripe y no crean cargos. No reutilices los precios de Inventario Fácil. Configura los cuatro identificadores impresos en el entorno correspondiente. El portal permite consultar facturas, actualizar el medio de pago, cancelar al final del período y cambiar de precio con prorrateo inmediato.
+5. Registra el destino HTTPS `/api/billing/webhook` en Stripe para eventos completos de la cuenta. Selecciona `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`, `invoice.paid`, `invoice.payment_failed` e `invoice.payment_action_required`. Guarda el secreto de firma del destino en STRIPE_WEBHOOK_SECRET. En local se puede usar Stripe CLI con `stripe listen --forward-to localhost:3000/api/billing/webhook` y su secreto temporal. Verifica NEXT_PUBLIC_APP_URL con el origen del CRM, sin ruta.
+6. Activa BILLING_ENABLED=true al terminar la configuración y publica la versión con las variables del entorno. Las compilaciones de producción requieren clave real salvo ALLOW_TEST_PAYMENTS=true para una prueba aislada. Mantén esta excepción desactivada en el sitio real. Las claves reales se rechazan en desarrollo y en vistas previas de Vercel. Mantén los secretos fuera del navegador y de Git.
+7. Prueba como propietario la contratación de cada plan, la vuelta a Facturación, una renovación, un pago fallido, la recuperación, un cambio de precio y la cancelación en el entorno de prueba. Repite una notificación desde Stripe y verifica que el estado coincide. Comprueba que el portal solo muestra la empresa activa. En producción confirma el alta del destino antes de admitir clientes.
+
+## Acceso y operaciones
+
+- En **Facturación** los propietarios y administradores gestionan el presupuesto de su empresa. Solo el propietario accede al portal financiero. Los miembros, agentes y lectores no ven las cifras. El superadministrador consulta cualquier empresa en **Administración → Consumo de WhatsApp**, puede establecer su máximo y volver a sincronizar Stripe. Los datos de tarjeta se gestionan en las páginas de pago correspondientes.
+- Cada empresa usa su propio cliente de Stripe. El servidor valida precio, moneda, periodicidad, titular, entorno y firma. Solo el webhook firmado o la sincronización con la API de Stripe acreditan la suscripción. Una redirección de éxito no da acceso. Los eventos se deduplican y se vuelve a consultar la suscripción bajo bloqueo para evitar actualizaciones fuera de orden.
+- Los pagos vencidos, impagos y cancelaciones efectivas restringen las escrituras de las rutas CRM protegidas y los envíos. La consulta, el acceso a la facturación y la entrada de mensajes continúan. El fin de la renovación programada se respeta hasta su fecha. Deshabilitar nuevas contrataciones no cancela suscripciones ya contratadas en Stripe.
+- En cada número, **Consultar Meta** obtiene el estado actual de la cuenta, incluida la incidencia de pago 141006 y la verificación 141010. La conexión inicial también intenta consultarlo. Una consulta sin incidencias no demuestra la titularidad de una tarjeta. Verifica el método en Meta y conserva la fecha de consulta como referencia.
+
+## Medición y protección
+
+Magnus contabiliza una entrega por número e identificador de mensaje. La lectura sirve como confirmación si faltó la entrega. Se usa la clasificación de Meta en el [webhook de estados](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status) y el mercado del destinatario. Los informes usan meses UTC. El CSV contiene agregados, sin destinatarios ni textos de mensajes.
+
+Los importes son estimaciones en diezmilésimas de USD con la [tarifa base de Meta de octubre de 2026](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing). Se conserva la estimación en el historial. Antes del 1 de enero de 2027 revisa especialmente Colombia, India e Indonesia y versiona los precios de src/lib/billing/rates.ts por fecha. No se aplican ajustes de volumen, impuestos, tipo de cambio ni tarifas especiales por IA. El consumo externo, los estados tardíos, las ventanas gratuitas y los husos horarios pueden originar diferencias. Para conciliación prevalece la factura de Meta.
+
+Se aplica el menor de los límites configurados por empresa y plataforma. El campo vacío elimina el límite de quien edita. Cero admite solo respuestas cuyo coste se prevé cero. Los avisos del panel aparecen al llegar al 50, 80, 90 y 100 por ciento. Una reserva bajo bloqueo protege frente a envíos simultáneos durante 24 horas. Los fallos liberan la reserva y la entrega registra la categoría real. Con límite activo, los importes desconocidos frenan nuevos envíos potencialmente de pago hasta su revisión. La previsión considera las primeras mil respuestas de servicio por número y mes, salvo evidencia de cobro. Una plantilla se reserva a tarifa base aunque más tarde pueda resultar gratuita. El límite no controla envíos fuera de Magnus ni garantiza la cifra de la factura.
+
+## Validación
+
+Ejecuta `npm run test:billing` con DATABASE_URL apuntando a una base de pruebas local preparada. Esta prueba usa Stripe simulado y firmas del SDK. Ejecuta también `npm run test:admin`, `npm run test:whatsapp-embedded-signup`, `npm run test:whatsapp-token-vault`, `npx tsc --noEmit` y la compilación de Next.js.
+
+Referencias de Stripe para [Checkout](https://docs.stripe.com/api/checkout/sessions/create), [el portal](https://docs.stripe.com/customer-management/integrate-customer-portal) y [los eventos de suscripción](https://docs.stripe.com/billing/subscriptions/webhooks).

@@ -1,6 +1,8 @@
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 
+import { refreshHealth } from '@/lib/billing/meta-health'
+
 import { TenantRole } from '../../../../../prisma/generated/prisma/client'
 
 import { getCurrentAppContext } from '@/lib/app-context'
@@ -82,6 +84,7 @@ export async function POST(request: Request) {
       sessionInfo
     })
 
+    await refreshHealth(activeMembership.tenantId, result.whatsappPhoneNumberId).catch(() => null)
     const response = NextResponse.json({ result }, { status: 200 })
 
     response.cookies.delete(EMBEDDED_SIGNUP_STATE_COOKIE)

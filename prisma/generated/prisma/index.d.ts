@@ -89,6 +89,16 @@ export type WhatsappMessageTemplate = $Result.DefaultSelection<Prisma.$WhatsappM
  */
 export type WhatsappPhoneNumber = $Result.DefaultSelection<Prisma.$WhatsappPhoneNumberPayload>
 /**
+ * Model StripeEvent
+ *
+ */
+export type StripeEvent = $Result.DefaultSelection<Prisma.$StripeEventPayload>
+/**
+ * Model WhatsappUsage
+ *
+ */
+export type WhatsappUsage = $Result.DefaultSelection<Prisma.$WhatsappUsagePayload>
+/**
  * Model WhatsappWebhookEvent
  *
  */
@@ -661,6 +671,26 @@ export class PrismaClient<
   get whatsappPhoneNumber(): Prisma.WhatsappPhoneNumberDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.stripeEvent`: Exposes CRUD operations for the **StripeEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StripeEvents
+    * const stripeEvents = await prisma.stripeEvent.findMany()
+    * ```
+    */
+  get stripeEvent(): Prisma.StripeEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.whatsappUsage`: Exposes CRUD operations for the **WhatsappUsage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WhatsappUsages
+    * const whatsappUsages = await prisma.whatsappUsage.findMany()
+    * ```
+    */
+  get whatsappUsage(): Prisma.WhatsappUsageDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.whatsappWebhookEvent`: Exposes CRUD operations for the **WhatsappWebhookEvent** model.
     * Example usage:
     * ```ts
@@ -1188,6 +1218,8 @@ export namespace Prisma {
     Message: 'Message',
     WhatsappMessageTemplate: 'WhatsappMessageTemplate',
     WhatsappPhoneNumber: 'WhatsappPhoneNumber',
+    StripeEvent: 'StripeEvent',
+    WhatsappUsage: 'WhatsappUsage',
     WhatsappWebhookEvent: 'WhatsappWebhookEvent',
     Pipeline: 'Pipeline',
     PipelineStage: 'PipelineStage',
@@ -1211,7 +1243,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "account" | "session" | "verificationToken" | "platformAdminEvent" | "tenant" | "tenantDomain" | "tenantBranding" | "membership" | "contact" | "lead" | "conversation" | "message" | "whatsappMessageTemplate" | "whatsappPhoneNumber" | "whatsappWebhookEvent" | "pipeline" | "pipelineStage" | "activity" | "proposal" | "emailCampaign" | "emailAutomation" | "emailDelivery"
+      modelProps: "user" | "account" | "session" | "verificationToken" | "platformAdminEvent" | "tenant" | "tenantDomain" | "tenantBranding" | "membership" | "contact" | "lead" | "conversation" | "message" | "whatsappMessageTemplate" | "whatsappPhoneNumber" | "stripeEvent" | "whatsappUsage" | "whatsappWebhookEvent" | "pipeline" | "pipelineStage" | "activity" | "proposal" | "emailCampaign" | "emailAutomation" | "emailDelivery"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2325,6 +2357,154 @@ export namespace Prisma {
           }
         }
       }
+      StripeEvent: {
+        payload: Prisma.$StripeEventPayload<ExtArgs>
+        fields: Prisma.StripeEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StripeEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StripeEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StripeEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StripeEventPayload>
+          }
+          findFirst: {
+            args: Prisma.StripeEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StripeEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StripeEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StripeEventPayload>
+          }
+          findMany: {
+            args: Prisma.StripeEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StripeEventPayload>[]
+          }
+          create: {
+            args: Prisma.StripeEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StripeEventPayload>
+          }
+          createMany: {
+            args: Prisma.StripeEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StripeEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StripeEventPayload>[]
+          }
+          delete: {
+            args: Prisma.StripeEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StripeEventPayload>
+          }
+          update: {
+            args: Prisma.StripeEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StripeEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.StripeEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StripeEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StripeEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StripeEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.StripeEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StripeEventPayload>
+          }
+          aggregate: {
+            args: Prisma.StripeEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStripeEvent>
+          }
+          groupBy: {
+            args: Prisma.StripeEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StripeEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StripeEventCountArgs<ExtArgs>
+            result: $Utils.Optional<StripeEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      WhatsappUsage: {
+        payload: Prisma.$WhatsappUsagePayload<ExtArgs>
+        fields: Prisma.WhatsappUsageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WhatsappUsageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsappUsagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WhatsappUsageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsappUsagePayload>
+          }
+          findFirst: {
+            args: Prisma.WhatsappUsageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsappUsagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WhatsappUsageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsappUsagePayload>
+          }
+          findMany: {
+            args: Prisma.WhatsappUsageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsappUsagePayload>[]
+          }
+          create: {
+            args: Prisma.WhatsappUsageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsappUsagePayload>
+          }
+          createMany: {
+            args: Prisma.WhatsappUsageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WhatsappUsageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsappUsagePayload>[]
+          }
+          delete: {
+            args: Prisma.WhatsappUsageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsappUsagePayload>
+          }
+          update: {
+            args: Prisma.WhatsappUsageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsappUsagePayload>
+          }
+          deleteMany: {
+            args: Prisma.WhatsappUsageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WhatsappUsageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WhatsappUsageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsappUsagePayload>[]
+          }
+          upsert: {
+            args: Prisma.WhatsappUsageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsappUsagePayload>
+          }
+          aggregate: {
+            args: Prisma.WhatsappUsageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWhatsappUsage>
+          }
+          groupBy: {
+            args: Prisma.WhatsappUsageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WhatsappUsageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WhatsappUsageCountArgs<ExtArgs>
+            result: $Utils.Optional<WhatsappUsageCountAggregateOutputType> | number
+          }
+        }
+      }
       WhatsappWebhookEvent: {
         payload: Prisma.$WhatsappWebhookEventPayload<ExtArgs>
         fields: Prisma.WhatsappWebhookEventFieldRefs
@@ -3040,6 +3220,8 @@ export namespace Prisma {
     message?: MessageOmit
     whatsappMessageTemplate?: WhatsappMessageTemplateOmit
     whatsappPhoneNumber?: WhatsappPhoneNumberOmit
+    stripeEvent?: StripeEventOmit
+    whatsappUsage?: WhatsappUsageOmit
     whatsappWebhookEvent?: WhatsappWebhookEventOmit
     pipeline?: PipelineOmit
     pipelineStage?: PipelineStageOmit
@@ -3195,6 +3377,7 @@ export namespace Prisma {
    */
 
   export type TenantCountOutputType = {
+    usage: number
     domains: number
     memberships: number
     contacts: number
@@ -3214,6 +3397,7 @@ export namespace Prisma {
   }
 
   export type TenantCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usage?: boolean | TenantCountOutputTypeCountUsageArgs
     domains?: boolean | TenantCountOutputTypeCountDomainsArgs
     memberships?: boolean | TenantCountOutputTypeCountMembershipsArgs
     contacts?: boolean | TenantCountOutputTypeCountContactsArgs
@@ -3241,6 +3425,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the TenantCountOutputType
      */
     select?: TenantCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TenantCountOutputType without action
+   */
+  export type TenantCountOutputTypeCountUsageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WhatsappUsageWhereInput
   }
 
   /**
@@ -3521,11 +3712,13 @@ export namespace Prisma {
    */
 
   export type WhatsappPhoneNumberCountOutputType = {
+    usage: number
     conversations: number
     webhookEvents: number
   }
 
   export type WhatsappPhoneNumberCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usage?: boolean | WhatsappPhoneNumberCountOutputTypeCountUsageArgs
     conversations?: boolean | WhatsappPhoneNumberCountOutputTypeCountConversationsArgs
     webhookEvents?: boolean | WhatsappPhoneNumberCountOutputTypeCountWebhookEventsArgs
   }
@@ -3539,6 +3732,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the WhatsappPhoneNumberCountOutputType
      */
     select?: WhatsappPhoneNumberCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * WhatsappPhoneNumberCountOutputType without action
+   */
+  export type WhatsappPhoneNumberCountOutputTypeCountUsageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WhatsappUsageWhereInput
   }
 
   /**
@@ -9176,8 +9376,22 @@ export namespace Prisma {
 
   export type AggregateTenant = {
     _count: TenantCountAggregateOutputType | null
+    _avg: TenantAvgAggregateOutputType | null
+    _sum: TenantSumAggregateOutputType | null
     _min: TenantMinAggregateOutputType | null
     _max: TenantMaxAggregateOutputType | null
+  }
+
+  export type TenantAvgAggregateOutputType = {
+    stripeAttempt: number | null
+    whatsappBudgetCents: number | null
+    whatsappCapCents: number | null
+  }
+
+  export type TenantSumAggregateOutputType = {
+    stripeAttempt: number | null
+    whatsappBudgetCents: number | null
+    whatsappCapCents: number | null
   }
 
   export type TenantMinAggregateOutputType = {
@@ -9192,6 +9406,16 @@ export namespace Prisma {
     planCode: string | null
     subscriptionStatus: $Enums.SubscriptionStatus | null
     subscriptionEndsOn: Date | null
+    stripeCustomerId: string | null
+    stripeSubscriptionId: string | null
+    stripeStatus: string | null
+    stripeLive: boolean | null
+    stripeRenewsAt: Date | null
+    stripeCancelAtEnd: boolean | null
+    stripeAttempt: number | null
+    stripeSyncedAt: Date | null
+    whatsappBudgetCents: number | null
+    whatsappCapCents: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -9208,6 +9432,16 @@ export namespace Prisma {
     planCode: string | null
     subscriptionStatus: $Enums.SubscriptionStatus | null
     subscriptionEndsOn: Date | null
+    stripeCustomerId: string | null
+    stripeSubscriptionId: string | null
+    stripeStatus: string | null
+    stripeLive: boolean | null
+    stripeRenewsAt: Date | null
+    stripeCancelAtEnd: boolean | null
+    stripeAttempt: number | null
+    stripeSyncedAt: Date | null
+    whatsappBudgetCents: number | null
+    whatsappCapCents: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -9224,11 +9458,33 @@ export namespace Prisma {
     planCode: number
     subscriptionStatus: number
     subscriptionEndsOn: number
+    stripeCustomerId: number
+    stripeSubscriptionId: number
+    stripeStatus: number
+    stripeLive: number
+    stripeRenewsAt: number
+    stripeCancelAtEnd: number
+    stripeAttempt: number
+    stripeSyncedAt: number
+    whatsappBudgetCents: number
+    whatsappCapCents: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
+
+  export type TenantAvgAggregateInputType = {
+    stripeAttempt?: true
+    whatsappBudgetCents?: true
+    whatsappCapCents?: true
+  }
+
+  export type TenantSumAggregateInputType = {
+    stripeAttempt?: true
+    whatsappBudgetCents?: true
+    whatsappCapCents?: true
+  }
 
   export type TenantMinAggregateInputType = {
     id?: true
@@ -9242,6 +9498,16 @@ export namespace Prisma {
     planCode?: true
     subscriptionStatus?: true
     subscriptionEndsOn?: true
+    stripeCustomerId?: true
+    stripeSubscriptionId?: true
+    stripeStatus?: true
+    stripeLive?: true
+    stripeRenewsAt?: true
+    stripeCancelAtEnd?: true
+    stripeAttempt?: true
+    stripeSyncedAt?: true
+    whatsappBudgetCents?: true
+    whatsappCapCents?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -9258,6 +9524,16 @@ export namespace Prisma {
     planCode?: true
     subscriptionStatus?: true
     subscriptionEndsOn?: true
+    stripeCustomerId?: true
+    stripeSubscriptionId?: true
+    stripeStatus?: true
+    stripeLive?: true
+    stripeRenewsAt?: true
+    stripeCancelAtEnd?: true
+    stripeAttempt?: true
+    stripeSyncedAt?: true
+    whatsappBudgetCents?: true
+    whatsappCapCents?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -9274,6 +9550,16 @@ export namespace Prisma {
     planCode?: true
     subscriptionStatus?: true
     subscriptionEndsOn?: true
+    stripeCustomerId?: true
+    stripeSubscriptionId?: true
+    stripeStatus?: true
+    stripeLive?: true
+    stripeRenewsAt?: true
+    stripeCancelAtEnd?: true
+    stripeAttempt?: true
+    stripeSyncedAt?: true
+    whatsappBudgetCents?: true
+    whatsappCapCents?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -9317,6 +9603,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      *
+     * Select which fields to average
+    **/
+    _avg?: TenantAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: TenantSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
      * Select which fields to find the minimum value
     **/
     _min?: TenantMinAggregateInputType
@@ -9347,6 +9645,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: TenantCountAggregateInputType | true
+    _avg?: TenantAvgAggregateInputType
+    _sum?: TenantSumAggregateInputType
     _min?: TenantMinAggregateInputType
     _max?: TenantMaxAggregateInputType
   }
@@ -9363,9 +9663,21 @@ export namespace Prisma {
     planCode: string | null
     subscriptionStatus: $Enums.SubscriptionStatus | null
     subscriptionEndsOn: Date | null
+    stripeCustomerId: string | null
+    stripeSubscriptionId: string | null
+    stripeStatus: string | null
+    stripeLive: boolean | null
+    stripeRenewsAt: Date | null
+    stripeCancelAtEnd: boolean
+    stripeAttempt: number
+    stripeSyncedAt: Date | null
+    whatsappBudgetCents: number | null
+    whatsappCapCents: number | null
     createdAt: Date
     updatedAt: Date
     _count: TenantCountAggregateOutputType | null
+    _avg: TenantAvgAggregateOutputType | null
+    _sum: TenantSumAggregateOutputType | null
     _min: TenantMinAggregateOutputType | null
     _max: TenantMaxAggregateOutputType | null
   }
@@ -9396,8 +9708,19 @@ export namespace Prisma {
     planCode?: boolean
     subscriptionStatus?: boolean
     subscriptionEndsOn?: boolean
+    stripeCustomerId?: boolean
+    stripeSubscriptionId?: boolean
+    stripeStatus?: boolean
+    stripeLive?: boolean
+    stripeRenewsAt?: boolean
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: boolean
+    stripeSyncedAt?: boolean
+    whatsappBudgetCents?: boolean
+    whatsappCapCents?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    usage?: boolean | Tenant$usageArgs<ExtArgs>
     domains?: boolean | Tenant$domainsArgs<ExtArgs>
     branding?: boolean | Tenant$brandingArgs<ExtArgs>
     memberships?: boolean | Tenant$membershipsArgs<ExtArgs>
@@ -9430,6 +9753,16 @@ export namespace Prisma {
     planCode?: boolean
     subscriptionStatus?: boolean
     subscriptionEndsOn?: boolean
+    stripeCustomerId?: boolean
+    stripeSubscriptionId?: boolean
+    stripeStatus?: boolean
+    stripeLive?: boolean
+    stripeRenewsAt?: boolean
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: boolean
+    stripeSyncedAt?: boolean
+    whatsappBudgetCents?: boolean
+    whatsappCapCents?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["tenant"]>
@@ -9446,6 +9779,16 @@ export namespace Prisma {
     planCode?: boolean
     subscriptionStatus?: boolean
     subscriptionEndsOn?: boolean
+    stripeCustomerId?: boolean
+    stripeSubscriptionId?: boolean
+    stripeStatus?: boolean
+    stripeLive?: boolean
+    stripeRenewsAt?: boolean
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: boolean
+    stripeSyncedAt?: boolean
+    whatsappBudgetCents?: boolean
+    whatsappCapCents?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["tenant"]>
@@ -9462,12 +9805,23 @@ export namespace Prisma {
     planCode?: boolean
     subscriptionStatus?: boolean
     subscriptionEndsOn?: boolean
+    stripeCustomerId?: boolean
+    stripeSubscriptionId?: boolean
+    stripeStatus?: boolean
+    stripeLive?: boolean
+    stripeRenewsAt?: boolean
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: boolean
+    stripeSyncedAt?: boolean
+    whatsappBudgetCents?: boolean
+    whatsappCapCents?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type TenantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "mode" | "billingMode" | "status" | "timezone" | "locale" | "planCode" | "subscriptionStatus" | "subscriptionEndsOn" | "createdAt" | "updatedAt", ExtArgs["result"]["tenant"]>
+  export type TenantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "mode" | "billingMode" | "status" | "timezone" | "locale" | "planCode" | "subscriptionStatus" | "subscriptionEndsOn" | "stripeCustomerId" | "stripeSubscriptionId" | "stripeStatus" | "stripeLive" | "stripeRenewsAt" | "stripeCancelAtEnd" | "stripeAttempt" | "stripeSyncedAt" | "whatsappBudgetCents" | "whatsappCapCents" | "createdAt" | "updatedAt", ExtArgs["result"]["tenant"]>
   export type TenantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usage?: boolean | Tenant$usageArgs<ExtArgs>
     domains?: boolean | Tenant$domainsArgs<ExtArgs>
     branding?: boolean | Tenant$brandingArgs<ExtArgs>
     memberships?: boolean | Tenant$membershipsArgs<ExtArgs>
@@ -9493,6 +9847,7 @@ export namespace Prisma {
   export type $TenantPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Tenant"
     objects: {
+      usage: Prisma.$WhatsappUsagePayload<ExtArgs>[]
       domains: Prisma.$TenantDomainPayload<ExtArgs>[]
       branding: Prisma.$TenantBrandingPayload<ExtArgs> | null
       memberships: Prisma.$MembershipPayload<ExtArgs>[]
@@ -9523,6 +9878,16 @@ export namespace Prisma {
       planCode: string | null
       subscriptionStatus: $Enums.SubscriptionStatus | null
       subscriptionEndsOn: Date | null
+      stripeCustomerId: string | null
+      stripeSubscriptionId: string | null
+      stripeStatus: string | null
+      stripeLive: boolean | null
+      stripeRenewsAt: Date | null
+      stripeCancelAtEnd: boolean
+      stripeAttempt: number
+      stripeSyncedAt: Date | null
+      whatsappBudgetCents: number | null
+      whatsappCapCents: number | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["tenant"]>
@@ -9919,6 +10284,7 @@ export namespace Prisma {
    */
   export interface Prisma__TenantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    usage<T extends Tenant$usageArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$usageArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     domains<T extends Tenant$domainsArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$domainsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantDomainPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     branding<T extends Tenant$brandingArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$brandingArgs<ExtArgs>>): Prisma__TenantBrandingClient<$Result.GetResult<Prisma.$TenantBrandingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     memberships<T extends Tenant$membershipsArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -9976,6 +10342,16 @@ export namespace Prisma {
     readonly planCode: FieldRef<"Tenant", 'String'>
     readonly subscriptionStatus: FieldRef<"Tenant", 'SubscriptionStatus'>
     readonly subscriptionEndsOn: FieldRef<"Tenant", 'DateTime'>
+    readonly stripeCustomerId: FieldRef<"Tenant", 'String'>
+    readonly stripeSubscriptionId: FieldRef<"Tenant", 'String'>
+    readonly stripeStatus: FieldRef<"Tenant", 'String'>
+    readonly stripeLive: FieldRef<"Tenant", 'Boolean'>
+    readonly stripeRenewsAt: FieldRef<"Tenant", 'DateTime'>
+    readonly stripeCancelAtEnd: FieldRef<"Tenant", 'Boolean'>
+    readonly stripeAttempt: FieldRef<"Tenant", 'Int'>
+    readonly stripeSyncedAt: FieldRef<"Tenant", 'DateTime'>
+    readonly whatsappBudgetCents: FieldRef<"Tenant", 'Int'>
+    readonly whatsappCapCents: FieldRef<"Tenant", 'Int'>
     readonly createdAt: FieldRef<"Tenant", 'DateTime'>
     readonly updatedAt: FieldRef<"Tenant", 'DateTime'>
   }
@@ -10368,6 +10744,30 @@ export namespace Prisma {
      * Limit how many Tenants to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Tenant.usage
+   */
+  export type Tenant$usageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
+    where?: WhatsappUsageWhereInput
+    orderBy?: WhatsappUsageOrderByWithRelationInput | WhatsappUsageOrderByWithRelationInput[]
+    cursor?: WhatsappUsageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WhatsappUsageScalarFieldEnum | WhatsappUsageScalarFieldEnum[]
   }
 
   /**
@@ -20927,6 +21327,10 @@ export namespace Prisma {
     accessTokenExpiresAt: Date | null
     connectedAt: Date | null
     pausedAt: Date | null
+    paymentIssue: boolean | null
+    businessVerification: string | null
+    healthCheckedAt: Date | null
+    metaSendState: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -20949,6 +21353,10 @@ export namespace Prisma {
     accessTokenExpiresAt: Date | null
     connectedAt: Date | null
     pausedAt: Date | null
+    paymentIssue: boolean | null
+    businessVerification: string | null
+    healthCheckedAt: Date | null
+    metaSendState: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -20971,6 +21379,10 @@ export namespace Prisma {
     accessTokenExpiresAt: number
     connectedAt: number
     pausedAt: number
+    paymentIssue: number
+    businessVerification: number
+    healthCheckedAt: number
+    metaSendState: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -20995,6 +21407,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: true
     connectedAt?: true
     pausedAt?: true
+    paymentIssue?: true
+    businessVerification?: true
+    healthCheckedAt?: true
+    metaSendState?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -21017,6 +21433,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: true
     connectedAt?: true
     pausedAt?: true
+    paymentIssue?: true
+    businessVerification?: true
+    healthCheckedAt?: true
+    metaSendState?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -21039,6 +21459,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: true
     connectedAt?: true
     pausedAt?: true
+    paymentIssue?: true
+    businessVerification?: true
+    healthCheckedAt?: true
+    metaSendState?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -21134,6 +21558,10 @@ export namespace Prisma {
     accessTokenExpiresAt: Date | null
     connectedAt: Date | null
     pausedAt: Date | null
+    paymentIssue: boolean | null
+    businessVerification: string | null
+    healthCheckedAt: Date | null
+    metaSendState: string | null
     createdAt: Date
     updatedAt: Date
     _count: WhatsappPhoneNumberCountAggregateOutputType | null
@@ -21173,8 +21601,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: boolean
     connectedAt?: boolean
     pausedAt?: boolean
+    paymentIssue?: boolean
+    businessVerification?: boolean
+    healthCheckedAt?: boolean
+    metaSendState?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    usage?: boolean | WhatsappPhoneNumber$usageArgs<ExtArgs>
     tenant?: boolean | TenantDefaultArgs<ExtArgs>
     conversations?: boolean | WhatsappPhoneNumber$conversationsArgs<ExtArgs>
     webhookEvents?: boolean | WhatsappPhoneNumber$webhookEventsArgs<ExtArgs>
@@ -21199,6 +21632,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: boolean
     connectedAt?: boolean
     pausedAt?: boolean
+    paymentIssue?: boolean
+    businessVerification?: boolean
+    healthCheckedAt?: boolean
+    metaSendState?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     tenant?: boolean | TenantDefaultArgs<ExtArgs>
@@ -21222,6 +21659,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: boolean
     connectedAt?: boolean
     pausedAt?: boolean
+    paymentIssue?: boolean
+    businessVerification?: boolean
+    healthCheckedAt?: boolean
+    metaSendState?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     tenant?: boolean | TenantDefaultArgs<ExtArgs>
@@ -21245,12 +21686,17 @@ export namespace Prisma {
     accessTokenExpiresAt?: boolean
     connectedAt?: boolean
     pausedAt?: boolean
+    paymentIssue?: boolean
+    businessVerification?: boolean
+    healthCheckedAt?: boolean
+    metaSendState?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type WhatsappPhoneNumberOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "wabaId" | "phoneNumberId" | "businessId" | "displayPhoneNumber" | "verifiedName" | "qualityRating" | "codeVerificationStatus" | "connectionSource" | "registrationStatus" | "accessTokenCiphertext" | "accessTokenIv" | "accessTokenAuthTag" | "accessTokenExpiresAt" | "connectedAt" | "pausedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["whatsappPhoneNumber"]>
+  export type WhatsappPhoneNumberOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "wabaId" | "phoneNumberId" | "businessId" | "displayPhoneNumber" | "verifiedName" | "qualityRating" | "codeVerificationStatus" | "connectionSource" | "registrationStatus" | "accessTokenCiphertext" | "accessTokenIv" | "accessTokenAuthTag" | "accessTokenExpiresAt" | "connectedAt" | "pausedAt" | "paymentIssue" | "businessVerification" | "healthCheckedAt" | "metaSendState" | "createdAt" | "updatedAt", ExtArgs["result"]["whatsappPhoneNumber"]>
   export type WhatsappPhoneNumberInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usage?: boolean | WhatsappPhoneNumber$usageArgs<ExtArgs>
     tenant?: boolean | TenantDefaultArgs<ExtArgs>
     conversations?: boolean | WhatsappPhoneNumber$conversationsArgs<ExtArgs>
     webhookEvents?: boolean | WhatsappPhoneNumber$webhookEventsArgs<ExtArgs>
@@ -21266,6 +21712,7 @@ export namespace Prisma {
   export type $WhatsappPhoneNumberPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "WhatsappPhoneNumber"
     objects: {
+      usage: Prisma.$WhatsappUsagePayload<ExtArgs>[]
       tenant: Prisma.$TenantPayload<ExtArgs>
       conversations: Prisma.$ConversationPayload<ExtArgs>[]
       webhookEvents: Prisma.$WhatsappWebhookEventPayload<ExtArgs>[]
@@ -21288,6 +21735,10 @@ export namespace Prisma {
       accessTokenExpiresAt: Date | null
       connectedAt: Date | null
       pausedAt: Date | null
+      paymentIssue: boolean | null
+      businessVerification: string | null
+      healthCheckedAt: Date | null
+      metaSendState: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["whatsappPhoneNumber"]>
@@ -21684,6 +22135,7 @@ export namespace Prisma {
    */
   export interface Prisma__WhatsappPhoneNumberClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    usage<T extends WhatsappPhoneNumber$usageArgs<ExtArgs> = {}>(args?: Subset<T, WhatsappPhoneNumber$usageArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tenant<T extends TenantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TenantDefaultArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     conversations<T extends WhatsappPhoneNumber$conversationsArgs<ExtArgs> = {}>(args?: Subset<T, WhatsappPhoneNumber$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     webhookEvents<T extends WhatsappPhoneNumber$webhookEventsArgs<ExtArgs> = {}>(args?: Subset<T, WhatsappPhoneNumber$webhookEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsappWebhookEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -21733,6 +22185,10 @@ export namespace Prisma {
     readonly accessTokenExpiresAt: FieldRef<"WhatsappPhoneNumber", 'DateTime'>
     readonly connectedAt: FieldRef<"WhatsappPhoneNumber", 'DateTime'>
     readonly pausedAt: FieldRef<"WhatsappPhoneNumber", 'DateTime'>
+    readonly paymentIssue: FieldRef<"WhatsappPhoneNumber", 'Boolean'>
+    readonly businessVerification: FieldRef<"WhatsappPhoneNumber", 'String'>
+    readonly healthCheckedAt: FieldRef<"WhatsappPhoneNumber", 'DateTime'>
+    readonly metaSendState: FieldRef<"WhatsappPhoneNumber", 'String'>
     readonly createdAt: FieldRef<"WhatsappPhoneNumber", 'DateTime'>
     readonly updatedAt: FieldRef<"WhatsappPhoneNumber", 'DateTime'>
   }
@@ -22136,6 +22592,30 @@ export namespace Prisma {
   }
 
   /**
+   * WhatsappPhoneNumber.usage
+   */
+  export type WhatsappPhoneNumber$usageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
+    where?: WhatsappUsageWhereInput
+    orderBy?: WhatsappUsageOrderByWithRelationInput | WhatsappUsageOrderByWithRelationInput[]
+    cursor?: WhatsappUsageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WhatsappUsageScalarFieldEnum | WhatsappUsageScalarFieldEnum[]
+  }
+
+  /**
    * WhatsappPhoneNumber.conversations
    */
   export type WhatsappPhoneNumber$conversationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -22199,6 +22679,2137 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: WhatsappPhoneNumberInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model StripeEvent
+   */
+
+  export type AggregateStripeEvent = {
+    _count: StripeEventCountAggregateOutputType | null
+    _min: StripeEventMinAggregateOutputType | null
+    _max: StripeEventMaxAggregateOutputType | null
+  }
+
+  export type StripeEventMinAggregateOutputType = {
+    id: string | null
+    type: string | null
+    createdAt: Date | null
+  }
+
+  export type StripeEventMaxAggregateOutputType = {
+    id: string | null
+    type: string | null
+    createdAt: Date | null
+  }
+
+  export type StripeEventCountAggregateOutputType = {
+    id: number
+    type: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type StripeEventMinAggregateInputType = {
+    id?: true
+    type?: true
+    createdAt?: true
+  }
+
+  export type StripeEventMaxAggregateInputType = {
+    id?: true
+    type?: true
+    createdAt?: true
+  }
+
+  export type StripeEventCountAggregateInputType = {
+    id?: true
+    type?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type StripeEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StripeEvent to aggregate.
+     */
+    where?: StripeEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of StripeEvents to fetch.
+     */
+    orderBy?: StripeEventOrderByWithRelationInput | StripeEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: StripeEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` StripeEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` StripeEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned StripeEvents
+    **/
+    _count?: true | StripeEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: StripeEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: StripeEventMaxAggregateInputType
+  }
+
+  export type GetStripeEventAggregateType<T extends StripeEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateStripeEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStripeEvent[P]>
+      : GetScalarType<T[P], AggregateStripeEvent[P]>
+  }
+
+
+
+
+  export type StripeEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StripeEventWhereInput
+    orderBy?: StripeEventOrderByWithAggregationInput | StripeEventOrderByWithAggregationInput[]
+    by: StripeEventScalarFieldEnum[] | StripeEventScalarFieldEnum
+    having?: StripeEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StripeEventCountAggregateInputType | true
+    _min?: StripeEventMinAggregateInputType
+    _max?: StripeEventMaxAggregateInputType
+  }
+
+  export type StripeEventGroupByOutputType = {
+    id: string
+    type: string
+    createdAt: Date
+    _count: StripeEventCountAggregateOutputType | null
+    _min: StripeEventMinAggregateOutputType | null
+    _max: StripeEventMaxAggregateOutputType | null
+  }
+
+  type GetStripeEventGroupByPayload<T extends StripeEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StripeEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StripeEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StripeEventGroupByOutputType[P]>
+            : GetScalarType<T[P], StripeEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StripeEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    type?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["stripeEvent"]>
+
+  export type StripeEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    type?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["stripeEvent"]>
+
+  export type StripeEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    type?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["stripeEvent"]>
+
+  export type StripeEventSelectScalar = {
+    id?: boolean
+    type?: boolean
+    createdAt?: boolean
+  }
+
+  export type StripeEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "type" | "createdAt", ExtArgs["result"]["stripeEvent"]>
+
+  export type $StripeEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StripeEvent"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      type: string
+      createdAt: Date
+    }, ExtArgs["result"]["stripeEvent"]>
+    composites: {}
+  }
+
+  type StripeEventGetPayload<S extends boolean | null | undefined | StripeEventDefaultArgs> = $Result.GetResult<Prisma.$StripeEventPayload, S>
+
+  type StripeEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StripeEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StripeEventCountAggregateInputType | true
+    }
+
+  export interface StripeEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StripeEvent'], meta: { name: 'StripeEvent' } }
+    /**
+     * Find zero or one StripeEvent that matches the filter.
+     * @param {StripeEventFindUniqueArgs} args - Arguments to find a StripeEvent
+     * @example
+     * // Get one StripeEvent
+     * const stripeEvent = await prisma.stripeEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StripeEventFindUniqueArgs>(args: SelectSubset<T, StripeEventFindUniqueArgs<ExtArgs>>): Prisma__StripeEventClient<$Result.GetResult<Prisma.$StripeEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StripeEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StripeEventFindUniqueOrThrowArgs} args - Arguments to find a StripeEvent
+     * @example
+     * // Get one StripeEvent
+     * const stripeEvent = await prisma.stripeEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StripeEventFindUniqueOrThrowArgs>(args: SelectSubset<T, StripeEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StripeEventClient<$Result.GetResult<Prisma.$StripeEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StripeEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StripeEventFindFirstArgs} args - Arguments to find a StripeEvent
+     * @example
+     * // Get one StripeEvent
+     * const stripeEvent = await prisma.stripeEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StripeEventFindFirstArgs>(args?: SelectSubset<T, StripeEventFindFirstArgs<ExtArgs>>): Prisma__StripeEventClient<$Result.GetResult<Prisma.$StripeEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StripeEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StripeEventFindFirstOrThrowArgs} args - Arguments to find a StripeEvent
+     * @example
+     * // Get one StripeEvent
+     * const stripeEvent = await prisma.stripeEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StripeEventFindFirstOrThrowArgs>(args?: SelectSubset<T, StripeEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__StripeEventClient<$Result.GetResult<Prisma.$StripeEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StripeEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StripeEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StripeEvents
+     * const stripeEvents = await prisma.stripeEvent.findMany()
+     *
+     * // Get first 10 StripeEvents
+     * const stripeEvents = await prisma.stripeEvent.findMany({ take: 10 })
+     *
+     * // Only select the `id`
+     * const stripeEventWithIdOnly = await prisma.stripeEvent.findMany({ select: { id: true } })
+     *
+     */
+    findMany<T extends StripeEventFindManyArgs>(args?: SelectSubset<T, StripeEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StripeEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StripeEvent.
+     * @param {StripeEventCreateArgs} args - Arguments to create a StripeEvent.
+     * @example
+     * // Create one StripeEvent
+     * const StripeEvent = await prisma.stripeEvent.create({
+     *   data: {
+     *     // ... data to create a StripeEvent
+     *   }
+     * })
+     *
+     */
+    create<T extends StripeEventCreateArgs>(args: SelectSubset<T, StripeEventCreateArgs<ExtArgs>>): Prisma__StripeEventClient<$Result.GetResult<Prisma.$StripeEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StripeEvents.
+     * @param {StripeEventCreateManyArgs} args - Arguments to create many StripeEvents.
+     * @example
+     * // Create many StripeEvents
+     * const stripeEvent = await prisma.stripeEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends StripeEventCreateManyArgs>(args?: SelectSubset<T, StripeEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StripeEvents and returns the data saved in the database.
+     * @param {StripeEventCreateManyAndReturnArgs} args - Arguments to create many StripeEvents.
+     * @example
+     * // Create many StripeEvents
+     * const stripeEvent = await prisma.stripeEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many StripeEvents and only return the `id`
+     * const stripeEventWithIdOnly = await prisma.stripeEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends StripeEventCreateManyAndReturnArgs>(args?: SelectSubset<T, StripeEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StripeEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StripeEvent.
+     * @param {StripeEventDeleteArgs} args - Arguments to delete one StripeEvent.
+     * @example
+     * // Delete one StripeEvent
+     * const StripeEvent = await prisma.stripeEvent.delete({
+     *   where: {
+     *     // ... filter to delete one StripeEvent
+     *   }
+     * })
+     *
+     */
+    delete<T extends StripeEventDeleteArgs>(args: SelectSubset<T, StripeEventDeleteArgs<ExtArgs>>): Prisma__StripeEventClient<$Result.GetResult<Prisma.$StripeEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StripeEvent.
+     * @param {StripeEventUpdateArgs} args - Arguments to update one StripeEvent.
+     * @example
+     * // Update one StripeEvent
+     * const stripeEvent = await prisma.stripeEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends StripeEventUpdateArgs>(args: SelectSubset<T, StripeEventUpdateArgs<ExtArgs>>): Prisma__StripeEventClient<$Result.GetResult<Prisma.$StripeEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StripeEvents.
+     * @param {StripeEventDeleteManyArgs} args - Arguments to filter StripeEvents to delete.
+     * @example
+     * // Delete a few StripeEvents
+     * const { count } = await prisma.stripeEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends StripeEventDeleteManyArgs>(args?: SelectSubset<T, StripeEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StripeEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StripeEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StripeEvents
+     * const stripeEvent = await prisma.stripeEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends StripeEventUpdateManyArgs>(args: SelectSubset<T, StripeEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StripeEvents and returns the data updated in the database.
+     * @param {StripeEventUpdateManyAndReturnArgs} args - Arguments to update many StripeEvents.
+     * @example
+     * // Update many StripeEvents
+     * const stripeEvent = await prisma.stripeEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more StripeEvents and only return the `id`
+     * const stripeEventWithIdOnly = await prisma.stripeEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends StripeEventUpdateManyAndReturnArgs>(args: SelectSubset<T, StripeEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StripeEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StripeEvent.
+     * @param {StripeEventUpsertArgs} args - Arguments to update or create a StripeEvent.
+     * @example
+     * // Update or create a StripeEvent
+     * const stripeEvent = await prisma.stripeEvent.upsert({
+     *   create: {
+     *     // ... data to create a StripeEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StripeEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StripeEventUpsertArgs>(args: SelectSubset<T, StripeEventUpsertArgs<ExtArgs>>): Prisma__StripeEventClient<$Result.GetResult<Prisma.$StripeEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StripeEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StripeEventCountArgs} args - Arguments to filter StripeEvents to count.
+     * @example
+     * // Count the number of StripeEvents
+     * const count = await prisma.stripeEvent.count({
+     *   where: {
+     *     // ... the filter for the StripeEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends StripeEventCountArgs>(
+      args?: Subset<T, StripeEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StripeEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StripeEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StripeEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StripeEventAggregateArgs>(args: Subset<T, StripeEventAggregateArgs>): Prisma.PrismaPromise<GetStripeEventAggregateType<T>>
+
+    /**
+     * Group by StripeEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StripeEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends StripeEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StripeEventGroupByArgs['orderBy'] }
+        : { orderBy?: StripeEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StripeEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStripeEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StripeEvent model
+   */
+  readonly fields: StripeEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StripeEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StripeEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StripeEvent model
+   */
+  interface StripeEventFieldRefs {
+    readonly id: FieldRef<"StripeEvent", 'String'>
+    readonly type: FieldRef<"StripeEvent", 'String'>
+    readonly createdAt: FieldRef<"StripeEvent", 'DateTime'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * StripeEvent findUnique
+   */
+  export type StripeEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+    /**
+     * Filter, which StripeEvent to fetch.
+     */
+    where: StripeEventWhereUniqueInput
+  }
+
+  /**
+   * StripeEvent findUniqueOrThrow
+   */
+  export type StripeEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+    /**
+     * Filter, which StripeEvent to fetch.
+     */
+    where: StripeEventWhereUniqueInput
+  }
+
+  /**
+   * StripeEvent findFirst
+   */
+  export type StripeEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+    /**
+     * Filter, which StripeEvent to fetch.
+     */
+    where?: StripeEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of StripeEvents to fetch.
+     */
+    orderBy?: StripeEventOrderByWithRelationInput | StripeEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for StripeEvents.
+     */
+    cursor?: StripeEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` StripeEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` StripeEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of StripeEvents.
+     */
+    distinct?: StripeEventScalarFieldEnum | StripeEventScalarFieldEnum[]
+  }
+
+  /**
+   * StripeEvent findFirstOrThrow
+   */
+  export type StripeEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+    /**
+     * Filter, which StripeEvent to fetch.
+     */
+    where?: StripeEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of StripeEvents to fetch.
+     */
+    orderBy?: StripeEventOrderByWithRelationInput | StripeEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for StripeEvents.
+     */
+    cursor?: StripeEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` StripeEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` StripeEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of StripeEvents.
+     */
+    distinct?: StripeEventScalarFieldEnum | StripeEventScalarFieldEnum[]
+  }
+
+  /**
+   * StripeEvent findMany
+   */
+  export type StripeEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+    /**
+     * Filter, which StripeEvents to fetch.
+     */
+    where?: StripeEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of StripeEvents to fetch.
+     */
+    orderBy?: StripeEventOrderByWithRelationInput | StripeEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing StripeEvents.
+     */
+    cursor?: StripeEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` StripeEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` StripeEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of StripeEvents.
+     */
+    distinct?: StripeEventScalarFieldEnum | StripeEventScalarFieldEnum[]
+  }
+
+  /**
+   * StripeEvent create
+   */
+  export type StripeEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+    /**
+     * The data needed to create a StripeEvent.
+     */
+    data: XOR<StripeEventCreateInput, StripeEventUncheckedCreateInput>
+  }
+
+  /**
+   * StripeEvent createMany
+   */
+  export type StripeEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StripeEvents.
+     */
+    data: StripeEventCreateManyInput | StripeEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StripeEvent createManyAndReturn
+   */
+  export type StripeEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many StripeEvents.
+     */
+    data: StripeEventCreateManyInput | StripeEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StripeEvent update
+   */
+  export type StripeEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+    /**
+     * The data needed to update a StripeEvent.
+     */
+    data: XOR<StripeEventUpdateInput, StripeEventUncheckedUpdateInput>
+    /**
+     * Choose, which StripeEvent to update.
+     */
+    where: StripeEventWhereUniqueInput
+  }
+
+  /**
+   * StripeEvent updateMany
+   */
+  export type StripeEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StripeEvents.
+     */
+    data: XOR<StripeEventUpdateManyMutationInput, StripeEventUncheckedUpdateManyInput>
+    /**
+     * Filter which StripeEvents to update
+     */
+    where?: StripeEventWhereInput
+    /**
+     * Limit how many StripeEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StripeEvent updateManyAndReturn
+   */
+  export type StripeEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+    /**
+     * The data used to update StripeEvents.
+     */
+    data: XOR<StripeEventUpdateManyMutationInput, StripeEventUncheckedUpdateManyInput>
+    /**
+     * Filter which StripeEvents to update
+     */
+    where?: StripeEventWhereInput
+    /**
+     * Limit how many StripeEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StripeEvent upsert
+   */
+  export type StripeEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+    /**
+     * The filter to search for the StripeEvent to update in case it exists.
+     */
+    where: StripeEventWhereUniqueInput
+    /**
+     * In case the StripeEvent found by the `where` argument doesn't exist, create a new StripeEvent with this data.
+     */
+    create: XOR<StripeEventCreateInput, StripeEventUncheckedCreateInput>
+    /**
+     * In case the StripeEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StripeEventUpdateInput, StripeEventUncheckedUpdateInput>
+  }
+
+  /**
+   * StripeEvent delete
+   */
+  export type StripeEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+    /**
+     * Filter which StripeEvent to delete.
+     */
+    where: StripeEventWhereUniqueInput
+  }
+
+  /**
+   * StripeEvent deleteMany
+   */
+  export type StripeEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StripeEvents to delete
+     */
+    where?: StripeEventWhereInput
+    /**
+     * Limit how many StripeEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StripeEvent without action
+   */
+  export type StripeEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StripeEvent
+     */
+    select?: StripeEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StripeEvent
+     */
+    omit?: StripeEventOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model WhatsappUsage
+   */
+
+  export type AggregateWhatsappUsage = {
+    _count: WhatsappUsageCountAggregateOutputType | null
+    _avg: WhatsappUsageAvgAggregateOutputType | null
+    _sum: WhatsappUsageSumAggregateOutputType | null
+    _min: WhatsappUsageMinAggregateOutputType | null
+    _max: WhatsappUsageMaxAggregateOutputType | null
+  }
+
+  export type WhatsappUsageAvgAggregateOutputType = {
+    costUnits: number | null
+  }
+
+  export type WhatsappUsageSumAggregateOutputType = {
+    costUnits: number | null
+  }
+
+  export type WhatsappUsageMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    phoneId: string | null
+    messageId: string | null
+    category: string | null
+    market: string | null
+    pricingType: string | null
+    costUnits: number | null
+    occurredAt: Date | null
+  }
+
+  export type WhatsappUsageMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    phoneId: string | null
+    messageId: string | null
+    category: string | null
+    market: string | null
+    pricingType: string | null
+    costUnits: number | null
+    occurredAt: Date | null
+  }
+
+  export type WhatsappUsageCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    phoneId: number
+    messageId: number
+    category: number
+    market: number
+    pricingType: number
+    costUnits: number
+    occurredAt: number
+    _all: number
+  }
+
+
+  export type WhatsappUsageAvgAggregateInputType = {
+    costUnits?: true
+  }
+
+  export type WhatsappUsageSumAggregateInputType = {
+    costUnits?: true
+  }
+
+  export type WhatsappUsageMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    phoneId?: true
+    messageId?: true
+    category?: true
+    market?: true
+    pricingType?: true
+    costUnits?: true
+    occurredAt?: true
+  }
+
+  export type WhatsappUsageMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    phoneId?: true
+    messageId?: true
+    category?: true
+    market?: true
+    pricingType?: true
+    costUnits?: true
+    occurredAt?: true
+  }
+
+  export type WhatsappUsageCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    phoneId?: true
+    messageId?: true
+    category?: true
+    market?: true
+    pricingType?: true
+    costUnits?: true
+    occurredAt?: true
+    _all?: true
+  }
+
+  export type WhatsappUsageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhatsappUsage to aggregate.
+     */
+    where?: WhatsappUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of WhatsappUsages to fetch.
+     */
+    orderBy?: WhatsappUsageOrderByWithRelationInput | WhatsappUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: WhatsappUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` WhatsappUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` WhatsappUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned WhatsappUsages
+    **/
+    _count?: true | WhatsappUsageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: WhatsappUsageAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: WhatsappUsageSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: WhatsappUsageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: WhatsappUsageMaxAggregateInputType
+  }
+
+  export type GetWhatsappUsageAggregateType<T extends WhatsappUsageAggregateArgs> = {
+        [P in keyof T & keyof AggregateWhatsappUsage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWhatsappUsage[P]>
+      : GetScalarType<T[P], AggregateWhatsappUsage[P]>
+  }
+
+
+
+
+  export type WhatsappUsageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WhatsappUsageWhereInput
+    orderBy?: WhatsappUsageOrderByWithAggregationInput | WhatsappUsageOrderByWithAggregationInput[]
+    by: WhatsappUsageScalarFieldEnum[] | WhatsappUsageScalarFieldEnum
+    having?: WhatsappUsageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WhatsappUsageCountAggregateInputType | true
+    _avg?: WhatsappUsageAvgAggregateInputType
+    _sum?: WhatsappUsageSumAggregateInputType
+    _min?: WhatsappUsageMinAggregateInputType
+    _max?: WhatsappUsageMaxAggregateInputType
+  }
+
+  export type WhatsappUsageGroupByOutputType = {
+    id: string
+    tenantId: string
+    phoneId: string
+    messageId: string | null
+    category: string
+    market: string
+    pricingType: string
+    costUnits: number | null
+    occurredAt: Date
+    _count: WhatsappUsageCountAggregateOutputType | null
+    _avg: WhatsappUsageAvgAggregateOutputType | null
+    _sum: WhatsappUsageSumAggregateOutputType | null
+    _min: WhatsappUsageMinAggregateOutputType | null
+    _max: WhatsappUsageMaxAggregateOutputType | null
+  }
+
+  type GetWhatsappUsageGroupByPayload<T extends WhatsappUsageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WhatsappUsageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WhatsappUsageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WhatsappUsageGroupByOutputType[P]>
+            : GetScalarType<T[P], WhatsappUsageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WhatsappUsageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    phoneId?: boolean
+    messageId?: boolean
+    category?: boolean
+    market?: boolean
+    pricingType?: boolean
+    costUnits?: boolean
+    occurredAt?: boolean
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    phone?: boolean | WhatsappPhoneNumberDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["whatsappUsage"]>
+
+  export type WhatsappUsageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    phoneId?: boolean
+    messageId?: boolean
+    category?: boolean
+    market?: boolean
+    pricingType?: boolean
+    costUnits?: boolean
+    occurredAt?: boolean
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    phone?: boolean | WhatsappPhoneNumberDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["whatsappUsage"]>
+
+  export type WhatsappUsageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    phoneId?: boolean
+    messageId?: boolean
+    category?: boolean
+    market?: boolean
+    pricingType?: boolean
+    costUnits?: boolean
+    occurredAt?: boolean
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    phone?: boolean | WhatsappPhoneNumberDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["whatsappUsage"]>
+
+  export type WhatsappUsageSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    phoneId?: boolean
+    messageId?: boolean
+    category?: boolean
+    market?: boolean
+    pricingType?: boolean
+    costUnits?: boolean
+    occurredAt?: boolean
+  }
+
+  export type WhatsappUsageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "phoneId" | "messageId" | "category" | "market" | "pricingType" | "costUnits" | "occurredAt", ExtArgs["result"]["whatsappUsage"]>
+  export type WhatsappUsageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    phone?: boolean | WhatsappPhoneNumberDefaultArgs<ExtArgs>
+  }
+  export type WhatsappUsageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    phone?: boolean | WhatsappPhoneNumberDefaultArgs<ExtArgs>
+  }
+  export type WhatsappUsageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    phone?: boolean | WhatsappPhoneNumberDefaultArgs<ExtArgs>
+  }
+
+  export type $WhatsappUsagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WhatsappUsage"
+    objects: {
+      tenant: Prisma.$TenantPayload<ExtArgs>
+      phone: Prisma.$WhatsappPhoneNumberPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      phoneId: string
+      messageId: string | null
+      category: string
+      market: string
+      pricingType: string
+      costUnits: number | null
+      occurredAt: Date
+    }, ExtArgs["result"]["whatsappUsage"]>
+    composites: {}
+  }
+
+  type WhatsappUsageGetPayload<S extends boolean | null | undefined | WhatsappUsageDefaultArgs> = $Result.GetResult<Prisma.$WhatsappUsagePayload, S>
+
+  type WhatsappUsageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WhatsappUsageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: WhatsappUsageCountAggregateInputType | true
+    }
+
+  export interface WhatsappUsageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WhatsappUsage'], meta: { name: 'WhatsappUsage' } }
+    /**
+     * Find zero or one WhatsappUsage that matches the filter.
+     * @param {WhatsappUsageFindUniqueArgs} args - Arguments to find a WhatsappUsage
+     * @example
+     * // Get one WhatsappUsage
+     * const whatsappUsage = await prisma.whatsappUsage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WhatsappUsageFindUniqueArgs>(args: SelectSubset<T, WhatsappUsageFindUniqueArgs<ExtArgs>>): Prisma__WhatsappUsageClient<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WhatsappUsage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WhatsappUsageFindUniqueOrThrowArgs} args - Arguments to find a WhatsappUsage
+     * @example
+     * // Get one WhatsappUsage
+     * const whatsappUsage = await prisma.whatsappUsage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WhatsappUsageFindUniqueOrThrowArgs>(args: SelectSubset<T, WhatsappUsageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WhatsappUsageClient<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WhatsappUsage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsappUsageFindFirstArgs} args - Arguments to find a WhatsappUsage
+     * @example
+     * // Get one WhatsappUsage
+     * const whatsappUsage = await prisma.whatsappUsage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WhatsappUsageFindFirstArgs>(args?: SelectSubset<T, WhatsappUsageFindFirstArgs<ExtArgs>>): Prisma__WhatsappUsageClient<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WhatsappUsage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsappUsageFindFirstOrThrowArgs} args - Arguments to find a WhatsappUsage
+     * @example
+     * // Get one WhatsappUsage
+     * const whatsappUsage = await prisma.whatsappUsage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WhatsappUsageFindFirstOrThrowArgs>(args?: SelectSubset<T, WhatsappUsageFindFirstOrThrowArgs<ExtArgs>>): Prisma__WhatsappUsageClient<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WhatsappUsages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsappUsageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WhatsappUsages
+     * const whatsappUsages = await prisma.whatsappUsage.findMany()
+     *
+     * // Get first 10 WhatsappUsages
+     * const whatsappUsages = await prisma.whatsappUsage.findMany({ take: 10 })
+     *
+     * // Only select the `id`
+     * const whatsappUsageWithIdOnly = await prisma.whatsappUsage.findMany({ select: { id: true } })
+     *
+     */
+    findMany<T extends WhatsappUsageFindManyArgs>(args?: SelectSubset<T, WhatsappUsageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WhatsappUsage.
+     * @param {WhatsappUsageCreateArgs} args - Arguments to create a WhatsappUsage.
+     * @example
+     * // Create one WhatsappUsage
+     * const WhatsappUsage = await prisma.whatsappUsage.create({
+     *   data: {
+     *     // ... data to create a WhatsappUsage
+     *   }
+     * })
+     *
+     */
+    create<T extends WhatsappUsageCreateArgs>(args: SelectSubset<T, WhatsappUsageCreateArgs<ExtArgs>>): Prisma__WhatsappUsageClient<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WhatsappUsages.
+     * @param {WhatsappUsageCreateManyArgs} args - Arguments to create many WhatsappUsages.
+     * @example
+     * // Create many WhatsappUsages
+     * const whatsappUsage = await prisma.whatsappUsage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends WhatsappUsageCreateManyArgs>(args?: SelectSubset<T, WhatsappUsageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WhatsappUsages and returns the data saved in the database.
+     * @param {WhatsappUsageCreateManyAndReturnArgs} args - Arguments to create many WhatsappUsages.
+     * @example
+     * // Create many WhatsappUsages
+     * const whatsappUsage = await prisma.whatsappUsage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many WhatsappUsages and only return the `id`
+     * const whatsappUsageWithIdOnly = await prisma.whatsappUsage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends WhatsappUsageCreateManyAndReturnArgs>(args?: SelectSubset<T, WhatsappUsageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a WhatsappUsage.
+     * @param {WhatsappUsageDeleteArgs} args - Arguments to delete one WhatsappUsage.
+     * @example
+     * // Delete one WhatsappUsage
+     * const WhatsappUsage = await prisma.whatsappUsage.delete({
+     *   where: {
+     *     // ... filter to delete one WhatsappUsage
+     *   }
+     * })
+     *
+     */
+    delete<T extends WhatsappUsageDeleteArgs>(args: SelectSubset<T, WhatsappUsageDeleteArgs<ExtArgs>>): Prisma__WhatsappUsageClient<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WhatsappUsage.
+     * @param {WhatsappUsageUpdateArgs} args - Arguments to update one WhatsappUsage.
+     * @example
+     * // Update one WhatsappUsage
+     * const whatsappUsage = await prisma.whatsappUsage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends WhatsappUsageUpdateArgs>(args: SelectSubset<T, WhatsappUsageUpdateArgs<ExtArgs>>): Prisma__WhatsappUsageClient<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WhatsappUsages.
+     * @param {WhatsappUsageDeleteManyArgs} args - Arguments to filter WhatsappUsages to delete.
+     * @example
+     * // Delete a few WhatsappUsages
+     * const { count } = await prisma.whatsappUsage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends WhatsappUsageDeleteManyArgs>(args?: SelectSubset<T, WhatsappUsageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WhatsappUsages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsappUsageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WhatsappUsages
+     * const whatsappUsage = await prisma.whatsappUsage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends WhatsappUsageUpdateManyArgs>(args: SelectSubset<T, WhatsappUsageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WhatsappUsages and returns the data updated in the database.
+     * @param {WhatsappUsageUpdateManyAndReturnArgs} args - Arguments to update many WhatsappUsages.
+     * @example
+     * // Update many WhatsappUsages
+     * const whatsappUsage = await prisma.whatsappUsage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more WhatsappUsages and only return the `id`
+     * const whatsappUsageWithIdOnly = await prisma.whatsappUsage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends WhatsappUsageUpdateManyAndReturnArgs>(args: SelectSubset<T, WhatsappUsageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one WhatsappUsage.
+     * @param {WhatsappUsageUpsertArgs} args - Arguments to update or create a WhatsappUsage.
+     * @example
+     * // Update or create a WhatsappUsage
+     * const whatsappUsage = await prisma.whatsappUsage.upsert({
+     *   create: {
+     *     // ... data to create a WhatsappUsage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WhatsappUsage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WhatsappUsageUpsertArgs>(args: SelectSubset<T, WhatsappUsageUpsertArgs<ExtArgs>>): Prisma__WhatsappUsageClient<$Result.GetResult<Prisma.$WhatsappUsagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WhatsappUsages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsappUsageCountArgs} args - Arguments to filter WhatsappUsages to count.
+     * @example
+     * // Count the number of WhatsappUsages
+     * const count = await prisma.whatsappUsage.count({
+     *   where: {
+     *     // ... the filter for the WhatsappUsages we want to count
+     *   }
+     * })
+    **/
+    count<T extends WhatsappUsageCountArgs>(
+      args?: Subset<T, WhatsappUsageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WhatsappUsageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WhatsappUsage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsappUsageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WhatsappUsageAggregateArgs>(args: Subset<T, WhatsappUsageAggregateArgs>): Prisma.PrismaPromise<GetWhatsappUsageAggregateType<T>>
+
+    /**
+     * Group by WhatsappUsage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsappUsageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends WhatsappUsageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WhatsappUsageGroupByArgs['orderBy'] }
+        : { orderBy?: WhatsappUsageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WhatsappUsageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWhatsappUsageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WhatsappUsage model
+   */
+  readonly fields: WhatsappUsageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WhatsappUsage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WhatsappUsageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenant<T extends TenantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TenantDefaultArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    phone<T extends WhatsappPhoneNumberDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WhatsappPhoneNumberDefaultArgs<ExtArgs>>): Prisma__WhatsappPhoneNumberClient<$Result.GetResult<Prisma.$WhatsappPhoneNumberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WhatsappUsage model
+   */
+  interface WhatsappUsageFieldRefs {
+    readonly id: FieldRef<"WhatsappUsage", 'String'>
+    readonly tenantId: FieldRef<"WhatsappUsage", 'String'>
+    readonly phoneId: FieldRef<"WhatsappUsage", 'String'>
+    readonly messageId: FieldRef<"WhatsappUsage", 'String'>
+    readonly category: FieldRef<"WhatsappUsage", 'String'>
+    readonly market: FieldRef<"WhatsappUsage", 'String'>
+    readonly pricingType: FieldRef<"WhatsappUsage", 'String'>
+    readonly costUnits: FieldRef<"WhatsappUsage", 'Int'>
+    readonly occurredAt: FieldRef<"WhatsappUsage", 'DateTime'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * WhatsappUsage findUnique
+   */
+  export type WhatsappUsageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsappUsage to fetch.
+     */
+    where: WhatsappUsageWhereUniqueInput
+  }
+
+  /**
+   * WhatsappUsage findUniqueOrThrow
+   */
+  export type WhatsappUsageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsappUsage to fetch.
+     */
+    where: WhatsappUsageWhereUniqueInput
+  }
+
+  /**
+   * WhatsappUsage findFirst
+   */
+  export type WhatsappUsageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsappUsage to fetch.
+     */
+    where?: WhatsappUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of WhatsappUsages to fetch.
+     */
+    orderBy?: WhatsappUsageOrderByWithRelationInput | WhatsappUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for WhatsappUsages.
+     */
+    cursor?: WhatsappUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` WhatsappUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` WhatsappUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of WhatsappUsages.
+     */
+    distinct?: WhatsappUsageScalarFieldEnum | WhatsappUsageScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsappUsage findFirstOrThrow
+   */
+  export type WhatsappUsageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsappUsage to fetch.
+     */
+    where?: WhatsappUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of WhatsappUsages to fetch.
+     */
+    orderBy?: WhatsappUsageOrderByWithRelationInput | WhatsappUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for WhatsappUsages.
+     */
+    cursor?: WhatsappUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` WhatsappUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` WhatsappUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of WhatsappUsages.
+     */
+    distinct?: WhatsappUsageScalarFieldEnum | WhatsappUsageScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsappUsage findMany
+   */
+  export type WhatsappUsageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsappUsages to fetch.
+     */
+    where?: WhatsappUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of WhatsappUsages to fetch.
+     */
+    orderBy?: WhatsappUsageOrderByWithRelationInput | WhatsappUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing WhatsappUsages.
+     */
+    cursor?: WhatsappUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` WhatsappUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` WhatsappUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of WhatsappUsages.
+     */
+    distinct?: WhatsappUsageScalarFieldEnum | WhatsappUsageScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsappUsage create
+   */
+  export type WhatsappUsageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WhatsappUsage.
+     */
+    data: XOR<WhatsappUsageCreateInput, WhatsappUsageUncheckedCreateInput>
+  }
+
+  /**
+   * WhatsappUsage createMany
+   */
+  export type WhatsappUsageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WhatsappUsages.
+     */
+    data: WhatsappUsageCreateManyInput | WhatsappUsageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WhatsappUsage createManyAndReturn
+   */
+  export type WhatsappUsageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * The data used to create many WhatsappUsages.
+     */
+    data: WhatsappUsageCreateManyInput | WhatsappUsageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WhatsappUsage update
+   */
+  export type WhatsappUsageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WhatsappUsage.
+     */
+    data: XOR<WhatsappUsageUpdateInput, WhatsappUsageUncheckedUpdateInput>
+    /**
+     * Choose, which WhatsappUsage to update.
+     */
+    where: WhatsappUsageWhereUniqueInput
+  }
+
+  /**
+   * WhatsappUsage updateMany
+   */
+  export type WhatsappUsageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WhatsappUsages.
+     */
+    data: XOR<WhatsappUsageUpdateManyMutationInput, WhatsappUsageUncheckedUpdateManyInput>
+    /**
+     * Filter which WhatsappUsages to update
+     */
+    where?: WhatsappUsageWhereInput
+    /**
+     * Limit how many WhatsappUsages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WhatsappUsage updateManyAndReturn
+   */
+  export type WhatsappUsageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * The data used to update WhatsappUsages.
+     */
+    data: XOR<WhatsappUsageUpdateManyMutationInput, WhatsappUsageUncheckedUpdateManyInput>
+    /**
+     * Filter which WhatsappUsages to update
+     */
+    where?: WhatsappUsageWhereInput
+    /**
+     * Limit how many WhatsappUsages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WhatsappUsage upsert
+   */
+  export type WhatsappUsageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WhatsappUsage to update in case it exists.
+     */
+    where: WhatsappUsageWhereUniqueInput
+    /**
+     * In case the WhatsappUsage found by the `where` argument doesn't exist, create a new WhatsappUsage with this data.
+     */
+    create: XOR<WhatsappUsageCreateInput, WhatsappUsageUncheckedCreateInput>
+    /**
+     * In case the WhatsappUsage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WhatsappUsageUpdateInput, WhatsappUsageUncheckedUpdateInput>
+  }
+
+  /**
+   * WhatsappUsage delete
+   */
+  export type WhatsappUsageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
+    /**
+     * Filter which WhatsappUsage to delete.
+     */
+    where: WhatsappUsageWhereUniqueInput
+  }
+
+  /**
+   * WhatsappUsage deleteMany
+   */
+  export type WhatsappUsageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhatsappUsages to delete
+     */
+    where?: WhatsappUsageWhereInput
+    /**
+     * Limit how many WhatsappUsages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WhatsappUsage without action
+   */
+  export type WhatsappUsageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsappUsage
+     */
+    select?: WhatsappUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhatsappUsage
+     */
+    omit?: WhatsappUsageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsappUsageInclude<ExtArgs> | null
   }
 
 
@@ -31861,6 +34472,16 @@ export namespace Prisma {
     planCode: 'planCode',
     subscriptionStatus: 'subscriptionStatus',
     subscriptionEndsOn: 'subscriptionEndsOn',
+    stripeCustomerId: 'stripeCustomerId',
+    stripeSubscriptionId: 'stripeSubscriptionId',
+    stripeStatus: 'stripeStatus',
+    stripeLive: 'stripeLive',
+    stripeRenewsAt: 'stripeRenewsAt',
+    stripeCancelAtEnd: 'stripeCancelAtEnd',
+    stripeAttempt: 'stripeAttempt',
+    stripeSyncedAt: 'stripeSyncedAt',
+    whatsappBudgetCents: 'whatsappBudgetCents',
+    whatsappCapCents: 'whatsappCapCents',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -32052,11 +34673,39 @@ export namespace Prisma {
     accessTokenExpiresAt: 'accessTokenExpiresAt',
     connectedAt: 'connectedAt',
     pausedAt: 'pausedAt',
+    paymentIssue: 'paymentIssue',
+    businessVerification: 'businessVerification',
+    healthCheckedAt: 'healthCheckedAt',
+    metaSendState: 'metaSendState',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type WhatsappPhoneNumberScalarFieldEnum = (typeof WhatsappPhoneNumberScalarFieldEnum)[keyof typeof WhatsappPhoneNumberScalarFieldEnum]
+
+
+  export const StripeEventScalarFieldEnum: {
+    id: 'id',
+    type: 'type',
+    createdAt: 'createdAt'
+  };
+
+  export type StripeEventScalarFieldEnum = (typeof StripeEventScalarFieldEnum)[keyof typeof StripeEventScalarFieldEnum]
+
+
+  export const WhatsappUsageScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    phoneId: 'phoneId',
+    messageId: 'messageId',
+    category: 'category',
+    market: 'market',
+    pricingType: 'pricingType',
+    costUnits: 'costUnits',
+    occurredAt: 'occurredAt'
+  };
+
+  export type WhatsappUsageScalarFieldEnum = (typeof WhatsappUsageScalarFieldEnum)[keyof typeof WhatsappUsageScalarFieldEnum]
 
 
   export const WhatsappWebhookEventScalarFieldEnum: {
@@ -32369,6 +35018,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+
+
+
+  /**
    * Reference to a field of type 'DomainKind'
    */
   export type EnumDomainKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DomainKind'>
@@ -32379,13 +35035,6 @@ export namespace Prisma {
    * Reference to a field of type 'DomainKind[]'
    */
   export type ListEnumDomainKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DomainKind[]'>
-
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
 
 
 
@@ -32966,8 +35615,19 @@ export namespace Prisma {
     planCode?: StringNullableFilter<"Tenant"> | string | null
     subscriptionStatus?: EnumSubscriptionStatusNullableFilter<"Tenant"> | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: DateTimeNullableFilter<"Tenant"> | Date | string | null
+    stripeCustomerId?: StringNullableFilter<"Tenant"> | string | null
+    stripeSubscriptionId?: StringNullableFilter<"Tenant"> | string | null
+    stripeStatus?: StringNullableFilter<"Tenant"> | string | null
+    stripeLive?: BoolNullableFilter<"Tenant"> | boolean | null
+    stripeRenewsAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
+    stripeCancelAtEnd?: BoolFilter<"Tenant"> | boolean
+    stripeAttempt?: IntFilter<"Tenant"> | number
+    stripeSyncedAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
+    whatsappBudgetCents?: IntNullableFilter<"Tenant"> | number | null
+    whatsappCapCents?: IntNullableFilter<"Tenant"> | number | null
     createdAt?: DateTimeFilter<"Tenant"> | Date | string
     updatedAt?: DateTimeFilter<"Tenant"> | Date | string
+    usage?: WhatsappUsageListRelationFilter
     domains?: TenantDomainListRelationFilter
     branding?: XOR<TenantBrandingNullableScalarRelationFilter, TenantBrandingWhereInput> | null
     memberships?: MembershipListRelationFilter
@@ -32999,8 +35659,19 @@ export namespace Prisma {
     planCode?: SortOrderInput | SortOrder
     subscriptionStatus?: SortOrderInput | SortOrder
     subscriptionEndsOn?: SortOrderInput | SortOrder
+    stripeCustomerId?: SortOrderInput | SortOrder
+    stripeSubscriptionId?: SortOrderInput | SortOrder
+    stripeStatus?: SortOrderInput | SortOrder
+    stripeLive?: SortOrderInput | SortOrder
+    stripeRenewsAt?: SortOrderInput | SortOrder
+    stripeCancelAtEnd?: SortOrder
+    stripeAttempt?: SortOrder
+    stripeSyncedAt?: SortOrderInput | SortOrder
+    whatsappBudgetCents?: SortOrderInput | SortOrder
+    whatsappCapCents?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    usage?: WhatsappUsageOrderByRelationAggregateInput
     domains?: TenantDomainOrderByRelationAggregateInput
     branding?: TenantBrandingOrderByWithRelationInput
     memberships?: MembershipOrderByRelationAggregateInput
@@ -33023,6 +35694,8 @@ export namespace Prisma {
   export type TenantWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     slug?: string
+    stripeCustomerId?: string
+    stripeSubscriptionId?: string
     AND?: TenantWhereInput | TenantWhereInput[]
     OR?: TenantWhereInput[]
     NOT?: TenantWhereInput | TenantWhereInput[]
@@ -33035,8 +35708,17 @@ export namespace Prisma {
     planCode?: StringNullableFilter<"Tenant"> | string | null
     subscriptionStatus?: EnumSubscriptionStatusNullableFilter<"Tenant"> | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: DateTimeNullableFilter<"Tenant"> | Date | string | null
+    stripeStatus?: StringNullableFilter<"Tenant"> | string | null
+    stripeLive?: BoolNullableFilter<"Tenant"> | boolean | null
+    stripeRenewsAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
+    stripeCancelAtEnd?: BoolFilter<"Tenant"> | boolean
+    stripeAttempt?: IntFilter<"Tenant"> | number
+    stripeSyncedAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
+    whatsappBudgetCents?: IntNullableFilter<"Tenant"> | number | null
+    whatsappCapCents?: IntNullableFilter<"Tenant"> | number | null
     createdAt?: DateTimeFilter<"Tenant"> | Date | string
     updatedAt?: DateTimeFilter<"Tenant"> | Date | string
+    usage?: WhatsappUsageListRelationFilter
     domains?: TenantDomainListRelationFilter
     branding?: XOR<TenantBrandingNullableScalarRelationFilter, TenantBrandingWhereInput> | null
     memberships?: MembershipListRelationFilter
@@ -33054,7 +35736,7 @@ export namespace Prisma {
     campaigns?: EmailCampaignListRelationFilter
     automations?: EmailAutomationListRelationFilter
     emailDeliveries?: EmailDeliveryListRelationFilter
-  }, "id" | "slug">
+  }, "id" | "slug" | "stripeCustomerId" | "stripeSubscriptionId">
 
   export type TenantOrderByWithAggregationInput = {
     id?: SortOrder
@@ -33068,11 +35750,23 @@ export namespace Prisma {
     planCode?: SortOrderInput | SortOrder
     subscriptionStatus?: SortOrderInput | SortOrder
     subscriptionEndsOn?: SortOrderInput | SortOrder
+    stripeCustomerId?: SortOrderInput | SortOrder
+    stripeSubscriptionId?: SortOrderInput | SortOrder
+    stripeStatus?: SortOrderInput | SortOrder
+    stripeLive?: SortOrderInput | SortOrder
+    stripeRenewsAt?: SortOrderInput | SortOrder
+    stripeCancelAtEnd?: SortOrder
+    stripeAttempt?: SortOrder
+    stripeSyncedAt?: SortOrderInput | SortOrder
+    whatsappBudgetCents?: SortOrderInput | SortOrder
+    whatsappCapCents?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: TenantCountOrderByAggregateInput
+    _avg?: TenantAvgOrderByAggregateInput
     _max?: TenantMaxOrderByAggregateInput
     _min?: TenantMinOrderByAggregateInput
+    _sum?: TenantSumOrderByAggregateInput
   }
 
   export type TenantScalarWhereWithAggregatesInput = {
@@ -33090,6 +35784,16 @@ export namespace Prisma {
     planCode?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
     subscriptionStatus?: EnumSubscriptionStatusNullableWithAggregatesFilter<"Tenant"> | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: DateTimeNullableWithAggregatesFilter<"Tenant"> | Date | string | null
+    stripeCustomerId?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
+    stripeSubscriptionId?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
+    stripeStatus?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
+    stripeLive?: BoolNullableWithAggregatesFilter<"Tenant"> | boolean | null
+    stripeRenewsAt?: DateTimeNullableWithAggregatesFilter<"Tenant"> | Date | string | null
+    stripeCancelAtEnd?: BoolWithAggregatesFilter<"Tenant"> | boolean
+    stripeAttempt?: IntWithAggregatesFilter<"Tenant"> | number
+    stripeSyncedAt?: DateTimeNullableWithAggregatesFilter<"Tenant"> | Date | string | null
+    whatsappBudgetCents?: IntNullableWithAggregatesFilter<"Tenant"> | number | null
+    whatsappCapCents?: IntNullableWithAggregatesFilter<"Tenant"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"Tenant"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Tenant"> | Date | string
   }
@@ -34018,8 +36722,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     connectedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     pausedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
+    paymentIssue?: BoolNullableFilter<"WhatsappPhoneNumber"> | boolean | null
+    businessVerification?: StringNullableFilter<"WhatsappPhoneNumber"> | string | null
+    healthCheckedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
+    metaSendState?: StringNullableFilter<"WhatsappPhoneNumber"> | string | null
     createdAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
     updatedAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
+    usage?: WhatsappUsageListRelationFilter
     tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
     conversations?: ConversationListRelationFilter
     webhookEvents?: WhatsappWebhookEventListRelationFilter
@@ -34043,8 +36752,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: SortOrderInput | SortOrder
     connectedAt?: SortOrderInput | SortOrder
     pausedAt?: SortOrderInput | SortOrder
+    paymentIssue?: SortOrderInput | SortOrder
+    businessVerification?: SortOrderInput | SortOrder
+    healthCheckedAt?: SortOrderInput | SortOrder
+    metaSendState?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    usage?: WhatsappUsageOrderByRelationAggregateInput
     tenant?: TenantOrderByWithRelationInput
     conversations?: ConversationOrderByRelationAggregateInput
     webhookEvents?: WhatsappWebhookEventOrderByRelationAggregateInput
@@ -34071,8 +36785,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     connectedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     pausedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
+    paymentIssue?: BoolNullableFilter<"WhatsappPhoneNumber"> | boolean | null
+    businessVerification?: StringNullableFilter<"WhatsappPhoneNumber"> | string | null
+    healthCheckedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
+    metaSendState?: StringNullableFilter<"WhatsappPhoneNumber"> | string | null
     createdAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
     updatedAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
+    usage?: WhatsappUsageListRelationFilter
     tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
     conversations?: ConversationListRelationFilter
     webhookEvents?: WhatsappWebhookEventListRelationFilter
@@ -34096,6 +36815,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: SortOrderInput | SortOrder
     connectedAt?: SortOrderInput | SortOrder
     pausedAt?: SortOrderInput | SortOrder
+    paymentIssue?: SortOrderInput | SortOrder
+    businessVerification?: SortOrderInput | SortOrder
+    healthCheckedAt?: SortOrderInput | SortOrder
+    metaSendState?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: WhatsappPhoneNumberCountOrderByAggregateInput
@@ -34124,8 +36847,135 @@ export namespace Prisma {
     accessTokenExpiresAt?: DateTimeNullableWithAggregatesFilter<"WhatsappPhoneNumber"> | Date | string | null
     connectedAt?: DateTimeNullableWithAggregatesFilter<"WhatsappPhoneNumber"> | Date | string | null
     pausedAt?: DateTimeNullableWithAggregatesFilter<"WhatsappPhoneNumber"> | Date | string | null
+    paymentIssue?: BoolNullableWithAggregatesFilter<"WhatsappPhoneNumber"> | boolean | null
+    businessVerification?: StringNullableWithAggregatesFilter<"WhatsappPhoneNumber"> | string | null
+    healthCheckedAt?: DateTimeNullableWithAggregatesFilter<"WhatsappPhoneNumber"> | Date | string | null
+    metaSendState?: StringNullableWithAggregatesFilter<"WhatsappPhoneNumber"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"WhatsappPhoneNumber"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"WhatsappPhoneNumber"> | Date | string
+  }
+
+  export type StripeEventWhereInput = {
+    AND?: StripeEventWhereInput | StripeEventWhereInput[]
+    OR?: StripeEventWhereInput[]
+    NOT?: StripeEventWhereInput | StripeEventWhereInput[]
+    id?: StringFilter<"StripeEvent"> | string
+    type?: StringFilter<"StripeEvent"> | string
+    createdAt?: DateTimeFilter<"StripeEvent"> | Date | string
+  }
+
+  export type StripeEventOrderByWithRelationInput = {
+    id?: SortOrder
+    type?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type StripeEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: StripeEventWhereInput | StripeEventWhereInput[]
+    OR?: StripeEventWhereInput[]
+    NOT?: StripeEventWhereInput | StripeEventWhereInput[]
+    type?: StringFilter<"StripeEvent"> | string
+    createdAt?: DateTimeFilter<"StripeEvent"> | Date | string
+  }, "id">
+
+  export type StripeEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    type?: SortOrder
+    createdAt?: SortOrder
+    _count?: StripeEventCountOrderByAggregateInput
+    _max?: StripeEventMaxOrderByAggregateInput
+    _min?: StripeEventMinOrderByAggregateInput
+  }
+
+  export type StripeEventScalarWhereWithAggregatesInput = {
+    AND?: StripeEventScalarWhereWithAggregatesInput | StripeEventScalarWhereWithAggregatesInput[]
+    OR?: StripeEventScalarWhereWithAggregatesInput[]
+    NOT?: StripeEventScalarWhereWithAggregatesInput | StripeEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"StripeEvent"> | string
+    type?: StringWithAggregatesFilter<"StripeEvent"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"StripeEvent"> | Date | string
+  }
+
+  export type WhatsappUsageWhereInput = {
+    AND?: WhatsappUsageWhereInput | WhatsappUsageWhereInput[]
+    OR?: WhatsappUsageWhereInput[]
+    NOT?: WhatsappUsageWhereInput | WhatsappUsageWhereInput[]
+    id?: StringFilter<"WhatsappUsage"> | string
+    tenantId?: StringFilter<"WhatsappUsage"> | string
+    phoneId?: StringFilter<"WhatsappUsage"> | string
+    messageId?: StringNullableFilter<"WhatsappUsage"> | string | null
+    category?: StringFilter<"WhatsappUsage"> | string
+    market?: StringFilter<"WhatsappUsage"> | string
+    pricingType?: StringFilter<"WhatsappUsage"> | string
+    costUnits?: IntNullableFilter<"WhatsappUsage"> | number | null
+    occurredAt?: DateTimeFilter<"WhatsappUsage"> | Date | string
+    tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
+    phone?: XOR<WhatsappPhoneNumberScalarRelationFilter, WhatsappPhoneNumberWhereInput>
+  }
+
+  export type WhatsappUsageOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    phoneId?: SortOrder
+    messageId?: SortOrderInput | SortOrder
+    category?: SortOrder
+    market?: SortOrder
+    pricingType?: SortOrder
+    costUnits?: SortOrderInput | SortOrder
+    occurredAt?: SortOrder
+    tenant?: TenantOrderByWithRelationInput
+    phone?: WhatsappPhoneNumberOrderByWithRelationInput
+  }
+
+  export type WhatsappUsageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    phoneId_messageId?: WhatsappUsagePhoneIdMessageIdCompoundUniqueInput
+    AND?: WhatsappUsageWhereInput | WhatsappUsageWhereInput[]
+    OR?: WhatsappUsageWhereInput[]
+    NOT?: WhatsappUsageWhereInput | WhatsappUsageWhereInput[]
+    tenantId?: StringFilter<"WhatsappUsage"> | string
+    phoneId?: StringFilter<"WhatsappUsage"> | string
+    messageId?: StringNullableFilter<"WhatsappUsage"> | string | null
+    category?: StringFilter<"WhatsappUsage"> | string
+    market?: StringFilter<"WhatsappUsage"> | string
+    pricingType?: StringFilter<"WhatsappUsage"> | string
+    costUnits?: IntNullableFilter<"WhatsappUsage"> | number | null
+    occurredAt?: DateTimeFilter<"WhatsappUsage"> | Date | string
+    tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
+    phone?: XOR<WhatsappPhoneNumberScalarRelationFilter, WhatsappPhoneNumberWhereInput>
+  }, "id" | "phoneId_messageId">
+
+  export type WhatsappUsageOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    phoneId?: SortOrder
+    messageId?: SortOrderInput | SortOrder
+    category?: SortOrder
+    market?: SortOrder
+    pricingType?: SortOrder
+    costUnits?: SortOrderInput | SortOrder
+    occurredAt?: SortOrder
+    _count?: WhatsappUsageCountOrderByAggregateInput
+    _avg?: WhatsappUsageAvgOrderByAggregateInput
+    _max?: WhatsappUsageMaxOrderByAggregateInput
+    _min?: WhatsappUsageMinOrderByAggregateInput
+    _sum?: WhatsappUsageSumOrderByAggregateInput
+  }
+
+  export type WhatsappUsageScalarWhereWithAggregatesInput = {
+    AND?: WhatsappUsageScalarWhereWithAggregatesInput | WhatsappUsageScalarWhereWithAggregatesInput[]
+    OR?: WhatsappUsageScalarWhereWithAggregatesInput[]
+    NOT?: WhatsappUsageScalarWhereWithAggregatesInput | WhatsappUsageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"WhatsappUsage"> | string
+    tenantId?: StringWithAggregatesFilter<"WhatsappUsage"> | string
+    phoneId?: StringWithAggregatesFilter<"WhatsappUsage"> | string
+    messageId?: StringNullableWithAggregatesFilter<"WhatsappUsage"> | string | null
+    category?: StringWithAggregatesFilter<"WhatsappUsage"> | string
+    market?: StringWithAggregatesFilter<"WhatsappUsage"> | string
+    pricingType?: StringWithAggregatesFilter<"WhatsappUsage"> | string
+    costUnits?: IntNullableWithAggregatesFilter<"WhatsappUsage"> | number | null
+    occurredAt?: DateTimeWithAggregatesFilter<"WhatsappUsage"> | Date | string
   }
 
   export type WhatsappWebhookEventWhereInput = {
@@ -35274,8 +38124,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -35307,8 +38168,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -35340,8 +38212,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -35373,8 +38256,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -35406,6 +38300,16 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -35422,6 +38326,16 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -35438,6 +38352,16 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -36466,8 +39390,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
     pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutPhoneInput
     tenant: TenantCreateNestedOneWithoutWhatsappPhoneNumbersInput
     conversations?: ConversationCreateNestedManyWithoutWhatsappPhoneNumberInput
     webhookEvents?: WhatsappWebhookEventCreateNestedManyWithoutWhatsappPhoneNumberInput
@@ -36491,8 +39420,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
     pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutPhoneInput
     conversations?: ConversationUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
     webhookEvents?: WhatsappWebhookEventUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
   }
@@ -36514,8 +39448,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutPhoneNestedInput
     tenant?: TenantUpdateOneRequiredWithoutWhatsappPhoneNumbersNestedInput
     conversations?: ConversationUpdateManyWithoutWhatsappPhoneNumberNestedInput
     webhookEvents?: WhatsappWebhookEventUpdateManyWithoutWhatsappPhoneNumberNestedInput
@@ -36539,8 +39478,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutPhoneNestedInput
     conversations?: ConversationUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
     webhookEvents?: WhatsappWebhookEventUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
   }
@@ -36563,6 +39507,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
     pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -36584,6 +39532,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -36606,8 +39558,136 @@ export namespace Prisma {
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StripeEventCreateInput = {
+    id: string
+    type: string
+    createdAt?: Date | string
+  }
+
+  export type StripeEventUncheckedCreateInput = {
+    id: string
+    type: string
+    createdAt?: Date | string
+  }
+
+  export type StripeEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StripeEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StripeEventCreateManyInput = {
+    id: string
+    type: string
+    createdAt?: Date | string
+  }
+
+  export type StripeEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StripeEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsappUsageCreateInput = {
+    id?: string
+    messageId?: string | null
+    category: string
+    market: string
+    pricingType: string
+    costUnits?: number | null
+    occurredAt?: Date | string
+    tenant: TenantCreateNestedOneWithoutUsageInput
+    phone: WhatsappPhoneNumberCreateNestedOneWithoutUsageInput
+  }
+
+  export type WhatsappUsageUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    phoneId: string
+    messageId?: string | null
+    category: string
+    market: string
+    pricingType: string
+    costUnits?: number | null
+    occurredAt?: Date | string
+  }
+
+  export type WhatsappUsageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    pricingType?: StringFieldUpdateOperationsInput | string
+    costUnits?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantUpdateOneRequiredWithoutUsageNestedInput
+    phone?: WhatsappPhoneNumberUpdateOneRequiredWithoutUsageNestedInput
+  }
+
+  export type WhatsappUsageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    phoneId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    pricingType?: StringFieldUpdateOperationsInput | string
+    costUnits?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsappUsageCreateManyInput = {
+    id?: string
+    tenantId: string
+    phoneId: string
+    messageId?: string | null
+    category: string
+    market: string
+    pricingType: string
+    costUnits?: number | null
+    occurredAt?: Date | string
+  }
+
+  export type WhatsappUsageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    pricingType?: StringFieldUpdateOperationsInput | string
+    costUnits?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsappUsageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    phoneId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    pricingType?: StringFieldUpdateOperationsInput | string
+    costUnits?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WhatsappWebhookEventCreateInput = {
@@ -37871,6 +40951,33 @@ export namespace Prisma {
     not?: NestedEnumSubscriptionStatusNullableFilter<$PrismaModel> | $Enums.SubscriptionStatus | null
   }
 
+  export type BoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type WhatsappUsageListRelationFilter = {
+    every?: WhatsappUsageWhereInput
+    some?: WhatsappUsageWhereInput
+    none?: WhatsappUsageWhereInput
+  }
+
   export type TenantDomainListRelationFilter = {
     every?: TenantDomainWhereInput
     some?: TenantDomainWhereInput
@@ -37954,6 +41061,10 @@ export namespace Prisma {
     none?: EmailDeliveryWhereInput
   }
 
+  export type WhatsappUsageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type TenantDomainOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -38018,8 +41129,24 @@ export namespace Prisma {
     planCode?: SortOrder
     subscriptionStatus?: SortOrder
     subscriptionEndsOn?: SortOrder
+    stripeCustomerId?: SortOrder
+    stripeSubscriptionId?: SortOrder
+    stripeStatus?: SortOrder
+    stripeLive?: SortOrder
+    stripeRenewsAt?: SortOrder
+    stripeCancelAtEnd?: SortOrder
+    stripeAttempt?: SortOrder
+    stripeSyncedAt?: SortOrder
+    whatsappBudgetCents?: SortOrder
+    whatsappCapCents?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type TenantAvgOrderByAggregateInput = {
+    stripeAttempt?: SortOrder
+    whatsappBudgetCents?: SortOrder
+    whatsappCapCents?: SortOrder
   }
 
   export type TenantMaxOrderByAggregateInput = {
@@ -38034,6 +41161,16 @@ export namespace Prisma {
     planCode?: SortOrder
     subscriptionStatus?: SortOrder
     subscriptionEndsOn?: SortOrder
+    stripeCustomerId?: SortOrder
+    stripeSubscriptionId?: SortOrder
+    stripeStatus?: SortOrder
+    stripeLive?: SortOrder
+    stripeRenewsAt?: SortOrder
+    stripeCancelAtEnd?: SortOrder
+    stripeAttempt?: SortOrder
+    stripeSyncedAt?: SortOrder
+    whatsappBudgetCents?: SortOrder
+    whatsappCapCents?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -38050,8 +41187,24 @@ export namespace Prisma {
     planCode?: SortOrder
     subscriptionStatus?: SortOrder
     subscriptionEndsOn?: SortOrder
+    stripeCustomerId?: SortOrder
+    stripeSubscriptionId?: SortOrder
+    stripeStatus?: SortOrder
+    stripeLive?: SortOrder
+    stripeRenewsAt?: SortOrder
+    stripeCancelAtEnd?: SortOrder
+    stripeAttempt?: SortOrder
+    stripeSyncedAt?: SortOrder
+    whatsappBudgetCents?: SortOrder
+    whatsappCapCents?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type TenantSumOrderByAggregateInput = {
+    stripeAttempt?: SortOrder
+    whatsappBudgetCents?: SortOrder
+    whatsappCapCents?: SortOrder
   }
 
   export type EnumTenantModeWithAggregatesFilter<$PrismaModel = never> = {
@@ -38094,16 +41247,43 @@ export namespace Prisma {
     _max?: NestedEnumSubscriptionStatusNullableFilter<$PrismaModel>
   }
 
+  export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
   export type EnumDomainKindFilter<$PrismaModel = never> = {
     equals?: $Enums.DomainKind | EnumDomainKindFieldRefInput<$PrismaModel>
     in?: $Enums.DomainKind[] | ListEnumDomainKindFieldRefInput<$PrismaModel>
     notIn?: $Enums.DomainKind[] | ListEnumDomainKindFieldRefInput<$PrismaModel>
     not?: NestedEnumDomainKindFilter<$PrismaModel> | $Enums.DomainKind
-  }
-
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type TenantScalarRelationFilter = {
@@ -38161,14 +41341,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumDomainKindFilter<$PrismaModel>
     _max?: NestedEnumDomainKindFilter<$PrismaModel>
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type TenantBrandingCountOrderByAggregateInput = {
@@ -38279,17 +41451,6 @@ export namespace Prisma {
     isEmpty?: boolean
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
   export type ContactTenantIdWhatsappWaIdCompoundUniqueInput = {
     tenantId: string
     whatsappWaId: string
@@ -38378,22 +41539,6 @@ export namespace Prisma {
 
   export type ContactSumOrderByAggregateInput = {
     version?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type EnumLeadSourceChannelFilter<$PrismaModel = never> = {
@@ -38965,6 +42110,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: SortOrder
     connectedAt?: SortOrder
     pausedAt?: SortOrder
+    paymentIssue?: SortOrder
+    businessVerification?: SortOrder
+    healthCheckedAt?: SortOrder
+    metaSendState?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -38987,6 +42136,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: SortOrder
     connectedAt?: SortOrder
     pausedAt?: SortOrder
+    paymentIssue?: SortOrder
+    businessVerification?: SortOrder
+    healthCheckedAt?: SortOrder
+    metaSendState?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -39009,6 +42162,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: SortOrder
     connectedAt?: SortOrder
     pausedAt?: SortOrder
+    paymentIssue?: SortOrder
+    businessVerification?: SortOrder
+    healthCheckedAt?: SortOrder
+    metaSendState?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -39031,6 +42188,78 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumWhatsappPhoneRegistrationStatusFilter<$PrismaModel>
     _max?: NestedEnumWhatsappPhoneRegistrationStatusFilter<$PrismaModel>
+  }
+
+  export type StripeEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    type?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type StripeEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    type?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type StripeEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    type?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WhatsappPhoneNumberScalarRelationFilter = {
+    is?: WhatsappPhoneNumberWhereInput
+    isNot?: WhatsappPhoneNumberWhereInput
+  }
+
+  export type WhatsappUsagePhoneIdMessageIdCompoundUniqueInput = {
+    phoneId: string
+    messageId: string
+  }
+
+  export type WhatsappUsageCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    phoneId?: SortOrder
+    messageId?: SortOrder
+    category?: SortOrder
+    market?: SortOrder
+    pricingType?: SortOrder
+    costUnits?: SortOrder
+    occurredAt?: SortOrder
+  }
+
+  export type WhatsappUsageAvgOrderByAggregateInput = {
+    costUnits?: SortOrder
+  }
+
+  export type WhatsappUsageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    phoneId?: SortOrder
+    messageId?: SortOrder
+    category?: SortOrder
+    market?: SortOrder
+    pricingType?: SortOrder
+    costUnits?: SortOrder
+    occurredAt?: SortOrder
+  }
+
+  export type WhatsappUsageMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    phoneId?: SortOrder
+    messageId?: SortOrder
+    category?: SortOrder
+    market?: SortOrder
+    pricingType?: SortOrder
+    costUnits?: SortOrder
+    occurredAt?: SortOrder
+  }
+
+  export type WhatsappUsageSumOrderByAggregateInput = {
+    costUnits?: SortOrder
   }
 
   export type EnumWhatsappWebhookEventTypeFilter<$PrismaModel = never> = {
@@ -39068,11 +42297,6 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
-
-  export type WhatsappPhoneNumberScalarRelationFilter = {
-    is?: WhatsappPhoneNumberWhereInput
-    isNot?: WhatsappPhoneNumberWhereInput
   }
 
   export type WhatsappWebhookEventTenantIdEventKeyCompoundUniqueInput = {
@@ -39802,6 +43026,13 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSessionsInput, UserUpdateWithoutSessionsInput>, UserUncheckedUpdateWithoutSessionsInput>
   }
 
+  export type WhatsappUsageCreateNestedManyWithoutTenantInput = {
+    create?: XOR<WhatsappUsageCreateWithoutTenantInput, WhatsappUsageUncheckedCreateWithoutTenantInput> | WhatsappUsageCreateWithoutTenantInput[] | WhatsappUsageUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: WhatsappUsageCreateOrConnectWithoutTenantInput | WhatsappUsageCreateOrConnectWithoutTenantInput[]
+    createMany?: WhatsappUsageCreateManyTenantInputEnvelope
+    connect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+  }
+
   export type TenantDomainCreateNestedManyWithoutTenantInput = {
     create?: XOR<TenantDomainCreateWithoutTenantInput, TenantDomainUncheckedCreateWithoutTenantInput> | TenantDomainCreateWithoutTenantInput[] | TenantDomainUncheckedCreateWithoutTenantInput[]
     connectOrCreate?: TenantDomainCreateOrConnectWithoutTenantInput | TenantDomainCreateOrConnectWithoutTenantInput[]
@@ -39918,6 +43149,13 @@ export namespace Prisma {
     connectOrCreate?: EmailDeliveryCreateOrConnectWithoutTenantInput | EmailDeliveryCreateOrConnectWithoutTenantInput[]
     createMany?: EmailDeliveryCreateManyTenantInputEnvelope
     connect?: EmailDeliveryWhereUniqueInput | EmailDeliveryWhereUniqueInput[]
+  }
+
+  export type WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<WhatsappUsageCreateWithoutTenantInput, WhatsappUsageUncheckedCreateWithoutTenantInput> | WhatsappUsageCreateWithoutTenantInput[] | WhatsappUsageUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: WhatsappUsageCreateOrConnectWithoutTenantInput | WhatsappUsageCreateOrConnectWithoutTenantInput[]
+    createMany?: WhatsappUsageCreateManyTenantInputEnvelope
+    connect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
   }
 
   export type TenantDomainUncheckedCreateNestedManyWithoutTenantInput = {
@@ -40052,6 +43290,36 @@ export namespace Prisma {
 
   export type NullableEnumSubscriptionStatusFieldUpdateOperationsInput = {
     set?: $Enums.SubscriptionStatus | null
+  }
+
+  export type NullableBoolFieldUpdateOperationsInput = {
+    set?: boolean | null
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type WhatsappUsageUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<WhatsappUsageCreateWithoutTenantInput, WhatsappUsageUncheckedCreateWithoutTenantInput> | WhatsappUsageCreateWithoutTenantInput[] | WhatsappUsageUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: WhatsappUsageCreateOrConnectWithoutTenantInput | WhatsappUsageCreateOrConnectWithoutTenantInput[]
+    upsert?: WhatsappUsageUpsertWithWhereUniqueWithoutTenantInput | WhatsappUsageUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: WhatsappUsageCreateManyTenantInputEnvelope
+    set?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    disconnect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    delete?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    connect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    update?: WhatsappUsageUpdateWithWhereUniqueWithoutTenantInput | WhatsappUsageUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: WhatsappUsageUpdateManyWithWhereWithoutTenantInput | WhatsappUsageUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: WhatsappUsageScalarWhereInput | WhatsappUsageScalarWhereInput[]
   }
 
   export type TenantDomainUpdateManyWithoutTenantNestedInput = {
@@ -40286,6 +43554,20 @@ export namespace Prisma {
     update?: EmailDeliveryUpdateWithWhereUniqueWithoutTenantInput | EmailDeliveryUpdateWithWhereUniqueWithoutTenantInput[]
     updateMany?: EmailDeliveryUpdateManyWithWhereWithoutTenantInput | EmailDeliveryUpdateManyWithWhereWithoutTenantInput[]
     deleteMany?: EmailDeliveryScalarWhereInput | EmailDeliveryScalarWhereInput[]
+  }
+
+  export type WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<WhatsappUsageCreateWithoutTenantInput, WhatsappUsageUncheckedCreateWithoutTenantInput> | WhatsappUsageCreateWithoutTenantInput[] | WhatsappUsageUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: WhatsappUsageCreateOrConnectWithoutTenantInput | WhatsappUsageCreateOrConnectWithoutTenantInput[]
+    upsert?: WhatsappUsageUpsertWithWhereUniqueWithoutTenantInput | WhatsappUsageUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: WhatsappUsageCreateManyTenantInputEnvelope
+    set?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    disconnect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    delete?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    connect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    update?: WhatsappUsageUpdateWithWhereUniqueWithoutTenantInput | WhatsappUsageUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: WhatsappUsageUpdateManyWithWhereWithoutTenantInput | WhatsappUsageUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: WhatsappUsageScalarWhereInput | WhatsappUsageScalarWhereInput[]
   }
 
   export type TenantDomainUncheckedUpdateManyWithoutTenantNestedInput = {
@@ -40532,10 +43814,6 @@ export namespace Prisma {
     set?: $Enums.DomainKind
   }
 
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
-  }
-
   export type TenantUpdateOneRequiredWithoutDomainsNestedInput = {
     create?: XOR<TenantCreateWithoutDomainsInput, TenantUncheckedCreateWithoutDomainsInput>
     connectOrCreate?: TenantCreateOrConnectWithoutDomainsInput
@@ -40673,14 +43951,6 @@ export namespace Prisma {
   export type ContactUpdatetagsInput = {
     set?: string[]
     push?: string | string[]
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type TenantUpdateOneRequiredWithoutContactsNestedInput = {
@@ -41207,6 +44477,13 @@ export namespace Prisma {
     deleteMany?: MessageScalarWhereInput | MessageScalarWhereInput[]
   }
 
+  export type WhatsappUsageCreateNestedManyWithoutPhoneInput = {
+    create?: XOR<WhatsappUsageCreateWithoutPhoneInput, WhatsappUsageUncheckedCreateWithoutPhoneInput> | WhatsappUsageCreateWithoutPhoneInput[] | WhatsappUsageUncheckedCreateWithoutPhoneInput[]
+    connectOrCreate?: WhatsappUsageCreateOrConnectWithoutPhoneInput | WhatsappUsageCreateOrConnectWithoutPhoneInput[]
+    createMany?: WhatsappUsageCreateManyPhoneInputEnvelope
+    connect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+  }
+
   export type TenantCreateNestedOneWithoutWhatsappPhoneNumbersInput = {
     create?: XOR<TenantCreateWithoutWhatsappPhoneNumbersInput, TenantUncheckedCreateWithoutWhatsappPhoneNumbersInput>
     connectOrCreate?: TenantCreateOrConnectWithoutWhatsappPhoneNumbersInput
@@ -41225,6 +44502,13 @@ export namespace Prisma {
     connectOrCreate?: WhatsappWebhookEventCreateOrConnectWithoutWhatsappPhoneNumberInput | WhatsappWebhookEventCreateOrConnectWithoutWhatsappPhoneNumberInput[]
     createMany?: WhatsappWebhookEventCreateManyWhatsappPhoneNumberInputEnvelope
     connect?: WhatsappWebhookEventWhereUniqueInput | WhatsappWebhookEventWhereUniqueInput[]
+  }
+
+  export type WhatsappUsageUncheckedCreateNestedManyWithoutPhoneInput = {
+    create?: XOR<WhatsappUsageCreateWithoutPhoneInput, WhatsappUsageUncheckedCreateWithoutPhoneInput> | WhatsappUsageCreateWithoutPhoneInput[] | WhatsappUsageUncheckedCreateWithoutPhoneInput[]
+    connectOrCreate?: WhatsappUsageCreateOrConnectWithoutPhoneInput | WhatsappUsageCreateOrConnectWithoutPhoneInput[]
+    createMany?: WhatsappUsageCreateManyPhoneInputEnvelope
+    connect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
   }
 
   export type ConversationUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput = {
@@ -41247,6 +44531,20 @@ export namespace Prisma {
 
   export type EnumWhatsappPhoneRegistrationStatusFieldUpdateOperationsInput = {
     set?: $Enums.WhatsappPhoneRegistrationStatus
+  }
+
+  export type WhatsappUsageUpdateManyWithoutPhoneNestedInput = {
+    create?: XOR<WhatsappUsageCreateWithoutPhoneInput, WhatsappUsageUncheckedCreateWithoutPhoneInput> | WhatsappUsageCreateWithoutPhoneInput[] | WhatsappUsageUncheckedCreateWithoutPhoneInput[]
+    connectOrCreate?: WhatsappUsageCreateOrConnectWithoutPhoneInput | WhatsappUsageCreateOrConnectWithoutPhoneInput[]
+    upsert?: WhatsappUsageUpsertWithWhereUniqueWithoutPhoneInput | WhatsappUsageUpsertWithWhereUniqueWithoutPhoneInput[]
+    createMany?: WhatsappUsageCreateManyPhoneInputEnvelope
+    set?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    disconnect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    delete?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    connect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    update?: WhatsappUsageUpdateWithWhereUniqueWithoutPhoneInput | WhatsappUsageUpdateWithWhereUniqueWithoutPhoneInput[]
+    updateMany?: WhatsappUsageUpdateManyWithWhereWithoutPhoneInput | WhatsappUsageUpdateManyWithWhereWithoutPhoneInput[]
+    deleteMany?: WhatsappUsageScalarWhereInput | WhatsappUsageScalarWhereInput[]
   }
 
   export type TenantUpdateOneRequiredWithoutWhatsappPhoneNumbersNestedInput = {
@@ -41285,6 +44583,20 @@ export namespace Prisma {
     deleteMany?: WhatsappWebhookEventScalarWhereInput | WhatsappWebhookEventScalarWhereInput[]
   }
 
+  export type WhatsappUsageUncheckedUpdateManyWithoutPhoneNestedInput = {
+    create?: XOR<WhatsappUsageCreateWithoutPhoneInput, WhatsappUsageUncheckedCreateWithoutPhoneInput> | WhatsappUsageCreateWithoutPhoneInput[] | WhatsappUsageUncheckedCreateWithoutPhoneInput[]
+    connectOrCreate?: WhatsappUsageCreateOrConnectWithoutPhoneInput | WhatsappUsageCreateOrConnectWithoutPhoneInput[]
+    upsert?: WhatsappUsageUpsertWithWhereUniqueWithoutPhoneInput | WhatsappUsageUpsertWithWhereUniqueWithoutPhoneInput[]
+    createMany?: WhatsappUsageCreateManyPhoneInputEnvelope
+    set?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    disconnect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    delete?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    connect?: WhatsappUsageWhereUniqueInput | WhatsappUsageWhereUniqueInput[]
+    update?: WhatsappUsageUpdateWithWhereUniqueWithoutPhoneInput | WhatsappUsageUpdateWithWhereUniqueWithoutPhoneInput[]
+    updateMany?: WhatsappUsageUpdateManyWithWhereWithoutPhoneInput | WhatsappUsageUpdateManyWithWhereWithoutPhoneInput[]
+    deleteMany?: WhatsappUsageScalarWhereInput | WhatsappUsageScalarWhereInput[]
+  }
+
   export type ConversationUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput = {
     create?: XOR<ConversationCreateWithoutWhatsappPhoneNumberInput, ConversationUncheckedCreateWithoutWhatsappPhoneNumberInput> | ConversationCreateWithoutWhatsappPhoneNumberInput[] | ConversationUncheckedCreateWithoutWhatsappPhoneNumberInput[]
     connectOrCreate?: ConversationCreateOrConnectWithoutWhatsappPhoneNumberInput | ConversationCreateOrConnectWithoutWhatsappPhoneNumberInput[]
@@ -41311,6 +44623,34 @@ export namespace Prisma {
     update?: WhatsappWebhookEventUpdateWithWhereUniqueWithoutWhatsappPhoneNumberInput | WhatsappWebhookEventUpdateWithWhereUniqueWithoutWhatsappPhoneNumberInput[]
     updateMany?: WhatsappWebhookEventUpdateManyWithWhereWithoutWhatsappPhoneNumberInput | WhatsappWebhookEventUpdateManyWithWhereWithoutWhatsappPhoneNumberInput[]
     deleteMany?: WhatsappWebhookEventScalarWhereInput | WhatsappWebhookEventScalarWhereInput[]
+  }
+
+  export type TenantCreateNestedOneWithoutUsageInput = {
+    create?: XOR<TenantCreateWithoutUsageInput, TenantUncheckedCreateWithoutUsageInput>
+    connectOrCreate?: TenantCreateOrConnectWithoutUsageInput
+    connect?: TenantWhereUniqueInput
+  }
+
+  export type WhatsappPhoneNumberCreateNestedOneWithoutUsageInput = {
+    create?: XOR<WhatsappPhoneNumberCreateWithoutUsageInput, WhatsappPhoneNumberUncheckedCreateWithoutUsageInput>
+    connectOrCreate?: WhatsappPhoneNumberCreateOrConnectWithoutUsageInput
+    connect?: WhatsappPhoneNumberWhereUniqueInput
+  }
+
+  export type TenantUpdateOneRequiredWithoutUsageNestedInput = {
+    create?: XOR<TenantCreateWithoutUsageInput, TenantUncheckedCreateWithoutUsageInput>
+    connectOrCreate?: TenantCreateOrConnectWithoutUsageInput
+    upsert?: TenantUpsertWithoutUsageInput
+    connect?: TenantWhereUniqueInput
+    update?: XOR<XOR<TenantUpdateToOneWithWhereWithoutUsageInput, TenantUpdateWithoutUsageInput>, TenantUncheckedUpdateWithoutUsageInput>
+  }
+
+  export type WhatsappPhoneNumberUpdateOneRequiredWithoutUsageNestedInput = {
+    create?: XOR<WhatsappPhoneNumberCreateWithoutUsageInput, WhatsappPhoneNumberUncheckedCreateWithoutUsageInput>
+    connectOrCreate?: WhatsappPhoneNumberCreateOrConnectWithoutUsageInput
+    upsert?: WhatsappPhoneNumberUpsertWithoutUsageInput
+    connect?: WhatsappPhoneNumberWhereUniqueInput
+    update?: XOR<XOR<WhatsappPhoneNumberUpdateToOneWithWhereWithoutUsageInput, WhatsappPhoneNumberUpdateWithoutUsageInput>, WhatsappPhoneNumberUncheckedUpdateWithoutUsageInput>
   }
 
   export type TenantCreateNestedOneWithoutWhatsappWebhookEventsInput = {
@@ -41951,6 +45291,16 @@ export namespace Prisma {
     not?: NestedEnumSubscriptionStatusNullableFilter<$PrismaModel> | $Enums.SubscriptionStatus | null
   }
 
+  export type NestedBoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type NestedEnumTenantModeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.TenantMode | EnumTenantModeFieldRefInput<$PrismaModel>
     in?: $Enums.TenantMode[] | ListEnumTenantModeFieldRefInput<$PrismaModel>
@@ -41991,26 +45341,12 @@ export namespace Prisma {
     _max?: NestedEnumSubscriptionStatusNullableFilter<$PrismaModel>
   }
 
-  export type NestedEnumDomainKindFilter<$PrismaModel = never> = {
-    equals?: $Enums.DomainKind | EnumDomainKindFieldRefInput<$PrismaModel>
-    in?: $Enums.DomainKind[] | ListEnumDomainKindFieldRefInput<$PrismaModel>
-    notIn?: $Enums.DomainKind[] | ListEnumDomainKindFieldRefInput<$PrismaModel>
-    not?: NestedEnumDomainKindFilter<$PrismaModel> | $Enums.DomainKind
-  }
-
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type NestedEnumDomainKindWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.DomainKind | EnumDomainKindFieldRefInput<$PrismaModel>
-    in?: $Enums.DomainKind[] | ListEnumDomainKindFieldRefInput<$PrismaModel>
-    notIn?: $Enums.DomainKind[] | ListEnumDomainKindFieldRefInput<$PrismaModel>
-    not?: NestedEnumDomainKindWithAggregatesFilter<$PrismaModel> | $Enums.DomainKind
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumDomainKindFilter<$PrismaModel>
-    _max?: NestedEnumDomainKindFilter<$PrismaModel>
+  export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
   export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
@@ -42019,23 +45355,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type NestedEnumTenantRoleFilter<$PrismaModel = never> = {
-    equals?: $Enums.TenantRole | EnumTenantRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumTenantRoleFilter<$PrismaModel> | $Enums.TenantRole
-  }
-
-  export type NestedEnumTenantRoleWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.TenantRole | EnumTenantRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumTenantRoleWithAggregatesFilter<$PrismaModel> | $Enums.TenantRole
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumTenantRoleFilter<$PrismaModel>
-    _max?: NestedEnumTenantRoleFilter<$PrismaModel>
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -42063,6 +45382,40 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedEnumDomainKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.DomainKind | EnumDomainKindFieldRefInput<$PrismaModel>
+    in?: $Enums.DomainKind[] | ListEnumDomainKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DomainKind[] | ListEnumDomainKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumDomainKindFilter<$PrismaModel> | $Enums.DomainKind
+  }
+
+  export type NestedEnumDomainKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.DomainKind | EnumDomainKindFieldRefInput<$PrismaModel>
+    in?: $Enums.DomainKind[] | ListEnumDomainKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DomainKind[] | ListEnumDomainKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumDomainKindWithAggregatesFilter<$PrismaModel> | $Enums.DomainKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDomainKindFilter<$PrismaModel>
+    _max?: NestedEnumDomainKindFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTenantRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantRole | EnumTenantRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantRoleFilter<$PrismaModel> | $Enums.TenantRole
+  }
+
+  export type NestedEnumTenantRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantRole | EnumTenantRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantRoleWithAggregatesFilter<$PrismaModel> | $Enums.TenantRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTenantRoleFilter<$PrismaModel>
+    _max?: NestedEnumTenantRoleFilter<$PrismaModel>
   }
 
   export type NestedEnumLeadSourceChannelFilter<$PrismaModel = never> = {
@@ -42873,6 +46226,38 @@ export namespace Prisma {
     assignedConversations?: ConversationUncheckedUpdateManyWithoutAssigneeUserNestedInput
   }
 
+  export type WhatsappUsageCreateWithoutTenantInput = {
+    id?: string
+    messageId?: string | null
+    category: string
+    market: string
+    pricingType: string
+    costUnits?: number | null
+    occurredAt?: Date | string
+    phone: WhatsappPhoneNumberCreateNestedOneWithoutUsageInput
+  }
+
+  export type WhatsappUsageUncheckedCreateWithoutTenantInput = {
+    id?: string
+    phoneId: string
+    messageId?: string | null
+    category: string
+    market: string
+    pricingType: string
+    costUnits?: number | null
+    occurredAt?: Date | string
+  }
+
+  export type WhatsappUsageCreateOrConnectWithoutTenantInput = {
+    where: WhatsappUsageWhereUniqueInput
+    create: XOR<WhatsappUsageCreateWithoutTenantInput, WhatsappUsageUncheckedCreateWithoutTenantInput>
+  }
+
+  export type WhatsappUsageCreateManyTenantInputEnvelope = {
+    data: WhatsappUsageCreateManyTenantInput | WhatsappUsageCreateManyTenantInput[]
+    skipDuplicates?: boolean
+  }
+
   export type TenantDomainCreateWithoutTenantInput = {
     id?: string
     host: string
@@ -43249,8 +46634,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
     pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutPhoneInput
     conversations?: ConversationCreateNestedManyWithoutWhatsappPhoneNumberInput
     webhookEvents?: WhatsappWebhookEventCreateNestedManyWithoutWhatsappPhoneNumberInput
   }
@@ -43272,8 +46662,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
     pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutPhoneInput
     conversations?: ConversationUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
     webhookEvents?: WhatsappWebhookEventUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
   }
@@ -43602,6 +46997,37 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type WhatsappUsageUpsertWithWhereUniqueWithoutTenantInput = {
+    where: WhatsappUsageWhereUniqueInput
+    update: XOR<WhatsappUsageUpdateWithoutTenantInput, WhatsappUsageUncheckedUpdateWithoutTenantInput>
+    create: XOR<WhatsappUsageCreateWithoutTenantInput, WhatsappUsageUncheckedCreateWithoutTenantInput>
+  }
+
+  export type WhatsappUsageUpdateWithWhereUniqueWithoutTenantInput = {
+    where: WhatsappUsageWhereUniqueInput
+    data: XOR<WhatsappUsageUpdateWithoutTenantInput, WhatsappUsageUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type WhatsappUsageUpdateManyWithWhereWithoutTenantInput = {
+    where: WhatsappUsageScalarWhereInput
+    data: XOR<WhatsappUsageUpdateManyMutationInput, WhatsappUsageUncheckedUpdateManyWithoutTenantInput>
+  }
+
+  export type WhatsappUsageScalarWhereInput = {
+    AND?: WhatsappUsageScalarWhereInput | WhatsappUsageScalarWhereInput[]
+    OR?: WhatsappUsageScalarWhereInput[]
+    NOT?: WhatsappUsageScalarWhereInput | WhatsappUsageScalarWhereInput[]
+    id?: StringFilter<"WhatsappUsage"> | string
+    tenantId?: StringFilter<"WhatsappUsage"> | string
+    phoneId?: StringFilter<"WhatsappUsage"> | string
+    messageId?: StringNullableFilter<"WhatsappUsage"> | string | null
+    category?: StringFilter<"WhatsappUsage"> | string
+    market?: StringFilter<"WhatsappUsage"> | string
+    pricingType?: StringFilter<"WhatsappUsage"> | string
+    costUnits?: IntNullableFilter<"WhatsappUsage"> | number | null
+    occurredAt?: DateTimeFilter<"WhatsappUsage"> | Date | string
+  }
+
   export type TenantDomainUpsertWithWhereUniqueWithoutTenantInput = {
     where: TenantDomainWhereUniqueInput
     update: XOR<TenantDomainUpdateWithoutTenantInput, TenantDomainUncheckedUpdateWithoutTenantInput>
@@ -43880,6 +47306,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     connectedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
     pausedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
+    paymentIssue?: BoolNullableFilter<"WhatsappPhoneNumber"> | boolean | null
+    businessVerification?: StringNullableFilter<"WhatsappPhoneNumber"> | string | null
+    healthCheckedAt?: DateTimeNullableFilter<"WhatsappPhoneNumber"> | Date | string | null
+    metaSendState?: StringNullableFilter<"WhatsappPhoneNumber"> | string | null
     createdAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
     updatedAt?: DateTimeFilter<"WhatsappPhoneNumber"> | Date | string
   }
@@ -44168,8 +47598,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
     contacts?: ContactCreateNestedManyWithoutTenantInput
@@ -44200,8 +47641,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
     contacts?: ContactUncheckedCreateNestedManyWithoutTenantInput
@@ -44248,8 +47700,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
     contacts?: ContactUpdateManyWithoutTenantNestedInput
@@ -44280,8 +47743,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutTenantNestedInput
@@ -44312,8 +47786,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
     contacts?: ContactCreateNestedManyWithoutTenantInput
@@ -44344,8 +47829,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
     contacts?: ContactUncheckedCreateNestedManyWithoutTenantInput
@@ -44392,8 +47888,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
     contacts?: ContactUpdateManyWithoutTenantNestedInput
@@ -44424,8 +47931,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutTenantNestedInput
@@ -44456,8 +47974,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     contacts?: ContactCreateNestedManyWithoutTenantInput
@@ -44488,8 +48017,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     contacts?: ContactUncheckedCreateNestedManyWithoutTenantInput
@@ -44577,8 +48117,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     contacts?: ContactUpdateManyWithoutTenantNestedInput
@@ -44609,8 +48160,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutTenantNestedInput
@@ -44688,8 +48250,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -44720,8 +48293,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -44988,8 +48572,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -45020,8 +48615,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -45132,8 +48738,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -45164,8 +48781,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -45416,8 +49044,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -45448,8 +49087,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -45680,8 +49330,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -45712,8 +49373,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -45905,8 +49577,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
     pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutPhoneInput
     tenant: TenantCreateNestedOneWithoutWhatsappPhoneNumbersInput
     webhookEvents?: WhatsappWebhookEventCreateNestedManyWithoutWhatsappPhoneNumberInput
   }
@@ -45929,8 +49606,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
     pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutPhoneInput
     webhookEvents?: WhatsappWebhookEventUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
   }
 
@@ -46020,8 +49702,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -46052,8 +49745,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -46269,8 +49973,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutPhoneNestedInput
     tenant?: TenantUpdateOneRequiredWithoutWhatsappPhoneNumbersNestedInput
     webhookEvents?: WhatsappWebhookEventUpdateManyWithoutWhatsappPhoneNumberNestedInput
   }
@@ -46293,8 +50002,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutPhoneNestedInput
     webhookEvents?: WhatsappWebhookEventUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
   }
 
@@ -46326,8 +50040,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -46358,8 +50083,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -46478,8 +50214,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -46510,8 +50257,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -46626,8 +50384,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -46658,8 +50427,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -46764,8 +50544,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -46796,8 +50587,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -46832,6 +50634,38 @@ export namespace Prisma {
     data: XOR<MessageUpdateManyMutationInput, MessageUncheckedUpdateManyWithoutWhatsappTemplateInput>
   }
 
+  export type WhatsappUsageCreateWithoutPhoneInput = {
+    id?: string
+    messageId?: string | null
+    category: string
+    market: string
+    pricingType: string
+    costUnits?: number | null
+    occurredAt?: Date | string
+    tenant: TenantCreateNestedOneWithoutUsageInput
+  }
+
+  export type WhatsappUsageUncheckedCreateWithoutPhoneInput = {
+    id?: string
+    tenantId: string
+    messageId?: string | null
+    category: string
+    market: string
+    pricingType: string
+    costUnits?: number | null
+    occurredAt?: Date | string
+  }
+
+  export type WhatsappUsageCreateOrConnectWithoutPhoneInput = {
+    where: WhatsappUsageWhereUniqueInput
+    create: XOR<WhatsappUsageCreateWithoutPhoneInput, WhatsappUsageUncheckedCreateWithoutPhoneInput>
+  }
+
+  export type WhatsappUsageCreateManyPhoneInputEnvelope = {
+    data: WhatsappUsageCreateManyPhoneInput | WhatsappUsageCreateManyPhoneInput[]
+    skipDuplicates?: boolean
+  }
+
   export type TenantCreateWithoutWhatsappPhoneNumbersInput = {
     id?: string
     slug: string
@@ -46844,8 +50678,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -46876,8 +50721,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -46995,6 +50851,22 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type WhatsappUsageUpsertWithWhereUniqueWithoutPhoneInput = {
+    where: WhatsappUsageWhereUniqueInput
+    update: XOR<WhatsappUsageUpdateWithoutPhoneInput, WhatsappUsageUncheckedUpdateWithoutPhoneInput>
+    create: XOR<WhatsappUsageCreateWithoutPhoneInput, WhatsappUsageUncheckedCreateWithoutPhoneInput>
+  }
+
+  export type WhatsappUsageUpdateWithWhereUniqueWithoutPhoneInput = {
+    where: WhatsappUsageWhereUniqueInput
+    data: XOR<WhatsappUsageUpdateWithoutPhoneInput, WhatsappUsageUncheckedUpdateWithoutPhoneInput>
+  }
+
+  export type WhatsappUsageUpdateManyWithWhereWithoutPhoneInput = {
+    where: WhatsappUsageScalarWhereInput
+    data: XOR<WhatsappUsageUpdateManyMutationInput, WhatsappUsageUncheckedUpdateManyWithoutPhoneInput>
+  }
+
   export type TenantUpsertWithoutWhatsappPhoneNumbersInput = {
     update: XOR<TenantUpdateWithoutWhatsappPhoneNumbersInput, TenantUncheckedUpdateWithoutWhatsappPhoneNumbersInput>
     create: XOR<TenantCreateWithoutWhatsappPhoneNumbersInput, TenantUncheckedCreateWithoutWhatsappPhoneNumbersInput>
@@ -47018,8 +50890,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -47050,8 +50933,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -47102,6 +50996,322 @@ export namespace Prisma {
     data: XOR<WhatsappWebhookEventUpdateManyMutationInput, WhatsappWebhookEventUncheckedUpdateManyWithoutWhatsappPhoneNumberInput>
   }
 
+  export type TenantCreateWithoutUsageInput = {
+    id?: string
+    slug: string
+    name: string
+    mode?: $Enums.TenantMode
+    billingMode?: $Enums.TenantBillingMode
+    status?: $Enums.TenantStatus
+    timezone?: string | null
+    locale?: string | null
+    planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    domains?: TenantDomainCreateNestedManyWithoutTenantInput
+    branding?: TenantBrandingCreateNestedOneWithoutTenantInput
+    memberships?: MembershipCreateNestedManyWithoutTenantInput
+    contacts?: ContactCreateNestedManyWithoutTenantInput
+    leads?: LeadCreateNestedManyWithoutTenantInput
+    conversations?: ConversationCreateNestedManyWithoutTenantInput
+    messages?: MessageCreateNestedManyWithoutTenantInput
+    whatsappMessageTemplates?: WhatsappMessageTemplateCreateNestedManyWithoutTenantInput
+    whatsappPhoneNumbers?: WhatsappPhoneNumberCreateNestedManyWithoutTenantInput
+    whatsappWebhookEvents?: WhatsappWebhookEventCreateNestedManyWithoutTenantInput
+    pipelines?: PipelineCreateNestedManyWithoutTenantInput
+    pipelineStages?: PipelineStageCreateNestedManyWithoutTenantInput
+    activities?: ActivityCreateNestedManyWithoutTenantInput
+    proposals?: ProposalCreateNestedManyWithoutTenantInput
+    campaigns?: EmailCampaignCreateNestedManyWithoutTenantInput
+    automations?: EmailAutomationCreateNestedManyWithoutTenantInput
+    emailDeliveries?: EmailDeliveryCreateNestedManyWithoutTenantInput
+  }
+
+  export type TenantUncheckedCreateWithoutUsageInput = {
+    id?: string
+    slug: string
+    name: string
+    mode?: $Enums.TenantMode
+    billingMode?: $Enums.TenantBillingMode
+    status?: $Enums.TenantStatus
+    timezone?: string | null
+    locale?: string | null
+    planCode?: string | null
+    subscriptionStatus?: $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
+    branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
+    memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
+    contacts?: ContactUncheckedCreateNestedManyWithoutTenantInput
+    leads?: LeadUncheckedCreateNestedManyWithoutTenantInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutTenantInput
+    messages?: MessageUncheckedCreateNestedManyWithoutTenantInput
+    whatsappMessageTemplates?: WhatsappMessageTemplateUncheckedCreateNestedManyWithoutTenantInput
+    whatsappPhoneNumbers?: WhatsappPhoneNumberUncheckedCreateNestedManyWithoutTenantInput
+    whatsappWebhookEvents?: WhatsappWebhookEventUncheckedCreateNestedManyWithoutTenantInput
+    pipelines?: PipelineUncheckedCreateNestedManyWithoutTenantInput
+    pipelineStages?: PipelineStageUncheckedCreateNestedManyWithoutTenantInput
+    activities?: ActivityUncheckedCreateNestedManyWithoutTenantInput
+    proposals?: ProposalUncheckedCreateNestedManyWithoutTenantInput
+    campaigns?: EmailCampaignUncheckedCreateNestedManyWithoutTenantInput
+    automations?: EmailAutomationUncheckedCreateNestedManyWithoutTenantInput
+    emailDeliveries?: EmailDeliveryUncheckedCreateNestedManyWithoutTenantInput
+  }
+
+  export type TenantCreateOrConnectWithoutUsageInput = {
+    where: TenantWhereUniqueInput
+    create: XOR<TenantCreateWithoutUsageInput, TenantUncheckedCreateWithoutUsageInput>
+  }
+
+  export type WhatsappPhoneNumberCreateWithoutUsageInput = {
+    id?: string
+    wabaId: string
+    phoneNumberId: string
+    businessId?: string | null
+    displayPhoneNumber?: string | null
+    verifiedName?: string | null
+    qualityRating?: string | null
+    codeVerificationStatus?: string | null
+    connectionSource?: $Enums.WhatsappConnectionSource
+    registrationStatus?: $Enums.WhatsappPhoneRegistrationStatus
+    accessTokenCiphertext?: string | null
+    accessTokenIv?: string | null
+    accessTokenAuthTag?: string | null
+    accessTokenExpiresAt?: Date | string | null
+    connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tenant: TenantCreateNestedOneWithoutWhatsappPhoneNumbersInput
+    conversations?: ConversationCreateNestedManyWithoutWhatsappPhoneNumberInput
+    webhookEvents?: WhatsappWebhookEventCreateNestedManyWithoutWhatsappPhoneNumberInput
+  }
+
+  export type WhatsappPhoneNumberUncheckedCreateWithoutUsageInput = {
+    id?: string
+    tenantId: string
+    wabaId: string
+    phoneNumberId: string
+    businessId?: string | null
+    displayPhoneNumber?: string | null
+    verifiedName?: string | null
+    qualityRating?: string | null
+    codeVerificationStatus?: string | null
+    connectionSource?: $Enums.WhatsappConnectionSource
+    registrationStatus?: $Enums.WhatsappPhoneRegistrationStatus
+    accessTokenCiphertext?: string | null
+    accessTokenIv?: string | null
+    accessTokenAuthTag?: string | null
+    accessTokenExpiresAt?: Date | string | null
+    connectedAt?: Date | string | null
+    pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    conversations?: ConversationUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
+    webhookEvents?: WhatsappWebhookEventUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
+  }
+
+  export type WhatsappPhoneNumberCreateOrConnectWithoutUsageInput = {
+    where: WhatsappPhoneNumberWhereUniqueInput
+    create: XOR<WhatsappPhoneNumberCreateWithoutUsageInput, WhatsappPhoneNumberUncheckedCreateWithoutUsageInput>
+  }
+
+  export type TenantUpsertWithoutUsageInput = {
+    update: XOR<TenantUpdateWithoutUsageInput, TenantUncheckedUpdateWithoutUsageInput>
+    create: XOR<TenantCreateWithoutUsageInput, TenantUncheckedCreateWithoutUsageInput>
+    where?: TenantWhereInput
+  }
+
+  export type TenantUpdateToOneWithWhereWithoutUsageInput = {
+    where?: TenantWhereInput
+    data: XOR<TenantUpdateWithoutUsageInput, TenantUncheckedUpdateWithoutUsageInput>
+  }
+
+  export type TenantUpdateWithoutUsageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mode?: EnumTenantModeFieldUpdateOperationsInput | $Enums.TenantMode
+    billingMode?: EnumTenantBillingModeFieldUpdateOperationsInput | $Enums.TenantBillingMode
+    status?: EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+    timezone?: NullableStringFieldUpdateOperationsInput | string | null
+    locale?: NullableStringFieldUpdateOperationsInput | string | null
+    planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    domains?: TenantDomainUpdateManyWithoutTenantNestedInput
+    branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
+    memberships?: MembershipUpdateManyWithoutTenantNestedInput
+    contacts?: ContactUpdateManyWithoutTenantNestedInput
+    leads?: LeadUpdateManyWithoutTenantNestedInput
+    conversations?: ConversationUpdateManyWithoutTenantNestedInput
+    messages?: MessageUpdateManyWithoutTenantNestedInput
+    whatsappMessageTemplates?: WhatsappMessageTemplateUpdateManyWithoutTenantNestedInput
+    whatsappPhoneNumbers?: WhatsappPhoneNumberUpdateManyWithoutTenantNestedInput
+    whatsappWebhookEvents?: WhatsappWebhookEventUpdateManyWithoutTenantNestedInput
+    pipelines?: PipelineUpdateManyWithoutTenantNestedInput
+    pipelineStages?: PipelineStageUpdateManyWithoutTenantNestedInput
+    activities?: ActivityUpdateManyWithoutTenantNestedInput
+    proposals?: ProposalUpdateManyWithoutTenantNestedInput
+    campaigns?: EmailCampaignUpdateManyWithoutTenantNestedInput
+    automations?: EmailAutomationUpdateManyWithoutTenantNestedInput
+    emailDeliveries?: EmailDeliveryUpdateManyWithoutTenantNestedInput
+  }
+
+  export type TenantUncheckedUpdateWithoutUsageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mode?: EnumTenantModeFieldUpdateOperationsInput | $Enums.TenantMode
+    billingMode?: EnumTenantBillingModeFieldUpdateOperationsInput | $Enums.TenantBillingMode
+    status?: EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+    timezone?: NullableStringFieldUpdateOperationsInput | string | null
+    locale?: NullableStringFieldUpdateOperationsInput | string | null
+    planCode?: NullableStringFieldUpdateOperationsInput | string | null
+    subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
+    subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
+    branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
+    memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
+    contacts?: ContactUncheckedUpdateManyWithoutTenantNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutTenantNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutTenantNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutTenantNestedInput
+    whatsappMessageTemplates?: WhatsappMessageTemplateUncheckedUpdateManyWithoutTenantNestedInput
+    whatsappPhoneNumbers?: WhatsappPhoneNumberUncheckedUpdateManyWithoutTenantNestedInput
+    whatsappWebhookEvents?: WhatsappWebhookEventUncheckedUpdateManyWithoutTenantNestedInput
+    pipelines?: PipelineUncheckedUpdateManyWithoutTenantNestedInput
+    pipelineStages?: PipelineStageUncheckedUpdateManyWithoutTenantNestedInput
+    activities?: ActivityUncheckedUpdateManyWithoutTenantNestedInput
+    proposals?: ProposalUncheckedUpdateManyWithoutTenantNestedInput
+    campaigns?: EmailCampaignUncheckedUpdateManyWithoutTenantNestedInput
+    automations?: EmailAutomationUncheckedUpdateManyWithoutTenantNestedInput
+    emailDeliveries?: EmailDeliveryUncheckedUpdateManyWithoutTenantNestedInput
+  }
+
+  export type WhatsappPhoneNumberUpsertWithoutUsageInput = {
+    update: XOR<WhatsappPhoneNumberUpdateWithoutUsageInput, WhatsappPhoneNumberUncheckedUpdateWithoutUsageInput>
+    create: XOR<WhatsappPhoneNumberCreateWithoutUsageInput, WhatsappPhoneNumberUncheckedCreateWithoutUsageInput>
+    where?: WhatsappPhoneNumberWhereInput
+  }
+
+  export type WhatsappPhoneNumberUpdateToOneWithWhereWithoutUsageInput = {
+    where?: WhatsappPhoneNumberWhereInput
+    data: XOR<WhatsappPhoneNumberUpdateWithoutUsageInput, WhatsappPhoneNumberUncheckedUpdateWithoutUsageInput>
+  }
+
+  export type WhatsappPhoneNumberUpdateWithoutUsageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    wabaId?: StringFieldUpdateOperationsInput | string
+    phoneNumberId?: StringFieldUpdateOperationsInput | string
+    businessId?: NullableStringFieldUpdateOperationsInput | string | null
+    displayPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedName?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityRating?: NullableStringFieldUpdateOperationsInput | string | null
+    codeVerificationStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    connectionSource?: EnumWhatsappConnectionSourceFieldUpdateOperationsInput | $Enums.WhatsappConnectionSource
+    registrationStatus?: EnumWhatsappPhoneRegistrationStatusFieldUpdateOperationsInput | $Enums.WhatsappPhoneRegistrationStatus
+    accessTokenCiphertext?: NullableStringFieldUpdateOperationsInput | string | null
+    accessTokenIv?: NullableStringFieldUpdateOperationsInput | string | null
+    accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
+    accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantUpdateOneRequiredWithoutWhatsappPhoneNumbersNestedInput
+    conversations?: ConversationUpdateManyWithoutWhatsappPhoneNumberNestedInput
+    webhookEvents?: WhatsappWebhookEventUpdateManyWithoutWhatsappPhoneNumberNestedInput
+  }
+
+  export type WhatsappPhoneNumberUncheckedUpdateWithoutUsageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    wabaId?: StringFieldUpdateOperationsInput | string
+    phoneNumberId?: StringFieldUpdateOperationsInput | string
+    businessId?: NullableStringFieldUpdateOperationsInput | string | null
+    displayPhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedName?: NullableStringFieldUpdateOperationsInput | string | null
+    qualityRating?: NullableStringFieldUpdateOperationsInput | string | null
+    codeVerificationStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    connectionSource?: EnumWhatsappConnectionSourceFieldUpdateOperationsInput | $Enums.WhatsappConnectionSource
+    registrationStatus?: EnumWhatsappPhoneRegistrationStatusFieldUpdateOperationsInput | $Enums.WhatsappPhoneRegistrationStatus
+    accessTokenCiphertext?: NullableStringFieldUpdateOperationsInput | string | null
+    accessTokenIv?: NullableStringFieldUpdateOperationsInput | string | null
+    accessTokenAuthTag?: NullableStringFieldUpdateOperationsInput | string | null
+    accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    conversations?: ConversationUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
+    webhookEvents?: WhatsappWebhookEventUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
+  }
+
   export type TenantCreateWithoutWhatsappWebhookEventsInput = {
     id?: string
     slug: string
@@ -47114,8 +51324,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -47146,8 +51367,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -47188,8 +51420,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
     pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutPhoneInput
     tenant: TenantCreateNestedOneWithoutWhatsappPhoneNumbersInput
     conversations?: ConversationCreateNestedManyWithoutWhatsappPhoneNumberInput
   }
@@ -47212,8 +51449,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
     pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutPhoneInput
     conversations?: ConversationUncheckedCreateNestedManyWithoutWhatsappPhoneNumberInput
   }
 
@@ -47245,8 +51487,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -47277,8 +51530,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -47325,8 +51589,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutPhoneNestedInput
     tenant?: TenantUpdateOneRequiredWithoutWhatsappPhoneNumbersNestedInput
     conversations?: ConversationUpdateManyWithoutWhatsappPhoneNumberNestedInput
   }
@@ -47349,8 +51618,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutPhoneNestedInput
     conversations?: ConversationUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
   }
 
@@ -47366,8 +51640,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -47398,8 +51683,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -47540,8 +51836,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -47572,8 +51879,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -47636,8 +51954,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -47668,8 +51997,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -47799,8 +52139,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -47831,8 +52182,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -47912,8 +52274,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -47944,8 +52317,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -48051,8 +52435,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -48083,8 +52478,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -48180,8 +52586,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -48212,8 +52629,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -48319,8 +52747,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -48351,8 +52790,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -48448,8 +52898,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -48480,8 +52941,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -48586,8 +53058,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -48618,8 +53101,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -48666,8 +53160,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -48698,8 +53203,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -48804,8 +53320,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -48836,8 +53363,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -48884,8 +53422,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageCreateNestedManyWithoutTenantInput
     domains?: TenantDomainCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingCreateNestedOneWithoutTenantInput
     memberships?: MembershipCreateNestedManyWithoutTenantInput
@@ -48916,8 +53465,19 @@ export namespace Prisma {
     planCode?: string | null
     subscriptionStatus?: $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: Date | string | null
+    stripeCustomerId?: string | null
+    stripeSubscriptionId?: string | null
+    stripeStatus?: string | null
+    stripeLive?: boolean | null
+    stripeRenewsAt?: Date | string | null
+    stripeCancelAtEnd?: boolean
+    stripeAttempt?: number
+    stripeSyncedAt?: Date | string | null
+    whatsappBudgetCents?: number | null
+    whatsappCapCents?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    usage?: WhatsappUsageUncheckedCreateNestedManyWithoutTenantInput
     domains?: TenantDomainUncheckedCreateNestedManyWithoutTenantInput
     branding?: TenantBrandingUncheckedCreateNestedOneWithoutTenantInput
     memberships?: MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -49087,8 +53647,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUpdateManyWithoutTenantNestedInput
@@ -49119,8 +53690,19 @@ export namespace Prisma {
     planCode?: NullableStringFieldUpdateOperationsInput | string | null
     subscriptionStatus?: NullableEnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus | null
     subscriptionEndsOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSubscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeLive?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    stripeRenewsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    stripeCancelAtEnd?: BoolFieldUpdateOperationsInput | boolean
+    stripeAttempt?: IntFieldUpdateOperationsInput | number
+    stripeSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    whatsappBudgetCents?: NullableIntFieldUpdateOperationsInput | number | null
+    whatsappCapCents?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutTenantNestedInput
     domains?: TenantDomainUncheckedUpdateManyWithoutTenantNestedInput
     branding?: TenantBrandingUncheckedUpdateOneWithoutTenantNestedInput
     memberships?: MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -49552,6 +54134,17 @@ export namespace Prisma {
     version?: IntFieldUpdateOperationsInput | number
   }
 
+  export type WhatsappUsageCreateManyTenantInput = {
+    id?: string
+    phoneId: string
+    messageId?: string | null
+    category: string
+    market: string
+    pricingType: string
+    costUnits?: number | null
+    occurredAt?: Date | string
+  }
+
   export type TenantDomainCreateManyTenantInput = {
     id?: string
     host: string
@@ -49688,6 +54281,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: Date | string | null
     connectedAt?: Date | string | null
     pausedAt?: Date | string | null
+    paymentIssue?: boolean | null
+    businessVerification?: string | null
+    healthCheckedAt?: Date | string | null
+    metaSendState?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -49802,6 +54399,39 @@ export namespace Prisma {
     sentAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type WhatsappUsageUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    pricingType?: StringFieldUpdateOperationsInput | string
+    costUnits?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    phone?: WhatsappPhoneNumberUpdateOneRequiredWithoutUsageNestedInput
+  }
+
+  export type WhatsappUsageUncheckedUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phoneId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    pricingType?: StringFieldUpdateOperationsInput | string
+    costUnits?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsappUsageUncheckedUpdateManyWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phoneId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    pricingType?: StringFieldUpdateOperationsInput | string
+    costUnits?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TenantDomainUpdateWithoutTenantInput = {
@@ -50194,8 +54824,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUpdateManyWithoutPhoneNestedInput
     conversations?: ConversationUpdateManyWithoutWhatsappPhoneNumberNestedInput
     webhookEvents?: WhatsappWebhookEventUpdateManyWithoutWhatsappPhoneNumberNestedInput
   }
@@ -50217,8 +54852,13 @@ export namespace Prisma {
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usage?: WhatsappUsageUncheckedUpdateManyWithoutPhoneNestedInput
     conversations?: ConversationUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
     webhookEvents?: WhatsappWebhookEventUncheckedUpdateManyWithoutWhatsappPhoneNumberNestedInput
   }
@@ -50240,6 +54880,10 @@ export namespace Prisma {
     accessTokenExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     connectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pausedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentIssue?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    businessVerification?: NullableStringFieldUpdateOperationsInput | string | null
+    healthCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metaSendState?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -51184,6 +55828,17 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type WhatsappUsageCreateManyPhoneInput = {
+    id?: string
+    tenantId: string
+    messageId?: string | null
+    category: string
+    market: string
+    pricingType: string
+    costUnits?: number | null
+    occurredAt?: Date | string
+  }
+
   export type ConversationCreateManyWhatsappPhoneNumberInput = {
     id?: string
     tenantId: string
@@ -51218,6 +55873,39 @@ export namespace Prisma {
     errorMessage?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type WhatsappUsageUpdateWithoutPhoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    pricingType?: StringFieldUpdateOperationsInput | string
+    costUnits?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantUpdateOneRequiredWithoutUsageNestedInput
+  }
+
+  export type WhatsappUsageUncheckedUpdateWithoutPhoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    pricingType?: StringFieldUpdateOperationsInput | string
+    costUnits?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsappUsageUncheckedUpdateManyWithoutPhoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    pricingType?: StringFieldUpdateOperationsInput | string
+    costUnits?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ConversationUpdateWithoutWhatsappPhoneNumberInput = {
