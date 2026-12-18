@@ -184,6 +184,7 @@ const LandingPage = () => (
                 <h3>{p.name}</h3>
                 <p>
                   <strong>{p.usd} USD</strong> / mes
+                  <span className={styles.taxes}>Más impuestos aplicables</span>
                 </p>
                 <p>
                   {p.users} usuarios · {p.phones} {p.phones === 1 ? 'número' : 'números'} de WhatsApp
@@ -202,8 +203,8 @@ const LandingPage = () => (
           })}
         </div>
         <p className={styles.priceNote}>
-          Cuota mensual por empresa con renovación automática. Meta factura directamente a tu negocio los mensajes de
-          WhatsApp de pago según el destino y el tipo de mensaje.
+          Cuota mensual por empresa con renovación automática. Verás el total en Stripe antes de pagar. Meta factura
+          directamente a tu empresa los mensajes de WhatsApp de pago.
         </p>
       </section>
       <section className={styles.shell} aria-label='Empieza con Magnus CRM'>

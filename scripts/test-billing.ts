@@ -11,7 +11,7 @@ import { parseHealth } from '../src/lib/billing/meta-health'
 import { budgetLevel, budgetLimit, fits } from '../src/lib/billing/plans'
 import { openBilling, product } from '../src/lib/billing/checkout'
 import { assertPaid, allowAddition } from '../src/lib/billing/limits'
-import { getStripe, matchPrice } from '../src/lib/billing/stripe'
+import { getStripe, matchPrice, stripeConfig } from '../src/lib/billing/stripe'
 import { handleStripeEvent, syncBilling } from '../src/lib/billing/sync'
 import { POST } from '../src/app/api/billing/webhook/route'
 
@@ -30,6 +30,15 @@ async function test() {
     STRIPE_PORTAL_CONFIGURATION_ID: 'bpc_tests',
     BILLING_ENABLED: 'false'
   })
+  const production = { ...process.env, NODE_ENV: 'production', VERCEL_ENV: 'production' } as const
+  const live = { ...production, STRIPE_SECRET_KEY: 'rk_live_fixture' }
+
+  assert.equal(stripeConfig({ ...production, ALLOW_TEST_PAYMENTS: 'true' }), null)
+  assert.equal(stripeConfig({ ...production, ALLOW_TEST_PAYMENTS: 'true', VERCEL_ENV: 'preview' })?.live, false)
+  assert.equal(stripeConfig({ ...live, VERCEL_ENV: 'preview' }), null)
+  assert.equal(stripeConfig({ ...live, NODE_ENV: 'development' }), null)
+  assert.equal(stripeConfig({ ...live, STRIPE_WEBHOOK_SECRET: '' }), null)
+  assert.equal(stripeConfig(live)?.live, true)
   assert.equal(budgetLimit(300, 150), 150)
   assert.equal(budgetLimit(null, 0), 0)
   assert.deepEqual(

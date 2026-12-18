@@ -7,28 +7,27 @@ import { codes, plans, type PlanCode } from './plans'
 
 export const priceId = (code: PlanCode) => process.env['STRIPE_PRICE_' + code + '_MONTHLY']?.trim()
 
-export function stripeConfig() {
-  const key = process.env.STRIPE_SECRET_KEY?.trim()
-  const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim()
+export function stripeConfig(env = process.env) {
+  const key = env.STRIPE_SECRET_KEY?.trim()
+  const secret = env.STRIPE_WEBHOOK_SECRET?.trim()
   const live = /^(sk|rk)_live_/.test(key ?? '')
 
-  if (!key || !secret || (!live && !/^(sk|rk)_test_/.test(key))) return null
-  if (process.env.NODE_ENV === 'production' && !live && process.env.ALLOW_TEST_PAYMENTS !== 'true') return null
-  if (
-    live &&
-    (process.env.NODE_ENV !== 'production' || (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production'))
-  )
-    return null
+  if (!key || !secret?.startsWith('whsec_') || (!live && !/^(sk|rk)_test_/.test(key))) return null
+  if (env.VERCEL_ENV === 'production' && !live) return null
+  if (env.NODE_ENV === 'production' && !live && env.ALLOW_TEST_PAYMENTS !== 'true') return null
+  if (live && (env.NODE_ENV !== 'production' || (env.VERCEL_ENV && env.VERCEL_ENV !== 'production'))) return null
 
   return { key, secret, live }
 }
 
 export function portalReady() {
   const url = process.env.NEXT_PUBLIC_APP_URL ?? ''
+  const config = stripeConfig()
 
   return (
-    !!stripeConfig() &&
-    /^(https:\/\/[^/]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)\/?$/.test(url) &&
+    !!config &&
+    /^(https:\/\/[\w.-]+(:\d+)?|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)\/?$/.test(url) &&
+    (!config.live || url.startsWith('https://')) &&
     !!process.env.STRIPE_PORTAL_CONFIGURATION_ID?.startsWith('bpc_')
   )
 }

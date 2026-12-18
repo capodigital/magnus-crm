@@ -704,6 +704,11 @@
   font-size: 1.85rem;
   color: #08695e;
 }
+.taxes {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
 .prices p,
 .priceNote {
   line-height: 1.6;

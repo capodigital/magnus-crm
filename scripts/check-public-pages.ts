@@ -34,6 +34,8 @@ async function main() {
       assert.match(html, /href="\/login"/)
       assert.match(html, /href="\/register"/)
       assert.match(html, /Google identifica tu cuenta/)
+      assert.equal(html.match(/Más impuestos aplicables/g)?.length, 3)
+      assert.match(html, /Verás el total en Stripe antes de pagar/)
     }
 
     if (path === '/privacy-policy') {

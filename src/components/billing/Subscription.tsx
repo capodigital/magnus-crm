@@ -121,12 +121,17 @@ export default function Subscription({
                       sx={{ border: 1, borderColor: selected ? 'primary.main' : 'divider', borderRadius: 1.5, p: 4 }}
                     >
                       <Typography variant='h6'>{p.name}</Typography>
-                      <Typography variant='h4'>
-                        {p.usd} USD{' '}
-                        <Typography component='span' variant='body2'>
-                          / mes
+                      <Box>
+                        <Typography variant='h4'>
+                          {p.usd} USD{' '}
+                          <Typography component='span' variant='body2'>
+                            / mes
+                          </Typography>
                         </Typography>
-                      </Typography>
+                        <Typography variant='body2' color='text.primary'>
+                          Más impuestos aplicables
+                        </Typography>
+                      </Box>
                       <Typography variant='body2'>
                         {p.users} usuarios · {p.phones} {p.phones === 1 ? 'número' : 'números'} de WhatsApp
                       </Typography>
@@ -150,8 +155,8 @@ export default function Subscription({
                 })}
               </Box>
               <Typography variant='body2'>
-                Todos los planes incluyen la bandeja compartida. Stripe cobra la cuota mensual con renovación
-                automática. Meta factura los mensajes directamente a tu empresa.
+                Todos los planes incluyen la bandeja compartida y se renuevan cada mes. Stripe muestra el total antes
+                de pagar. Meta factura los mensajes de WhatsApp directamente a tu empresa.
               </Typography>
               {!ready ? (
                 <Alert severity='info'>
