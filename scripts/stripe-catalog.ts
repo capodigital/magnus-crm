@@ -13,6 +13,7 @@ export async function ensureStripeCatalog(
   const env: Record<string, string> = {}
   const metadata = { app: 'magnus-crm', catalog: 'magnus-usd-monthly-v1' }
   const products: { product: string; prices: string[] }[] = []
+  let accountTax: Stripe.Tax.Settings | undefined
 
   for (const code of codes) {
     const plan = plans[code]
@@ -40,11 +41,18 @@ export async function ensureStripeCatalog(
 
     const product = price.product
 
+    // A price copied from a sandbox can inherit the live account's tax setting.
+    if (live && price.tax_behavior === 'unspecified') {
+      accountTax ??= await stripe.tax.settings.retrieve()
+      if (!accountTax.livemode || accountTax.status !== 'active' || accountTax.defaults.tax_behavior !== 'exclusive')
+        throw new ConfigurationError('Comprueba si Stripe añade los impuestos al precio base de ' + plan.name)
+    }
+
     if (
       !price.active ||
       price.livemode !== live ||
       price.tax_behavior === 'inclusive' ||
-      (live && price.tax_behavior !== 'exclusive') ||
+      (live && price.tax_behavior !== 'exclusive' && price.tax_behavior !== 'unspecified') ||
       price.metadata.app !== metadata.app ||
       price.metadata.catalog !== metadata.catalog ||
       price.currency !== 'usd' ||

@@ -48,6 +48,8 @@ La preparación y la activación se hacen por separado. La primera publicación 
 
 Checkout respeta la configuración de la cuenta de Stripe. Con [Managed Payments](https://docs.stripe.com/payments/managed-payments) Stripe gestiona los métodos de pago y el texto del formulario. Magnus explica la renovación y el pago separado a Meta antes de la redirección. Al crear productos se utiliza el código de [SaaS para empresas](https://docs.stripe.com/payments/managed-payments/eligibility) `txcd_10103001`. Comprueba la clasificación en los productos existentes y confirma la modalidad de cobro en producción antes del lanzamiento. El comando de preparación conserva los productos ya existentes.
 
+Los precios nuevos usan `tax_behavior=exclusive`. Si un precio existente hereda [la configuración fiscal de la cuenta](https://docs.stripe.com/payments/managed-payments/set-up), la comprobación consulta Stripe Tax y exige el entorno real, estado activo e impuestos adicionales (`exclusive`). En ese caso la clave de preparación necesita permiso de lectura de la configuración de Stripe Tax. Repite `npm run stripe:production` tras cualquier cambio en la configuración fiscal.
+
 Algunos [métodos de pago diferidos](https://docs.stripe.com/billing/subscriptions/overview) pueden activar una suscripción antes del cobro. Para conceder acceso de pago, Magnus exige la suscripción activa y su última factura pagada. Las pruebas gratuitas explícitas mantienen su propio estado.
 
 ## Acceso y operaciones
