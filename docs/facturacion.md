@@ -10,7 +10,29 @@ La suscripción corresponde a la empresa. El propietario contrata una cuota mens
 | Business | 59 | 5 | 2 | También cambios de etapa, destinos y CSV |
 | Pro | 99 | 15 | 5 | También cambios de etapa, destinos y CSV |
 
+Los importes son precios base. Stripe muestra el total con los impuestos aplicables antes del pago. Las tarifas de WhatsApp se pagan por separado a Meta.
+
 Los tres planes incluyen la bandeja compartida. Los usuarios incluyen al propietario y se cuentan todos los números vinculados, incluso en pausa. El límite se comprueba al añadir usuarios, al conectar números, al contratar y al enviar. Si se reduce el plan desde Stripe sin retirar excedentes, Magnus conserva los datos y bloquea los envíos hasta resolver el exceso. Las automatizaciones por etapa son las de correo que ya existen en el CRM.
+
+## Producción en Vercel
+
+La preparación y la activación se hacen por separado. La primera publicación debe conservar `BILLING_ENABLED=false`. Con esta opción se puede verificar el webhook sin ofrecer altas de pago.
+
+1. Comprueba en Stripe que la cuenta real corresponde a Magnus, que admite cobros y que la modalidad de Managed Payments es la elegida. En la raíz, guarda la clave del servidor en `STRIPE_SECRET_KEY` dentro de `.env.stripe.production.local`, excluido de Git. Mantén separadas las claves de prueba. Comprueba que la terminal no tenga variables que sustituyan el archivo. Para preparar el entorno se necesita consultar la cuenta y gestionar productos, precios, configuraciones del portal y destinos de webhook.
+2. Ejecuta `npm run stripe:production`. Sin argumentos solo consulta. Indica el identificador de la cuenta y se detiene ante una configuración incompleta. Contrasta el identificador con el de Magnus antes de escribir.
+3. Para crear los recursos que falten, usa `npm run stripe:production -- --prepare=acct_…` sustituyendo el identificador. El comando comprueba la cuenta, crea o reutiliza el catálogo mensual y el portal, y registra el destino `https://crm.magnusecosystems.com/api/billing/webhook`. Guarda la configuración en el archivo local sin imprimir los secretos. Si el destino ya existe, guarda su secreto de firma en `STRIPE_WEBHOOK_SECRET` antes de continuar. Los precios nuevos usan [impuestos adicionales](https://docs.stripe.com/api/prices/create) y el comando se detiene si encuentra precios reales incompatibles. Repite la consulta del paso 2 para verificar.
+4. En el proyecto `magnus-crm` de Vercel, configura estas variables solo en **Production**. Usa valores sensibles para las dos claves. La clave del servicio necesita gestionar clientes y sesiones de Checkout y del portal, y consultar precios, suscripciones y facturas. Mantén las credenciales fuera de Git y de las variables públicas.
+
+| Variable | Valor para la primera publicación |
+|---|---|
+| `NEXT_PUBLIC_APP_URL` | `https://crm.magnusecosystems.com` |
+| `BILLING_ENABLED`, `ALLOW_TEST_PAYMENTS` | `false` en ambas |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Clave del servidor y firma del destino de producción |
+| `STRIPE_PRICE_STARTER_MONTHLY`, `STRIPE_PRICE_BUSINESS_MONTHLY`, `STRIPE_PRICE_PRO_MONTHLY` | Los tres precios de la cuenta real |
+| `STRIPE_PORTAL_CONFIGURATION_ID` | Configuración del portal real |
+
+5. Revisa el esquema y las empresas existentes según los pasos de preparación. Publica con las altas desactivadas. Una petición sin firma a la ruta de Stripe debe devolver HTTP 400. Un 503 indica que faltan credenciales o el entorno es incorrecto. Verifica además la entrega firmada en Stripe y su respuesta HTTP 200 antes de activar las altas. Comprueba que los permisos y los planes manuales sean correctos. El comando local no verifica los valores remotos.
+6. Una vez autorizada la activación, cambia únicamente `BILLING_ENABLED` a `true` y vuelve a publicar. [Vercel aplica las variables a despliegues nuevos](https://vercel.com/docs/environment-variables). Si hay incidencias, restablece `false` y publica de nuevo. Conserva el webhook para las suscripciones ya contratadas.
 
 ## Preparación y despliegue
 
@@ -19,7 +41,7 @@ Los tres planes incluyen la bandeja compartida. Los usuarios incluyen al propiet
 3. Mantén BILLING_ENABLED=false durante la preparación. La medición funciona sin Stripe. Revisa **Administración → Suscripciones** antes de activarlo. Marca explícitamente las empresas internas exentas, incluida la de Magnus si procede. El valor heredado META_ONLY significa cuota de CRM exenta. PLATFORM_PLUS_META significa cuota de CRM más consumo que el cliente paga a Meta por separado. Respeta los planes manuales activos y convierte nombres libres al catálogo antes de activar la validación.
 4. Usa una cuenta o catálogo específico de Magnus y una base separada por entorno. Guarda en el servidor STRIPE_SECRET_KEY de prueba. Con `npm run stripe:setup -- --test` se crean o reutilizan tres precios y una configuración de portal en el entorno de prueba. En producción el comando explícito es `npm run stripe:setup -- --live` con clave de producción. Estos comandos escriben en Stripe y no crean cargos. No reutilices los precios de Inventario Fácil. Configura los cuatro identificadores impresos en el entorno correspondiente. El portal permite consultar facturas, actualizar el medio de pago, cancelar al final del período y cambiar de precio con prorrateo inmediato.
 5. Registra el destino HTTPS `/api/billing/webhook` en Stripe para eventos completos de la cuenta. Selecciona `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`, `invoice.paid`, `invoice.payment_failed` e `invoice.payment_action_required`. Guarda el secreto de firma del destino en STRIPE_WEBHOOK_SECRET. En local se puede usar Stripe CLI con `stripe listen --all-snapshot --forward-to localhost:3000/api/billing/webhook` y su secreto temporal. Verifica NEXT_PUBLIC_APP_URL con el origen del CRM, sin ruta.
-6. Activa BILLING_ENABLED=true al terminar la configuración y publica la versión con las variables del entorno. Las compilaciones de producción requieren clave real salvo ALLOW_TEST_PAYMENTS=true para una prueba aislada. Mantén esta excepción desactivada en el sitio real. Las claves reales se rechazan en desarrollo y en vistas previas de Vercel. Mantén los secretos fuera del navegador y de Git.
+6. En Vercel Production solo se admiten claves reales. En vistas previas aisladas con una base de pruebas se admite `ALLOW_TEST_PAYMENTS=true` para usar una clave de prueba. Las claves reales se rechazan en desarrollo y en vistas previas. En el sitio real sigue la secuencia de verificación y activación de la sección anterior.
 7. Prueba como propietario la contratación de cada plan, la vuelta a Facturación, una renovación, un pago fallido, la recuperación, un cambio de precio y la cancelación en el entorno de prueba. Repite una notificación desde Stripe y verifica que el estado coincide. Comprueba que el portal solo muestra la empresa activa. En producción confirma el alta del destino antes de admitir clientes.
 
 ### Managed Payments

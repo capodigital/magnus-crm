@@ -30,12 +30,16 @@ async function main() {
     const html = await publicHtml(path)
 
     if (path === '/') {
-      assert.match(html, /<h1[^>]*>Magnus CRM/)
+      assert.match(html, /<h1[^>]*>De un mensaje\s*<span[^>]*>a una venta\.<\/span><\/h1>/)
       assert.match(html, /href="\/login"/)
       assert.match(html, /href="\/register"/)
       assert.match(html, /Google identifica tu cuenta/)
-      assert.equal(html.match(/Más impuestos aplicables/g)?.length, 3)
-      assert.match(html, /Verás el total en Stripe antes de pagar/)
+      const pricing = html.match(/<section[^>]*id="planes"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? ''
+      const cards = pricing.match(/<article\b[\s\S]*?<\/article>/g) ?? []
+
+      assert.equal(cards.length, 3)
+      for (const card of cards) assert.match(card, /Más impuestos aplicables/)
+      assert.match(pricing, /Verás el total en Stripe antes de pagar/)
     }
 
     if (path === '/privacy-policy') {

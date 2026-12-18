@@ -155,8 +155,8 @@ export default function Subscription({
                 })}
               </Box>
               <Typography variant='body2'>
-                Todos los planes incluyen la bandeja compartida y se renuevan cada mes. Stripe muestra el total antes
-                de pagar. Meta factura los mensajes de WhatsApp directamente a tu empresa.
+                Todos los planes incluyen la bandeja compartida y se renuevan cada mes. Stripe muestra el total antes de
+                pagar. Meta factura los mensajes de WhatsApp directamente a tu empresa.
               </Typography>
               {!ready ? (
                 <Alert severity='info'>
